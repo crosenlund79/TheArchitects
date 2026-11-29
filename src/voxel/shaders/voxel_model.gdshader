@@ -14,6 +14,11 @@ render_mode depth_draw_opaque, cull_back, specular_schlick_ggx;
 
 global uniform float wind_strength;
 global uniform vec2 wind_dir;
+// The Architects: trees between the camera and its focus dissolve
+global uniform vec3 view_eye;
+global uniform vec3 view_focus;
+uniform float see_through = 0.0;
+varying vec3 wpos;
 
 uniform float bevel = 0.2;
 uniform float jitter = 0.08;
@@ -56,6 +61,7 @@ void vertex() {
 	// a little cross-wind wobble so it never looks rigid
 	b += vec2(-wdir.y, wdir.x) * sin(t * 1.3 + ph) * bend * h * h * 0.15 * (0.2 + w);
 	VERTEX.xz += b;
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (flap > 0.0) {
 		vec2 r = VERTEX.xz - axis_top.xz;
 		float rr = dot(r, r);
@@ -69,7 +75,24 @@ void vertex() {
 	}
 }
 
+float bayer4(vec2 p) {
+	int x = int(mod(p.x, 4.0));
+	int y = int(mod(p.y, 4.0));
+	int m[16] = int[](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+	return (float(m[y * 4 + x]) + 0.5) / 16.0;
+}
+
 void fragment() {
+	if (see_through > 0.5 && !IN_SHADOW_PASS) {
+		vec3 a = view_focus + vec3(0.0, 1.0, 0.0);
+		vec3 ab = view_eye - a;
+		float t = clamp(dot(wpos - a, ab) / dot(ab, ab), 0.0, 1.0);
+		float d = length(wpos - (a + ab * t));
+		float k = smoothstep(4.5, 2.5, d) * step(0.06, t) * smoothstep(0.8, 2.0, wpos.y - view_focus.y);
+		if (bayer4(FRAGCOORD.xy) < k * 0.92) {
+			discard;
+		}
+	}
 	vec3 c = to_linear(COLOR.rgb);
 	float kind = UV.x;
 	float rnd = hash13(vec3(floor(UV2), UV.y));

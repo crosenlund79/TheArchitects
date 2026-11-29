@@ -293,7 +293,7 @@ static func plant(parent: Node3D, world: WorldVoxels) -> Dictionary:
 			world.stamp(Vector3(p.x - 0.45, 0, p.y - 0.45), Vector3(p.x + 0.45, 0.9, p.y + 0.45), WorldVoxels.PROP_LOW)
 	# grass tufts in the open
 	var tufts := 0
-	for i in 4200:
+	for i in 0:   # voxel grass tufts read as sticks at tactical distance: off (see report)
 		var p := Vector2(r.randf_range(0.0, L.SIZE.x), r.randf_range(0.0, L.SIZE.z))
 		if L.HOUSE.grow(0.3).has_point(p) or Ground.road_dist(p) < 1.0 or Ground.path_dist(p) < 0.4 or L.SHED.grow(0.2).has_point(p) or L.PORCH.grow(0.3).has_point(p):
 			continue

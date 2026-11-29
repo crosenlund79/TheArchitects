@@ -1,11 +1,12 @@
 THE ARCHITECTS - M001 "The First Encounter" (prototype build)
 
-Run TheArchitects.exe. (TheArchitects.console.exe shows a log window.)
+Run TheArchitects.exe.
 
 Replacing sounds and graphics without rebuilding
 ------------------------------------------------
 Put your own files in the "custom" folder next to the .exe, using the
-logical names listed in docs/ASSETS.md in the source repository, e.g.
+logical names listed in docs/ASSETS.md in the source repository
+(create sub-folders as needed), e.g.
 
   custom/audio/ambient/forest_bed.ogg      (night forest bed, loops)
   custom/audio/ambient/dog_1.ogg           (distant dog)

@@ -131,7 +131,9 @@ func _build_buttons() -> void:
 	_btn_light.text = "Flashlight  [F]"
 	_btn_light.pressed.connect(func() -> void: flashlight_pressed.emit())
 	box.add_child(_btn_light)
+	_btn_light.focus_mode = Control.FOCUS_NONE
 	_btn_end = Button.new()
+	_btn_end.focus_mode = Control.FOCUS_NONE
 	_btn_end.text = "End turn  [Enter]"
 	_btn_end.pressed.connect(func() -> void: end_turn_pressed.emit())
 	box.add_child(_btn_end)

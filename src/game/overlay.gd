@@ -6,10 +6,10 @@ extends Node3D
 ## selection ring and interaction markers. Rebuilt only when the selection,
 ## hover cell or reach changes.
 
-const C_ONE := Color(0.55, 0.75, 0.95, 0.16)
-const C_TWO := Color(0.95, 0.7, 0.35, 0.13)
-const C_EDGE_ONE := Color(0.6, 0.8, 1.0, 0.55)
-const C_EDGE_TWO := Color(1.0, 0.72, 0.35, 0.45)
+const C_ONE := Color(0.3, 0.42, 0.55, 0.045)
+const C_TWO := Color(0.5, 0.38, 0.2, 0.03)
+const C_EDGE_ONE := Color(0.55, 0.75, 0.95, 0.5)
+const C_EDGE_TWO := Color(0.95, 0.68, 0.32, 0.4)
 const C_PATH := Color(0.85, 0.92, 1.0, 0.85)
 const C_SELECT := Color(0.9, 0.95, 1.0, 0.9)
 
@@ -63,10 +63,10 @@ func show_range(cost: Dictionary, one_ap: float, grid: TacticalGrid) -> void:
 			var n: Vector2i = c + TacticalGrid.DIRS[d]
 			var nv: float = cost.get(n, INF)
 			var out := (nv > one_ap + 1e-4) if not two else not cost.has(n)
-			if out or not cost.has(n):
+			if out:
 				var off := Vector3(TacticalGrid.DIRS[d].x, 0, TacticalGrid.DIRS[d].y) * 0.47
-				var hx := 0.03 if d < 2 else 0.47
-				var hz := 0.47 if d < 2 else 0.03
+				var hx := 0.015 if d < 2 else 0.47
+				var hz := 0.47 if d < 2 else 0.015
 				_quad(st, p + off, hx, hz, C_EDGE_TWO if two else C_EDGE_ONE)
 		any = true
 	_range_mi.mesh = st.commit() if any else null

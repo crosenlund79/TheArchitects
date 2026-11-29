@@ -6,7 +6,7 @@
 shader_type spatial;
 render_mode depth_draw_opaque, cull_disabled, specular_schlick_ggx;
 
-uniform float bevel = 0.22;
+uniform float bevel = 0.12;
 uniform float jitter = 0.07;
 uniform float cut_y = 100.0;
 uniform vec4 cut_box = vec4(0.0, 0.0, 0.0, 0.0);   // x0, z0, x1, z1

@@ -24,6 +24,7 @@ static func material(variant := "") -> ShaderMaterial:
 		"plant":
 			m.set_shader_parameter("bend", 0.012)
 			m.set_shader_parameter("flutter", 0.006)
+			m.set_shader_parameter("see_through", 1.0)
 		"grass":
 			m.set_shader_parameter("bend", 0.25)
 			m.set_shader_parameter("jitter", 0.12)

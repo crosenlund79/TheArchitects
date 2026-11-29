@@ -111,6 +111,8 @@ func _apply() -> void:
 	var back := Vector3(sin(yaw) * cos(p), -sin(p), cos(yaw) * cos(p))
 	var target := focus + Vector3(0, 0.8, 0)
 	look_at_from_position(target + back * distance, target, Vector3.UP)
+	RenderingServer.global_shader_parameter_set("view_eye", global_position)
+	RenderingServer.global_shader_parameter_set("view_focus", focus)
 	if listener != null:
 		listener.global_transform = Transform3D(Basis(Vector3.UP, yaw), focus + Vector3(0, 2.5, 0))
 

@@ -54,6 +54,9 @@ func _ready() -> void:
 
 func _build() -> void:
 	GameSettings.apply()
+	# SWQ's character shader: the cool readability rim at full night strength
+	for m in [VoxelRig.shared_material(), VoxelRig.look_material(true), VoxelRig.look_material(false)]:
+		m.set_shader_parameter("night", 0.45)
 	map = FarmMap.new()
 	map.name = "Farm"
 	add_child(map)
@@ -77,7 +80,7 @@ func _build() -> void:
 		h.setup(i, grid)
 		add_child(h)
 		h.place_at(FarmLayout.HUNTER_SPAWNS[i])
-		h.rotation.y = PI * 0.6
+		h.rotation.y = -PI * 0.25 + 0.15 * (i - 1.5)
 		h._yaw_goal = h.rotation.y
 		h.stepped.connect(_on_stepped)
 		hunters.append(h)

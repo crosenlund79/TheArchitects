@@ -63,6 +63,8 @@ jobs:
           ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/TheArchitects.exe
           test -s build/windows/TheArchitects.exe
           mkdir -p build/windows/custom/graphics build/windows/custom/audio
+          echo "Put replacement sounds here (see README.txt), e.g. ambient/forest_bed.ogg" > build/windows/custom/audio/PUT_SOUNDS_HERE.txt
+          echo "Put replacement images here (see README.txt), e.g. ground/ground.png" > build/windows/custom/graphics/PUT_IMAGES_HERE.txt
           cp tools/windows/README.txt build/windows/README.txt
           ls -la build/windows
 

@@ -28,11 +28,11 @@ func _ready() -> void:
 	light = SpotLight3D.new()
 	light.name = "WeaponLight"
 	light.light_color = Color(1.0, 0.93, 0.8)
-	light.light_energy = 6.0
+	light.light_energy = 4.2
 	light.spot_range = 13.0
 	light.spot_angle = 24.0
 	light.spot_angle_attenuation = 1.6
-	light.spot_attenuation = 1.2
+	light.spot_attenuation = 1.5
 	light.shadow_enabled = true
 	light.shadow_bias = 0.05
 	light.shadow_normal_bias = 1.0

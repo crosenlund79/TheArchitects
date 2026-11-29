@@ -69,3 +69,11 @@ wind_dir={
 "type": "vec2",
 "value": Vector2(0.8, 0.6)
 }
+view_eye={
+"type": "vec3",
+"value": Vector3(0, 100, 0)
+}
+view_focus={
+"type": "vec3",
+"value": Vector3(0, -100, 0)
+}
