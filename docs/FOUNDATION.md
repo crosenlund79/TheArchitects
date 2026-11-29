@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.1 | 2026-11-29 | Initial design conversation record
+Version 0.2 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -117,4 +117,16 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D010 | Research | Study reference games and audit existing technology before selecting implementation scope. |
 | D011 | Agreed direction | Public repository documentation is acceptable for now. |
 
-No gameplay numbers, character names, story outcomes, art specifications or production milestones are approved by this initial record.
+| D012 | Agreed direction | M001 — The First Encounter: bounded atmospheric tactical prototype (see below). |
+
+## 8. First prototype — M001: The First Encounter
+
+Owner approved the proposed direction on 2026-11-29. A small rural environment with a furnished house, four controllable hunters, isometric camera with rotation and zoom, darkness, working lights and flashlights, unsettling ambient audio, basic turn-based movement and combat, and one unknown supernatural creature. Primary question: can a turn-based voxel game feel genuinely eerie?
+
+Exclude the strategic map, base building, research tree and Architects from M001. This is approval of prototype direction, not authorization to begin implementation or approval of a specific technical mission brief. Exact action economy, combat rules, creature, assets and performance targets remain to be decided. No gameplay numbers or final art specifications are approved.
+
+## 9. Research records
+
+- [R001 — The XCOM DNA](research/R001_XCOM_DNA.md)
+- [R002 — The Phoenix Point Vision](research/R002_PHOENIX_POINT_VISION.md)
+
