@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.4 | 2026-11-29 | Initial design conversation record
+Version 0.5 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -64,6 +64,12 @@ Owner direction: retain the emotional experience of recurring relational adversa
 Architects can genuinely feel for individual hunters, including attachment and affection, not merely manipulate them. Their personal feelings need not align with their stance toward humanity. Specific emotions, consequences and relationship rules remain open.
 
 Proposed working label: Resonance System. Prefer independent strategic actors, stable identities, direct relationship histories and knowledge-limited decisions over a promotion hierarchy or automatic cross-enemy character changes triggered by player combat outcomes. This proposal is not an approved architecture or a legal clearance. See R003A for patent cautions.
+
+### Development and release posture
+
+Owner direction: treat The Architects as a noncommercial hobby/design project for now, with no release commitment. Do not let speculative commercialization concerns dominate creative research or prototyping. Continue independently designing Resonance rather than copying the Nemesis system; retain the patent caution and proposed design distinctions in R003A. When implementation is eventually authorized, keep relationship rules and event interpretation reasonably modular and documented so that details can be revised without rebuilding the game. This is a practical design preference, not a requirement for speculative abstractions in M001.
+
+Noncommercial intent is not blanket patent immunity; applicable law and territory matter, and the repository is public. Revisit relevant patent claims, jurisdictions, current legal status and the actual implementation before public distribution (including free builds), commercialization, or adopting a potentially conflicting design. Obtain qualified advice when needed. No legal clearance is asserted.
 
 ## 4. Research backlog
 
@@ -136,6 +142,7 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D015 | Agreed direction | Lightweight relational adversaries; avoid CK3-scale simulation and copying Nemesis. |
 | D016 | Exploring (high interest) | Original consequential choice mechanics inspired by Wildermyth's Mortal Choice. |
 | D017 | Agreed direction | Architects can have genuine feelings toward individual hunters, independent of their broader stance toward humanity. |
+| D018 | Agreed direction | Noncommercial hobby project for now; prioritize creative exploration, preserve independent and revisable relationship design, and review IP risks before release. |
 
 ## 8. First prototype — M001: The First Encounter
 
