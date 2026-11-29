@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.3 | 2026-11-29 | Initial design conversation record
+Version 0.4 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -56,6 +56,14 @@ Proposed techniques include practical lighting, darkness, flashlights, electrica
 Agreed design direction: make meaningful personnel loss a natural part of the campaign, without predetermined scripted deaths of specific characters. Explore difficult rescue/extraction choices, missions where saving everyone may be nearly impossible, player-selected sacrifices, strategic trade-offs involving personnel, capture, and voluntary sacrifices arising from established personalities and relationships. Loss should follow intelligible circumstances and systemic consequences, rather than a cutscene arbitrarily removing a valued hunter. Whether any sacrifice is strictly unavoidable, and the precise fairness rules, remain open.
 
 The owner also expressed strong interest in the souls of lost soldiers remaining relevant to the campaign. Explore post-mortem contact, echoes, trapped or captured souls, corruption, and possible recovery through the Listening Room or other-realm activity. These are exploratory possibilities, not approved mechanics or established metaphysical facts. Preserve the emotional and strategic significance of death; resurrection, its authenticity, costs and availability remain open. No expansion of M001 is authorized.
+
+### Lightweight relationships and consequential choices
+
+Owner direction: retain the emotional experience of recurring relational adversaries in Shadow of Mordor/War, without copying the Nemesis system or adopting the complexity of Crusader Kings III. Favor a bounded character model, authored personalities and a small set of significant interactions. The exact model is open. Wildermyth's Mortal Choice is a particularly promising reference for injury, withdrawal, intervention and sacrifice; investigate an original implementation rather than adopting its exact rules.
+
+Architects can genuinely feel for individual hunters, including attachment and affection, not merely manipulate them. Their personal feelings need not align with their stance toward humanity. Specific emotions, consequences and relationship rules remain open.
+
+Proposed working label: Resonance System. Prefer independent strategic actors, stable identities, direct relationship histories and knowledge-limited decisions over a promotion hierarchy or automatic cross-enemy character changes triggered by player combat outcomes. This proposal is not an approved architecture or a legal clearance. See R003A for patent cautions.
 
 ## 4. Research backlog
 
@@ -125,6 +133,9 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D012 | Agreed direction | M001 — The First Encounter: bounded atmospheric tactical prototype (see below). |
 | D013 | Agreed direction | Meaningful losses through systemic pressure, difficult choices, capture or character-driven sacrifice; no predetermined scripted death of a specific hunter. |
 | D014 | Exploring | Fallen hunters' souls or echoes may continue to affect the campaign; recovery and resurrection remain open. |
+| D015 | Agreed direction | Lightweight relational adversaries; avoid CK3-scale simulation and copying Nemesis. |
+| D016 | Exploring (high interest) | Original consequential choice mechanics inspired by Wildermyth's Mortal Choice. |
+| D017 | Agreed direction | Architects can have genuine feelings toward individual hunters, independent of their broader stance toward humanity. |
 
 ## 8. First prototype — M001: The First Encounter
 
@@ -136,4 +147,6 @@ Exclude the strategic map, base building, research tree and Architects from M001
 
 - [R001 — The XCOM DNA](research/R001_XCOM_DNA.md)
 - [R002 — The Phoenix Point Vision](research/R002_PHOENIX_POINT_VISION.md)
+- [R003 — The Living Adversary](research/R003_THE_LIVING_ADVERSARY.md)
+- [R003A — Resonance and Consequential Choices](research/R003A_RESONANCE_AND_CHOICES.md)
 
