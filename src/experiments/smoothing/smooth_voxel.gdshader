@@ -6,6 +6,9 @@
 //              mask, UV = position on the face) the normal leans toward the
 //              edge, so each cube catches light like a rounded block.
 //  mode 2 (D): smooth normals of the reconstructed surface.
+//  mode 3 (E): selective: UV.x = sharpness; the shared smooth normal is
+//              blended toward the flat facet normal where sharp (crisp
+//              manufactured edges), and a matte, low-specular material.
 shader_type spatial;
 render_mode cull_back, depth_draw_opaque, specular_schlick_ggx;
 
@@ -42,6 +45,17 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.45;
 	ROUGHNESS = roughness;
 	SPECULAR = 0.35;
+	if (mode == 3) {
+		vec3 sn = normalize(NORMAL);
+		vec3 fn = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+		if (dot(fn, sn) < 0.0) fn = -fn;
+		vec3 nn = normalize(mix(sn, fn, clamp(UV.x, 0.0, 1.0) * 0.9));
+		float nv = dot(nn, VIEW);
+		NORMAL = nv < 0.08 ? normalize(nn + VIEW * (0.08 - nv)) : nn;
+		ROUGHNESS = 0.93;
+		SPECULAR = 0.16;
+		AO_LIGHT_AFFECT = 0.3;
+	}
 	if (mode == 2) {
 		// interpolated smooth normals can face away from the camera at the
 		// silhouette (specular spikes that bloom): keep them facing the viewer

@@ -7,8 +7,9 @@ extends Node3D
 ## P crowd stress test (off / A / C / D), F3 stats, Esc back to the menu.
 ## Camera: the game's TacticalCamera (WASD, Q/E, wheel, mouse drags).
 
-const VARIANTS := ["A", "C", "D"]
-const NAMES := {"A": "A\ncubes", "C": "C\nbevel + smooth", "D": "D\nsurface nets"}
+const VARIANTS := ["A", "D", "E"]
+const MODES := {"A": 0, "C": 1, "D": 2, "E": 3}
+const NAMES := {"A": "A\ncubes", "C": "C\nbevel + smooth", "D": "D\nsurface nets", "E": "E\nselective"}
 const CENTER := Vector3(22, 0, 14)
 const ROWS := [["hunter", 0.0, 2.4], ["creature", 4.0, 2.8], ["armchair", 8.0, 2.0], ["rock", 11.5, 2.6], ["corner", 16.5, 4.6]]
 const HUNTER_LOOK := 0
@@ -33,13 +34,13 @@ var _built := false
 
 func _ready() -> void:
 	RenderingServer.set_debug_generate_wireframes(true)
-	for i in 3:
+	for variant in VARIANTS:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://src/experiments/smoothing/smooth_voxel.gdshader")
-		m.set_shader_parameter("mode", i)
-		mats[VARIANTS[i]] = m
+		m.set_shader_parameter("mode", MODES[variant])
+		mats[variant] = m
 	_ui()
-	_status.text = "Building the three variants (D runs Surface Nets in GDScript: a few seconds) ..."
+	_status.text = "Building A, D and E (D and E run in GDScript: several seconds) ..."
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_build()
@@ -59,6 +60,7 @@ func _arrays(v: VoxelVolume, variant: String) -> Array:
 	match variant:
 		"A": return SmoothMeshers.baseline(v)
 		"C": return SmoothMeshers.beveled(v)
+		"E": return SelectiveMesher.build(v)
 	return SmoothMeshers.surface_nets(v)
 
 
@@ -129,7 +131,9 @@ func _build_hunters() -> void:
 	for part in HumanoidSculpt.PARTS:
 		var g := sculpt.build_grid(part)
 		EliSculpt._shade(g)
-		vols[part] = VoxelVolume.from_eli(g, HumanoidSculpt.VS)
+		var vol := VoxelVolume.from_eli(g, HumanoidSculpt.VS)
+		_hunter_sharpness(vol, part, int((look["face"] as Dictionary).get("skin", 0xc89a80)))
+		vols[part] = vol
 	for variant in VARIANTS:
 		hunter_parts[variant] = {}
 	# the parts in parallel (pure functions); results gathered on this thread
@@ -160,6 +164,35 @@ func _build_hunters() -> void:
 		hunters[variant] = rig
 
 
+## E's materials on a person: skin, head and hands smooth; arms and the
+## body's cloth in between; legs a little firmer; boots, belts and dark
+## leather details sharp (approximated per part and by colour).
+const PART_SHARP := {"head": 0.1, "hand": 0.25, "uarm": 0.35, "farm": 0.35, "chest": 0.45, "pelvis": 0.5,
+	"thigh": 0.5, "shin": 0.55, "foot": 0.95}
+
+
+func _hunter_sharpness(vol: VoxelVolume, part: String, skin: int) -> void:
+	var base := part.trim_suffix("_l").trim_suffix("_r")
+	var s0: float = PART_SHARP.get(base, 0.5)
+	var sk := Color.hex((skin << 8) | 0xff)
+	vol.sharp.resize(vol.col.size())
+	for i in vol.col.size():
+		var c := vol.col[i]
+		if c < 0 or c > 0xffffff:
+			vol.sharp[i] = s0
+			continue
+		var cc := Color.hex((c << 8) | 0xff)
+		var s := s0
+		# skin tones (any shade of the look's skin): smooth
+		var ratio := Vector3(cc.r, cc.g, cc.b).normalized().dot(Vector3(sk.r, sk.g, sk.b).normalized())
+		if ratio > 0.995 and cc.v > sk.v * 0.55:
+			s = minf(s, 0.12)
+		# very dark, low-saturation details (belts, straps, soles, gun metal): sharp
+		elif cc.v < 0.17 and cc.s < 0.45:
+			s = maxf(s, 0.85)
+		vol.sharp[i] = s
+
+
 func _hunter_job(i: int, jobs: Array) -> void:
 	var j: Dictionary = jobs[i]
 	var t0 := Time.get_ticks_usec()
@@ -172,7 +205,9 @@ func _build_creatures() -> void:
 		var variant: String = VARIANTS[vi]
 		CreatureRig.part_hook = func(_name: String, g: VoxelGrid) -> ArrayMesh:
 			var t0 := Time.get_ticks_usec()
-			var arr := _arrays(VoxelVolume.from_crusoe(g), variant)
+			var cv := VoxelVolume.from_crusoe(g)
+			cv.fill_sharp(0.08)
+			var arr := _arrays(cv, variant)
 			_record("creature", variant, SmoothMeshers.tris(arr), float(Time.get_ticks_usec() - t0) / 1000.0)
 			return SmoothMeshers.to_mesh(arr, mats[variant])
 		var c := CreatureRig.new()
@@ -199,7 +234,7 @@ func _build_static(asset: String, row: int, v: VoxelVolume, pivot: Vector3, yaw:
 func _armchair_volume() -> VoxelVolume:
 	var k := PropKit.new()
 	Props._armchair(k)
-	return VoxelVolume.from_crusoe(k.grid())
+	return VoxelVolume.from_crusoe(k.grid(), {VoxelModel.SOFT: 0.4, VoxelModel.RIGID: 1.0, VoxelModel.GLOSSY: 1.0})
 
 
 func _rock_volume() -> VoxelVolume:
@@ -224,7 +259,9 @@ func _rock_volume() -> VoxelVolume:
 					g.set_v(x, y, z, 1, c)
 				elif mound < 0.0:
 					g.set_v(x, y, z, 1, Color8(0x3e, 0x34, 0x28).lerp(Color8(0x35, 0x40, 0x2a), clampf(nz * 2.0 + 0.5, 0.0, 1.0)))
-	return VoxelVolume.from_crusoe(g)
+	var rv := VoxelVolume.from_crusoe(g)
+	rv.fill_sharp(0.12)
+	return rv
 
 
 ## The farmhouse's south-west corner (living room): walls, windows, corner
@@ -234,7 +271,8 @@ func _corner_volume() -> Array:
 	FarmBuilder.new(w).build()
 	var lo := Vector3(15.6, 0.0, 22.0)
 	var hi := Vector3(18.8, 3.05, 25.4)
-	var v := VoxelVolume.from_world(w, lo, hi)
+	var v := VoxelVolume.from_world(w, lo, hi, {WorldVoxels.TRIM: 1.0, WorldVoxels.WALL: 0.9, WorldVoxels.WALL_IN: 0.9,
+		WorldVoxels.FLOOR: 0.95, WorldVoxels.FOUNDATION: 0.6, WorldVoxels.ROOF_TRIM: 1.0})
 	return [v, Vector3((lo.x + hi.x) * 0.5, 0.0, (lo.z + hi.z) * 0.5)]
 
 
@@ -361,14 +399,14 @@ func _ui() -> void:
 func _update_label() -> void:
 	if _label == null:
 		return
-	var s := "SMOOTHING LAB    A baseline   C bevel + smooth normals   D surface nets\n"
+	var s := "SMOOTHING LAB    A baseline cubes   D surface nets   E selective smoothing\n"
 	s += "1-5 row   Space %s   L %s   T wireframe   P crowd: %s   Esc menu\n" % [
 		"walk -> idle" if walking else "idle -> walk", "night -> day" if night else "day -> night",
-		["off", "48 x A", "48 x C", "48 x D"][crowd_mode]]
+		["off", "48 x A", "48 x D", "48 x E"][crowd_mode]]
 	s += "%d FPS  %.1f ms   draws %d   prims %.2fM\n\n" % [Engine.get_frames_per_second(), 1000.0 / maxf(Engine.get_frames_per_second(), 1.0),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1e6]
-	s += "triangles / build ms     A               C               D\n"
+	s += "triangles / build ms     A               D               E\n"
 	for r in ROWS:
 		var a: String = r[0]
 		if not stats.has(a):
