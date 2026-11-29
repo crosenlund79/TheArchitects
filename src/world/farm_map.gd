@@ -25,6 +25,7 @@ var _glass_mat: ShaderMaterial
 
 func build() -> void:
 	var t0 := Time.get_ticks_msec()
+	VisualStyle.reset()
 	world = WorldVoxels.new(FarmLayout.SIZE)
 	FarmBuilder.new(world).build()
 	var t1 := Time.get_ticks_msec()
@@ -35,6 +36,7 @@ func build() -> void:
 	add_child(prop_root)
 	props = Props.place_all(prop_root, world)
 	vehicles = Vehicles.place(prop_root, world)
+	_merge_props(prop_root)
 	var t3 := Time.get_ticks_msec()
 	var veg := Node3D.new()
 	veg.name = "Vegetation"
@@ -67,6 +69,50 @@ func build() -> void:
 	stats = {"structure_ms": t1 - t0, "ground_ms": t2 - t1, "props_ms": t3 - t2, "vegetation_ms": t4 - t3,
 		"mesh_ms": t5 - t4, "structure_tris": chunks.get("tris", 0), "vegetation": vs,
 		"chunks": (chunks["main"] as Array).size() + (chunks["roof"] as Array).size() + (chunks["glass"] as Array).size()}
+
+
+## Lamps keep their own instances (their glow follows the switches).
+const LAMPS := ["floor_lamp", "crt_tv", "ceiling_lamp", "table_lamp", "ceiling_lamp_flat", "bare_bulb", "porch_lamp", "lamp_post", "laundry"]
+
+
+## Visual pass (performance): every other static prop is merged into one
+## mesh per style and shadow setting (~70 instances -> 4 draws per pass);
+## the original look and the experimental one are toggled as a pair.
+func _merge_props(root: Node3D) -> void:
+	var groups := {true: [], false: []}
+	for name in props:
+		for mi: MeshInstance3D in props[name]:
+			if name in LAMPS:
+				VisualStyle.swap(mi, Props.model(name), Props.model_e(name))
+				continue
+			var shadows := mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			(groups[shadows] as Array).append([name, mi.transform])
+			mi.queue_free()
+	for shadows in groups:
+		var items: Array = groups[shadows]
+		if items.is_empty():
+			continue
+		var merged := []
+		for style in 2:
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for it in items:
+				var m: ArrayMesh = Props.model(it[0]) if style == 0 else Props.model_e(it[0])
+				if m.get_surface_count() > 0:
+					st.append_from(m, 0, it[1])
+			var mesh := st.commit()
+			if mesh.get_surface_count() > 0:
+				mesh.surface_set_material(0, VoxelModel.material("") if style == 0 else VisualStyle.material(""))
+			var mi := MeshInstance3D.new()
+			mi.name = "props_%s_%s" % ["shadow" if shadows else "flat", "original" if style == 0 else "experimental"]
+			mi.mesh = mesh
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(mi)
+			merged.append(mi)
+		VisualStyle.pair(merged[0], merged[1])
+	for name in props.keys():
+		if name not in LAMPS:
+			props.erase(name)
 
 
 func set_cutaway(v: bool) -> void:

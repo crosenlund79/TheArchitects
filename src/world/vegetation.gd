@@ -15,6 +15,8 @@ const BIRCH_LEAF := [0x48522e, 0x3e4a2a, 0x56603a]
 const OAK_LEAF := [0x2a3a22, 0x324428, 0x26331e]
 
 static var _models := {}
+static var _models_e := {}
+static var _grids := {}
 
 
 static func _grid(size_m: Vector3, origin: Vector3) -> VoxelGrid:
@@ -212,6 +214,7 @@ static func model(name: String) -> Dictionary:
 		"grass_b":
 			g = _grass_tuft(15)
 			variant = "grass"
+	_grids[name] = g
 	var m := VoxelModel.mesh(g, Vector3.ZERO, variant)
 	var far := m
 	if not name.begins_with("grass") and not name.begins_with("bush"):
@@ -227,6 +230,20 @@ static func _clearing_dist(p: Vector2) -> float:
 		var dz := maxf(maxf(r.position.y - p.y, 0.0), p.y - r.end.y)
 		best = minf(best, Vector2(dx, dz).length())
 	return best
+
+
+## Visual pass: trees smoothed from their 2x coarser voxels (natural,
+## rounded canopy masses at a fraction of the triangles), bushes from full
+## resolution; organic: low sharpness, trunks a little firmer.
+static func model_e(name: String) -> ArrayMesh:
+	if not _models_e.has(name):
+		model(name)
+		var g: VoxelGrid = _grids[name]
+		var tree := not name.begins_with("bush") and not name.begins_with("grass")
+		if tree:
+			g = VoxelMesher.downsample(g, 2)
+		_models_e[name] = VisualStyle.smooth_mesh(g, {1: 0.45, 2: 0.05}, VisualStyle.material("plant"), 12, 0.65)
+	return _models_e[name]
 
 
 ## Scatters the woods, bushes and grass under `parent`. Returns stats.
@@ -322,6 +339,19 @@ static func plant(parent: Node3D, world: WorldVoxels) -> Dictionary:
 		# Crusoe's lesson: shadows from a low-detail proxy, never the full tree
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		parent.add_child(mmi)
+		# the experimental look of the same instances
+		var mm_e := MultiMesh.new()
+		mm_e.transform_format = MultiMesh.TRANSFORM_3D
+		mm_e.mesh = model_e(parts[0])
+		mm_e.instance_count = ts.size()
+		for i in ts.size():
+			mm_e.set_instance_transform(i, ts[i])
+		var mmi_e := MultiMeshInstance3D.new()
+		mmi_e.name = "vegE_" + str(key)
+		mmi_e.multimesh = mm_e
+		mmi_e.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		parent.add_child(mmi_e)
+		VisualStyle.pair(mmi, mmi_e)
 		if parts[1] == "near" and not parts[0].begins_with("grass"):
 			var proxy := MultiMesh.new()
 			proxy.transform_format = MultiMesh.TRANSFORM_3D
@@ -333,7 +363,13 @@ static func plant(parent: Node3D, world: WorldVoxels) -> Dictionary:
 			pmi.name = "shadow_" + str(key)
 			pmi.multimesh = proxy
 			pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			pmi.layers = FarmLighting.TREE_SHADOW_LAYER
 			parent.add_child(pmi)
 		if mesh.get_surface_count() > 0:
 			tris += mesh.surface_get_array_index_len(0) / 3 * ts.size()
-	return {"trees": count, "bushes": bushes, "grass": tufts, "tris": tris}
+	var tris_e := 0
+	for key in groups:
+		var me := model_e(str(key).split("#")[0])
+		if me.get_surface_count() > 0:
+			tris_e += me.surface_get_array_index_len(0) / 3 * (groups[key] as Array).size()
+	return {"trees": count, "bushes": bushes, "grass": tufts, "tris": tris, "tris_experimental": tris_e}

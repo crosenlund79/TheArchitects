@@ -13,6 +13,9 @@ var origin := Vector3.ZERO
 var col := PackedInt32Array()
 ## Variant E: per-voxel sharpness (0 smooth .. 1 keep sharp); empty = 0.5.
 var sharp := PackedFloat32Array()
+## Shader material kind per voxel (VoxelModel ids: 1 rigid, 2 leaf, 3 soft,
+## 4 glossy, 5 emissive); empty = 1 everywhere.
+var kind := PackedByteArray()
 
 
 func idx(x: int, y: int, z: int) -> int:
@@ -45,6 +48,7 @@ static func from_crusoe(g: VoxelGrid, sharp_by_kind := {}) -> VoxelVolume:
 	v.vs = g.vs
 	v.origin = g.origin + Vector3.ONE * g.vs * 0.5
 	v.col.resize(g.mat.size())
+	v.kind = g.mat.duplicate()
 	if not sharp_by_kind.is_empty():
 		v.sharp.resize(g.mat.size())
 	for i in g.mat.size():

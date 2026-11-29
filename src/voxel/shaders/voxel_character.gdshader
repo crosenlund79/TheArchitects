@@ -28,9 +28,19 @@ void fragment() {
 	vec3 c = mix(to_linear(COLOR.rgb), vec3(1.0, 0.95, 0.9), flash * 0.75);
 	ALBEDO = c;
 	AO = COLOR.a;
+	// The Architects (visual pass): selectively smoothed meshes carry their
+	// sharpness in UV.x; sharp parts use the flat facet normal. Original
+	// meshes have no UV (UV.x = 0): unchanged.
+	if (UV.x > 0.001) {
+		vec3 fn = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
+		if (dot(fn, NORMAL) < 0.0) fn = -fn;
+		NORMAL = normalize(mix(NORMAL, fn, clamp(UV.x, 0.0, 1.0) * 0.9));
+	}
 	AO_LIGHT_AFFECT = 0.4;
 	ROUGHNESS = 0.82;
 	SPECULAR = 0.3;
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
+	// smoothed meshes: the rim would spread over every rounded surface
+	rim *= UV.x > 0.001 ? 0.3 : 1.0;
 	EMISSION = mix(rim_day * 0.12, rim_night * 0.35, night) * rim + vec3(1.0, 0.85, 0.7) * flash * 0.35;
 }

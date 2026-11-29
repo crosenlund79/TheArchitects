@@ -34,6 +34,7 @@ func _ready() -> void:
 	light.spot_angle_attenuation = 1.6
 	light.spot_attenuation = 1.5
 	light.shadow_enabled = true
+	light.shadow_caster_mask = FarmLighting.SHADOW_CASTERS
 	light.shadow_bias = 0.05
 	light.shadow_normal_bias = 1.0
 	light.light_size = 0.03

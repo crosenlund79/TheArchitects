@@ -10,6 +10,7 @@ extends RefCounted
 ##     allowed to leave its own cell. The surface therefore stays within
 ##     about half a voxel of the original cubes: no melting, no vanishing thin
 ##     parts, silhouettes kept; staircases on organic forms round off.
+## UV = (sharpness, material kind of the quad's voxel).
 ##  3. Colour per quad from its own voxel (no vertex-colour bleeding between
 ##     materials); shared smooth normals plus a per-vertex sharpness the
 ##     shader uses to blend in the flat facet normal (crisp manufactured
@@ -22,11 +23,12 @@ const RATE := 0.6
 const MARGIN := 0.02
 
 
-static func build(v: VoxelVolume) -> Array:
+static func build(v: VoxelVolume, iterations := ITERATIONS, rate := RATE) -> Array:
 	var n := v.n
 	var col := v.col
 	var sharp := v.sharp
 	var has_sharp := sharp.size() == col.size()
+	var has_kind := v.kind.size() == col.size()
 	var cn := n - Vector3i.ONE
 	var cell_vert := PackedInt32Array()
 	cell_vert.resize(cn.x * cn.y * cn.z)
@@ -71,6 +73,7 @@ static func build(v: VoxelVolume) -> Array:
 	# 2. quads: one per voxel-centre edge between a solid and an empty voxel
 	var quads := PackedInt32Array()          ## 4 vertex ids per quad
 	var qcol := PackedInt32Array()
+	var qkind := PackedByteArray()
 	var qout := PackedVector3Array()
 	var axes := [Vector3i(1, 0, 0), Vector3i(0, 1, 0), Vector3i(0, 0, 1)]
 	for y in range(1, n.y - 1):
@@ -101,6 +104,7 @@ static func build(v: VoxelVolume) -> Array:
 						continue
 					quads.append_array(ids)
 					qcol.append(col[i0] if s0 else col[i1])
+					qkind.append((v.kind[i0] if s0 else v.kind[i1]) if has_kind else 1)
 					qout.append(Vector3(e) * (1.0 if s0 else -1.0))
 	var nq := qcol.size()
 	if nq == 0:
@@ -122,10 +126,10 @@ static func build(v: VoxelVolume) -> Array:
 				lb.append(a)
 				nb[b] = lb
 	# 4. constrained, material-weighted relaxation
-	for it in ITERATIONS:
+	for it in iterations:
 		var nxt := pos.duplicate()
 		for i in pos.size():
-			var w := (1.0 - vsharp[i]) * RATE
+			var w := (1.0 - vsharp[i]) * rate
 			if w <= 0.001:
 				continue
 			var l: PackedInt32Array = nb[i]
@@ -170,7 +174,7 @@ static func build(v: VoxelVolume) -> Array:
 			var c2 := cc
 			c2.a = vao[id]
 			cols.append(c2)
-			uvs.append(Vector2(vsharp[id], 0.0))
+			uvs.append(Vector2(vsharp[id], float(qkind[q])))
 		var ring := [base, base + 1, base + 2, base + 3]
 		SmoothMeshers._quad(inds, verts, ring, qout[q])
 	var arr := []

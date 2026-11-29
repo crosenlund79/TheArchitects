@@ -155,7 +155,8 @@ F .................................... flashlight on / off (free)
 Enter ................................ end turn
 WASD / arrows, right-drag ............ pan        Q / E, middle-drag ... rotate
 Mouse wheel .......................... zoom       C ...... house cutaway: auto / on / off
-F3 ................................... FPS        Esc .... menu        H ... this card""", 15)
+F3 ................................... FPS        Esc .... menu        H ... this card
+V .................................... visuals: experimental (smoothed) / original M001""", 15)
 	_help.add_child(l)
 	_help.visible = false
 	root.add_child(_help)

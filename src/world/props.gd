@@ -21,6 +21,10 @@ const STEEL := 0x6a6c6e
 const CERAMIC := 0xc4c4bc
 
 static var _models := {}
+static var _grids := {}
+static var _models_e := {}
+## Visual pass: sharpness per material kind for the experimental props.
+const SHARP := {VoxelModel.RIGID: 0.75, VoxelModel.SOFT: 0.28, VoxelModel.GLOSSY: 0.7, VoxelModel.EMISSIVE: 0.6, VoxelModel.LEAF: 0.2}
 static var _sizes := {}
 
 const F := 0.4   ## house floor height
@@ -191,8 +195,19 @@ static func model(name: String) -> ArrayMesh:
 		if name in ["laundry"]:
 			variant = "plant"
 		_sizes[name] = k.size()
-		_models[name] = k.mesh(variant)
+		var g := k.grid()
+		_grids[name] = g
+		_models[name] = VoxelModel.mesh(g, Vector3.ZERO, variant)
 	return _models[name]
+
+
+## Visual pass: the selectively smoothed version of a model (cached).
+static func model_e(name: String) -> ArrayMesh:
+	if not _models_e.has(name):
+		model(name)
+		var mat := VisualStyle.material("plant" if name == "laundry" else "")
+		_models_e[name] = VisualStyle.smooth_mesh(_grids[name], SHARP, mat)
+	return _models_e[name]
 
 
 ## Places every PLACEMENTS entry under `parent`; returns {name: [nodes]}

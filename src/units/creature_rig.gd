@@ -19,6 +19,10 @@ static var _meshes := {}
 ## Smoothing experiment hook: when valid, (part name, VoxelGrid) -> Mesh
 ## replaces the normal meshing (and the cache). Unused by the game.
 static var part_hook := Callable()
+## Visual pass: when valid, (part name, VoxelGrid) -> Mesh builds an
+## alternative mesh per part, found by alt_of[original mesh].
+static var alt_builder := Callable()
+static var alt_of := {}
 
 var torso: Node3D
 var head: Node3D
@@ -54,7 +58,7 @@ static func _smin(a: float, b: float, k: float) -> float:
 
 ## Builds a part from an SDF callable over the box [lo, hi] (metres).
 static func _part(name: String, lo: Vector3, hi: Vector3, sdf: Callable) -> ArrayMesh:
-	if _meshes.has(name) and not part_hook.is_valid():
+	if _meshes.has(name) and not part_hook.is_valid() and (not alt_builder.is_valid() or alt_of.has(_meshes[name])):
 		return _meshes[name]
 	var n := Vector3i(((hi - lo) / VS).ceil())
 	var g := VoxelGrid.new(n, VS, lo)
@@ -72,7 +76,10 @@ static func _part(name: String, lo: Vector3, hi: Vector3, sdf: Callable) -> Arra
 				g.set_v(x, y, z, 1 if hsh < 0.97 else 4, c)
 	if part_hook.is_valid():
 		return part_hook.call(name, g)
-	_meshes[name] = VoxelModel.mesh(g)
+	if not _meshes.has(name):
+		_meshes[name] = VoxelModel.mesh(g)
+	if alt_builder.is_valid():
+		alt_of[_meshes[name]] = alt_builder.call(name, g)
 	return _meshes[name]
 
 

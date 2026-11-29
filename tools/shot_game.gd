@@ -16,12 +16,15 @@ func _initialize() -> void:
 
 
 func _shot(name: String, frames := 4) -> void:
-	for i in frames:
-		await process_frame
-	var img := get_root().get_texture().get_image()
-	img.save_png(_out.path_join("game_%s.png" % name))
-	print("saved ", name, " prims ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
-		" draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	# both looks of the same moment (visual pass): experimental, then original
+	for style in [true, false]:
+		VisualStyle.set_experimental(style)
+		for i in frames:
+			await process_frame
+		var img := get_root().get_texture().get_image()
+		img.save_png(_out.path_join("game_%s_%s.png" % [name, "exp" if style else "orig"]))
+		print("saved ", name, " ", "exp" if style else "orig", " prims ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+			" draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 
 
 func _cam(focus: Vector3, dist: float, yaw_deg: float) -> void:

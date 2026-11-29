@@ -7,6 +7,7 @@ extends RefCounted
 const PATH := "user://settings.cfg"
 const DEFAULTS := {
 	"master": 0.9, "ambient": 0.9, "effects": 0.9, "quality": "high", "fullscreen": false, "show_fps": false,
+	"visual_style": "experimental",
 }
 ## quality -> what it changes (never anything that decides what can be seen in play)
 const QUALITY := {

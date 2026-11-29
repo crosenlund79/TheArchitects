@@ -38,6 +38,11 @@ var _flicker := {}          ## id -> phase
 var _t := 0.0
 var _stutter := 0.0
 var shadow_budget := 6      ## practical lights allowed to cast shadows
+## Visual pass (performance): lamps, headlights and flashlights take shadows
+## only from render layer 1; the trees' shadow proxies sit on layer 2 and
+## shadow only the moon (they were most of each lamp's shadow pass).
+const SHADOW_CASTERS := 1
+const TREE_SHADOW_LAYER := 2
 
 
 func _ready() -> void:
@@ -108,6 +113,7 @@ func _practical(l: Array) -> void:
 	o.omni_attenuation = 1.4
 	o.light_size = 0.05
 	o.shadow_enabled = bool(l[4]) and bool(k[3])
+	o.shadow_caster_mask = SHADOW_CASTERS
 	o.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	o.shadow_bias = 0.06
 	o.shadow_normal_bias = 1.2
@@ -131,6 +137,7 @@ func add_headlights(truck: Node3D) -> void:
 		sl.spot_angle = 28.0
 		sl.spot_attenuation = 1.1
 		sl.shadow_enabled = s > 0
+		sl.shadow_caster_mask = SHADOW_CASTERS
 		sl.shadow_bias = 0.05
 		truck.add_child(sl)
 		sl.position = Vector3(s * 0.75, 0.8, -2.75)

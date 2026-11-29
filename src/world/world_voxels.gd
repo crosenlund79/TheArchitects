@@ -12,7 +12,7 @@ extends RefCounted
 ## edges. Nothing here runs per frame.
 
 const VS := 0.1
-const CHUNK := 32
+const CHUNK := 64                ## visual pass: 32 -> 64, ~4x fewer chunk meshes / draw calls
 
 enum Layer { MAIN, ROOF, GLASS, HIDDEN }
 

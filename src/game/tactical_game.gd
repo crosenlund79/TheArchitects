@@ -47,6 +47,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_build()
 	hud.set_loading(false)
+	hud.set_mode_text("H  controls      V  visuals: %s" % ("experimental" if VisualStyle.experimental else "original"))
 	_start_player_turn()
 	hud.banner("The First Encounter", UiStyle.ACCENT, 4.0)
 	hud.message("The farmhouse. The lights are on. Nobody has answered the phone since dusk.", UiStyle.TEXT, 7.0)
@@ -84,9 +85,17 @@ func _build() -> void:
 		h._yaw_goal = h.rotation.y
 		h.stepped.connect(_on_stepped)
 		hunters.append(h)
+		_smooth_hunter(h, i)
 	creature = Creature.new()
 	creature.setup(grid)
+	# visual pass: the creature's organic, heavily smoothed parts, built alongside
+	CreatureRig.alt_builder = func(_name: String, g: VoxelGrid) -> Mesh:
+		return VisualStyle.smooth_mesh(g, {1: 0.05, 4: 0.1}, VisualStyle.material("creature"), 12, 0.65)
 	add_child(creature)
+	CreatureRig.alt_builder = Callable()
+	for mi in creature.creature_rig._parts:
+		if CreatureRig.alt_of.has(mi.mesh):
+			VisualStyle.swap(mi, mi.mesh, CreatureRig.alt_of[mi.mesh])
 	creature.place_at(FarmLayout.CREATURE_SPAWN)
 	creature.rotation.y = PI
 	creature._yaw_goal = PI
@@ -115,6 +124,18 @@ func _build() -> void:
 	hud.restart_pressed.connect(func() -> void: get_tree().reload_current_scene())
 	hud.menu_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://src/menu/main_menu.tscn"))
 	print("M001 build: ", map.stats)
+
+
+## Visual pass: a hunter's selectively smoothed part meshes (swapped by V).
+func _smooth_hunter(h: Hunter, i: int) -> void:
+	var look := HunterLooks.look(i)
+	var base := HumanoidSculpt.meshes(look, HumanoidRig.material_for(look))
+	var smooth := VisualStyle.hunter_parts(look, VoxelRig.look_material(true))
+	for mi in h.hunter_rig.parts:
+		for part in base:
+			if base[part] == mi.mesh:
+				VisualStyle.swap(mi, mi.mesh, smooth[part])
+				break
 
 
 func _apply_quality() -> void:
@@ -266,6 +287,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_C:
 				cut_mode = {"auto": "on", "on": "off", "off": "auto"}[cut_mode]
 				hud.message("House cutaway: %s" % cut_mode, UiStyle.DIM, 2.0)
+			KEY_V:
+				VisualStyle.set_experimental(not VisualStyle.experimental)
+				hud.message("Visuals: %s" % ("experimental (smoothed)" if VisualStyle.experimental else "original M001"), UiStyle.ACCENT, 2.5)
+				hud.set_mode_text("H  controls      V  visuals: %s" % ("experimental" if VisualStyle.experimental else "original"))
 		if hud.is_paused() or phase != Phase.PLAYER:
 			return
 		match kc:

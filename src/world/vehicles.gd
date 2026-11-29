@@ -10,6 +10,8 @@ const G := VoxelModel.GLOSSY
 const E := VoxelModel.EMISSIVE
 
 static var _models := {}
+static var _models_e := {}
+const SHARP := {VoxelModel.GLOSSY: 0.55, VoxelModel.RIGID: 0.3, VoxelModel.EMISSIVE: 0.8}
 
 
 static func _wheel(k: PropKit, c: Vector3, radius: float, width: float) -> void:
@@ -96,6 +98,7 @@ static func model(name: String) -> ArrayMesh:
 		else:
 			_estate(k)
 		_models[name] = k.mesh()
+		_models_e[name] = VisualStyle.smooth_mesh(k.grid(), SHARP, VisualStyle.material(""))
 	return _models[name]
 
 
@@ -110,6 +113,7 @@ static func place(parent: Node3D, world: WorldVoxels) -> Dictionary:
 		mi.position = at[0]
 		mi.rotation.y = at[1]
 		parent.add_child(mi)
+		VisualStyle.swap(mi, model(name), _models_e[name])
 		out[name] = mi
 		if world != null:
 			var wa := mi.transform * model(name).get_aabb()
