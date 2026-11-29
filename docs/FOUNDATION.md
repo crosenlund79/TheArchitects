@@ -1,22 +1,22 @@
 # The Architects — Design Foundation
 
-Version 0.6 | 2026-11-29 | Initial design conversation record
+Version 0.7 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
 ## 1. Project vision
 
-A grounded, atmospheric voxel-based tactical strategy game with supernatural horror, combining the full strategic and tactical experience of classic and modern XCOM with an independent supernatural ecosystem and persistent, personality-driven otherworldly intelligences.
+A grounded, atmospheric voxel-based tactical strategy game with eerie supernatural mystery, combining the full strategic and tactical experience of classic and modern XCOM with an independent supernatural ecosystem and persistent, personality-driven otherworldly intelligences.
 
 The player should feel that they are investigating a world that already exists, not simply completing missions generated for their benefit. Fear, uncertainty, character attachment and the consequences of decisions are central to the intended experience.
 
 ## 2. Agreed creative direction
 
 - **Working title:** The Architects (repository created under TheArchitects; name availability not researched).
-- **Genre:** Turn-based tactical strategy with a substantial strategic layer; supernatural horror rather than an extraterrestrial invasion.
+- **Genre:** Turn-based tactical strategy with a substantial strategic layer; eerie supernatural mystery rather than an extraterrestrial invasion or a dedicated horror game.
 - **Core reference:** Original X-COM games and XCOM 2, especially War of the Chosen. Retain the breadth of the experience, not merely tactical battles. Exact mechanics still require research and decisions.
 - **Secondary reference:** Phoenix Point, particularly its ambitions for interconnected systems; the 1993 Syndicate is a major aesthetic reference.
-- **Visual foundation:** Build upon the existing voxel technology, with colors closer to Sirens Went Quiet (SWQ) than a brightly colored arcade voxel style. Lighting is highly important; the intended atmosphere is eerie horror.
+- **Visual foundation:** Build upon the existing voxel technology, with colors closer to Sirens Went Quiet (SWQ) than a brightly colored arcade voxel style. Lighting is highly important; the intended atmosphere is eerie, mysterious and unsettling, with horror as an optional accent.
 - **Audio:** Soundscape is a major creative priority from the outset, not a polish-only concern.
 - **Mythology:** Supernatural creatures and Architects coexist as different inhabitants of a broader supernatural ecosystem. Creatures need not serve Architects. Avoid angels and demons as the foundation of the mythology.
 - **Recurring adversaries:** Persistent boss-like beings should become recognizable characters, inspired by War of the Chosen rather than anonymous encounter bosses.
@@ -74,6 +74,10 @@ Noncommercial intent is not blanket patent immunity; applicable law and territor
 ### Tactical pacing — pure turn-based
 
 Owner decision: retain a pure turn-based tactical experience throughout exploration and combat, consistent with XCOM. Reject real-time exploration followed by a switch into turn-based combat. Exploration, investigation, ambushes and multi-party encounters use the same tactical rules. Continuous ambience and cosmetic animation may support atmosphere without advancing tactical time. Group selection, movement convenience and optional automation remain open usability questions; no automatic multi-turn resolution or separate presentation mode is approved. M001 retains its agreed scope.
+
+### Tone clarification — mystery first
+
+Owner clarification: The Architects is primarily a tactical strategy game about supernatural mystery, not specifically a horror game. Eerie atmosphere, uncertainty, unsettling discoveries, lighting and sound remain central. Horror can arise naturally in suitable encounters but is not a mandatory intensity target or a reason to compromise tactical gameplay. The player should be drawn by curiosity as well as occasional dread; quiet, strange or even wondrous moments are compatible with the direction. R004 remains useful as a reference study, not a requirement to frighten the player constantly. M001's approved features are unchanged; evaluate whether it feels atmospheric, mysterious and intriguing as well as eerie.
 
 ## 4. Research backlog
 
@@ -148,10 +152,11 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D017 | Agreed direction | Architects can have genuine feelings toward individual hunters, independent of their broader stance toward humanity. |
 | D018 | Agreed direction | Noncommercial hobby project for now; prioritize creative exploration, preserve independent and revisable relationship design, and review IP risks before release. |
 | D019 | Agreed direction | Pure turn-based tactical gameplay throughout exploration and combat; no real-time-to-turn-based transition. |
+| D020 | Agreed direction | Eerie supernatural mystery is the primary tone; horror is an accent, not the defining genre or a mandatory intensity target. |
 
 ## 8. First prototype — M001: The First Encounter
 
-Owner approved the proposed direction on 2026-11-29. A small rural environment with a furnished house, four controllable hunters, isometric camera with rotation and zoom, darkness, working lights and flashlights, unsettling ambient audio, basic turn-based movement and combat, and one unknown supernatural creature. Primary question: can a turn-based voxel game feel genuinely eerie?
+Owner approved the proposed direction on 2026-11-29. A small rural environment with a furnished house, four controllable hunters, isometric camera with rotation and zoom, darkness, working lights and flashlights, unsettling ambient audio, basic turn-based movement and combat, and one unknown supernatural creature. Primary question: can a turn-based voxel tactical game feel genuinely eerie, mysterious and compelling?
 
 Exclude the strategic map, base building, research tree and Architects from M001. This is approval of prototype direction, not authorization to begin implementation or approval of a specific technical mission brief. Exact action economy, combat rules, creature, assets and performance targets remain to be decided. No gameplay numbers or final art specifications are approved.
 
