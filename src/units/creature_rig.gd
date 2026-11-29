@@ -16,6 +16,9 @@ const PALE := Color8(0x6a, 0x64, 0x5a)
 const WET := Color8(0x3a, 0x22, 0x20)
 
 static var _meshes := {}
+## Smoothing experiment hook: when valid, (part name, VoxelGrid) -> Mesh
+## replaces the normal meshing (and the cache). Unused by the game.
+static var part_hook := Callable()
 
 var torso: Node3D
 var head: Node3D
@@ -51,7 +54,7 @@ static func _smin(a: float, b: float, k: float) -> float:
 
 ## Builds a part from an SDF callable over the box [lo, hi] (metres).
 static func _part(name: String, lo: Vector3, hi: Vector3, sdf: Callable) -> ArrayMesh:
-	if _meshes.has(name):
+	if _meshes.has(name) and not part_hook.is_valid():
 		return _meshes[name]
 	var n := Vector3i(((hi - lo) / VS).ceil())
 	var g := VoxelGrid.new(n, VS, lo)
@@ -67,6 +70,8 @@ static func _part(name: String, lo: Vector3, hi: Vector3, sdf: Callable) -> Arra
 				if d > -VS * 1.2 and hsh > 0.82:
 					c = c.lerp(PALE, 0.35)              # dry flaking ridges
 				g.set_v(x, y, z, 1 if hsh < 0.97 else 4, c)
+	if part_hook.is_valid():
+		return part_hook.call(name, g)
 	_meshes[name] = VoxelModel.mesh(g)
 	return _meshes[name]
 

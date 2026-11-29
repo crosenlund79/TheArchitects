@@ -24,6 +24,7 @@ var _drag_rotate := false
 var _drag_pan := false
 var listener: AudioListener3D
 var enabled := true
+var zoom_min := ZOOM_MIN           ## the smoothing lab lets you get closer
 
 
 func _ready() -> void:
@@ -46,7 +47,7 @@ func focus_on(p: Vector3, instant := false) -> void:
 
 func pitch_deg() -> float:
 	var t := (distance - ZOOM_MIN) / (ZOOM_MAX - ZOOM_MIN)
-	return lerpf(PITCH_CLOSE, PITCH_FAR, clampf(pow(t, 0.7), 0.0, 1.0))
+	return lerpf(PITCH_CLOSE, PITCH_FAR, pow(clampf(t, 0.0, 1.0), 0.7))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -55,9 +56,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
-			_goal_distance = clampf(_goal_distance / 1.13, ZOOM_MIN, ZOOM_MAX)
+			_goal_distance = clampf(_goal_distance / 1.13, zoom_min, ZOOM_MAX)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
-			_goal_distance = clampf(_goal_distance * 1.13, ZOOM_MIN, ZOOM_MAX)
+			_goal_distance = clampf(_goal_distance * 1.13, zoom_min, ZOOM_MAX)
 		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
 			_drag_rotate = mb.pressed
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:

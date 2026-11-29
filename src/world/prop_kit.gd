@@ -39,6 +39,11 @@ func size() -> Vector3:
 
 
 func mesh(variant := "") -> ArrayMesh:
+	return VoxelModel.mesh(grid(), Vector3.ZERO, variant)
+
+
+## The voxel grid the boxes make (also used by the smoothing experiment).
+func grid() -> VoxelGrid:
 	var o := (lo / VS).floor() * VS
 	var n := Vector3i(((hi - o) / VS).ceil()) + Vector3i.ONE
 	var g := VoxelGrid.new(n, VS, o)
@@ -64,4 +69,4 @@ func mesh(variant := "") -> ArrayMesh:
 						var h := VoxelMesher.hash3(x, y, z) - 0.5
 						cc = Color(cc.r * (1.0 + h * jit), cc.g * (1.0 + h * jit), cc.b * (1.0 + h * jit))
 					g.set_v(x, y, z, kind, cc)
-	return VoxelModel.mesh(g, Vector3.ZERO, variant)
+	return g

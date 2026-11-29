@@ -36,7 +36,9 @@ func _ready() -> void:
 	_menu.custom_minimum_size = Vector2(260, 0)
 	_menu.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(_menu)
-	for spec in [["Play", _play], ["Settings", _show_settings], ["Exit", func() -> void: get_tree().quit()]]:
+	for spec in [["Play", _play], ["Settings", _show_settings],
+			["Visual lab: smoothing test", func() -> void: get_tree().change_scene_to_file("res://src/experiments/smoothing/smoothing_lab.tscn")],
+			["Exit", func() -> void: get_tree().quit()]]:
 		var b := Button.new()
 		b.text = spec[0]
 		b.custom_minimum_size = Vector2(260, 44)
