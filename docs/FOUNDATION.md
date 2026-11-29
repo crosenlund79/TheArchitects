@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.7 | 2026-11-29 | Initial design conversation record
+Version 0.8 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -79,6 +79,10 @@ Owner decision: retain a pure turn-based tactical experience throughout explorat
 
 Owner clarification: The Architects is primarily a tactical strategy game about supernatural mystery, not specifically a horror game. Eerie atmosphere, uncertainty, unsettling discoveries, lighting and sound remain central. Horror can arise naturally in suitable encounters but is not a mandatory intensity target or a reason to compromise tactical gameplay. The player should be drawn by curiosity as well as occasional dread; quiet, strange or even wondrous moments are compatible with the direction. R004 remains useful as a reference study, not a requirement to frighten the player constantly. M001's approved features are unchanged; evaluate whether it feels atmospheric, mysterious and intriguing as well as eerie.
 
+### Visual identity — realistic voxels and meaningful darkness
+
+Owner-approved direction: realistic voxel environments, rotatable and zoomable tactical camera (exact angle and limits remain open), SWQ-aligned colors and strong light/shadow contrast, and realistic human characters with a target detail level potentially above SWQ's newer detailed models. Some selected areas may approach near-total darkness (roughly 90% black as a visual ambition, not a measured rendering target); this does not apply to the entire map. Darkness should be a meaningful tactical obstacle that players can compensate for using items and abilities. Keep essential orders and tactical feedback readable without automatically revealing unseen information or flattening the atmosphere. Exact visibility rules, light sources, equipment, abilities, costs and character resolution are open. Flashlights and working lights are already in M001; additional items and abilities are not automatically in scope. Prioritize establishing and evaluating this look in the visual prototype before further expansion of investigation and strategic systems.
+
 ## 4. Research backlog
 
 These are candidate sources and research questions, not completed deep dives. Links were identified in the design conversation and should be checked when research begins. Verify licenses before any code reuse; use independent implementations unless reuse is specifically authorized and compatible.
@@ -153,6 +157,8 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D018 | Agreed direction | Noncommercial hobby project for now; prioritize creative exploration, preserve independent and revisable relationship design, and review IP risks before release. |
 | D019 | Agreed direction | Pure turn-based tactical gameplay throughout exploration and combat; no real-time-to-turn-based transition. |
 | D020 | Agreed direction | Eerie supernatural mystery is the primary tone; horror is an accent, not the defining genre or a mandatory intensity target. |
+| D021 | Agreed direction | Realistic voxel environments and characters; SWQ color direction, strong light/shadow contrast, rotatable and zoomable camera. Character detail may exceed newer SWQ models. |
+| D022 | Agreed direction | Selected areas may be extremely dark; players can compensate through items and abilities. Preserve tactical readability without revealing unknown threats. |
 
 ## 8. First prototype — M001: The First Encounter
 
