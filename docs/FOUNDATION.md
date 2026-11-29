@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.2 | 2026-11-29 | Initial design conversation record
+Version 0.3 | 2026-11-29 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -50,6 +50,12 @@ Investigate turn-based combat, cover, line of sight, concealment, overwatch, inj
 ### Horror direction
 
 Proposed techniques include practical lighting, darkness, flashlights, electrical failure, sound propagation, silence, distant sounds and environmental evidence. Study how to create fear without needing a visible enemy. Distinguish atmosphere from mechanical effects and assess accessibility. No specific palette or graphical treatment is finalized beyond the broad direction.
+
+### Loss, sacrifice and the fate of fallen hunters
+
+Agreed design direction: make meaningful personnel loss a natural part of the campaign, without predetermined scripted deaths of specific characters. Explore difficult rescue/extraction choices, missions where saving everyone may be nearly impossible, player-selected sacrifices, strategic trade-offs involving personnel, capture, and voluntary sacrifices arising from established personalities and relationships. Loss should follow intelligible circumstances and systemic consequences, rather than a cutscene arbitrarily removing a valued hunter. Whether any sacrifice is strictly unavoidable, and the precise fairness rules, remain open.
+
+The owner also expressed strong interest in the souls of lost soldiers remaining relevant to the campaign. Explore post-mortem contact, echoes, trapped or captured souls, corruption, and possible recovery through the Listening Room or other-realm activity. These are exploratory possibilities, not approved mechanics or established metaphysical facts. Preserve the emotional and strategic significance of death; resurrection, its authenticity, costs and availability remain open. No expansion of M001 is authorized.
 
 ## 4. Research backlog
 
@@ -116,8 +122,9 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D009 | Exploring | Three-way contested relic missions and autonomous strategic competition. |
 | D010 | Research | Study reference games and audit existing technology before selecting implementation scope. |
 | D011 | Agreed direction | Public repository documentation is acceptable for now. |
-
 | D012 | Agreed direction | M001 — The First Encounter: bounded atmospheric tactical prototype (see below). |
+| D013 | Agreed direction | Meaningful losses through systemic pressure, difficult choices, capture or character-driven sacrifice; no predetermined scripted death of a specific hunter. |
+| D014 | Exploring | Fallen hunters' souls or echoes may continue to affect the campaign; recovery and resurrection remain open. |
 
 ## 8. First prototype — M001: The First Encounter
 
