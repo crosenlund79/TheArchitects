@@ -156,4 +156,4 @@ Exclude the strategic map, base building, research tree and Architects from M001
 - [R002 — The Phoenix Point Vision](research/R002_PHOENIX_POINT_VISION.md)
 - [R003 — The Living Adversary](research/R003_THE_LIVING_ADVERSARY.md)
 - [R003A — Resonance and Consequential Choices](research/R003A_RESONANCE_AND_CHOICES.md)
-
+- [R004 — The Art of Fear](research/R004_THE_ART_OF_FEAR.md)
