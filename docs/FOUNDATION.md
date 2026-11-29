@@ -1,0 +1,120 @@
+# The Architects — Design Foundation
+
+Version 0.1 | 2026-11-29 | Initial design conversation record
+
+**Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
+
+## 1. Project vision
+
+A grounded, atmospheric voxel-based tactical strategy game with supernatural horror, combining the full strategic and tactical experience of classic and modern XCOM with an independent supernatural ecosystem and persistent, personality-driven otherworldly intelligences.
+
+The player should feel that they are investigating a world that already exists, not simply completing missions generated for their benefit. Fear, uncertainty, character attachment and the consequences of decisions are central to the intended experience.
+
+## 2. Agreed creative direction
+
+- **Working title:** The Architects (repository created under TheArchitects; name availability not researched).
+- **Genre:** Turn-based tactical strategy with a substantial strategic layer; supernatural horror rather than an extraterrestrial invasion.
+- **Core reference:** Original X-COM games and XCOM 2, especially War of the Chosen. Retain the breadth of the experience, not merely tactical battles. Exact mechanics still require research and decisions.
+- **Secondary reference:** Phoenix Point, particularly its ambitions for interconnected systems; the 1993 Syndicate is a major aesthetic reference.
+- **Visual foundation:** Build upon the existing voxel technology, with colors closer to Sirens Went Quiet (SWQ) than a brightly colored arcade voxel style. Lighting is highly important; the intended atmosphere is eerie horror.
+- **Audio:** Soundscape is a major creative priority from the outset, not a polish-only concern.
+- **Mythology:** Supernatural creatures and Architects coexist as different inhabitants of a broader supernatural ecosystem. Creatures need not serve Architects. Avoid angels and demons as the foundation of the mythology.
+- **Recurring adversaries:** Persistent boss-like beings should become recognizable characters, inspired by War of the Chosen rather than anonymous encounter bosses.
+
+## 3. Ideas under exploration
+
+### The Alignment
+
+The Architects may be competing for Earth as a rare celestial alignment approaches, thinning the veil between realms. This may explain increasing supernatural disturbances and competition for artifacts. The purpose of Earth to each Architect, the nature of the alignment and its ultimate consequences remain open. No campaign countdown, automatic defeat or specific number of Architects is approved.
+
+### Contested relic missions
+
+A proposed encounter involves three autonomous parties: the player and two competing supernatural factions attempting to recover a relic or artifact. Each faction has its own objective and can oppose the others. Consider extraction, stealth, opportunistic intervention and persistent ownership of contested artifacts. The exact action economy, turn order, AI, mission victory conditions and artifact progression are open.
+
+### The Architects as characters
+
+Explore authored personalities, different ambitions, relationships, rivalries, evolving opinions of humanity and memory of prior encounters. Some may negotiate, manipulate, assist or oppose humans; not every Architect must be a final boss. Specific names, personalities, motives, powers and roster size are not approved.
+
+### Other-realm surveillance (working name: The Listening Room)
+
+The player could establish a communication/surveillance facility staffed by special agents using researched equipment to observe the other realm. Observing it risks discovery and confrontation by the Architects. Explore intelligence gain versus exposure, operator strain, unsolicited contact and recurring relationships. Exact facility progression, effects and numbers are not approved.
+
+### Strategic layer
+
+Investigate base management, recruitment, research, manufacture, funding, intelligence, autonomous factions, evolving incidents, artifacts, outposts and persistent personnel. An incident escalation system may replace parts of UFO detection/interception; a direct equivalent is not required. These are candidates, not a finalized feature checklist.
+
+### Tactical layer
+
+Investigate turn-based combat, cover, line of sight, concealment, overwatch, injuries, inventory, environmental interaction, destructibility and verticality. Consider investigation and uncertainty before combat, creature-specific weaknesses, and missions where recovery or extraction matters more than extermination. No specific ruleset or grid has been selected.
+
+### Horror direction
+
+Proposed techniques include practical lighting, darkness, flashlights, electrical failure, sound propagation, silence, distant sounds and environmental evidence. Study how to create fear without needing a visible enemy. Distinguish atmosphere from mechanical effects and assess accessibility. No specific palette or graphical treatment is finalized beyond the broad direction.
+
+## 4. Research backlog
+
+These are candidate sources and research questions, not completed deep dives. Links were identified in the design conversation and should be checked when research begins. Verify licenses before any code reuse; use independent implementations unless reuse is specifically authorized and compatible.
+
+| Priority | Source | Research focus |
+| --- | --- | --- |
+| High | Original X-COM / [OpenXcom](https://github.com/OpenXcom/OpenXcom) / [UFOpaedia](https://www.ufopaedia.org/) | Tactical and strategic mechanics inventory; time units, inventories, visibility, campaign simulation |
+| High | XCOM 2: War of the Chosen / [Community Highlander](https://github.com/X2CommunityCore/X2WOTCCommunityHighlander) | Persistent adversaries, soldier progression, bonds, concealment, tactical rules and modding interfaces |
+| High | Phoenix Point / [wiki](https://wiki.phoenixpoint.com/) / early developer interviews / [Terror from the Void](https://github.com/Voland163/TFTV) | Original vision versus shipped game; autonomous factions, enemy evolution, anatomical targeting and strategic trade-offs |
+| High | [The X-Com Files](https://github.com/SolariusScorch/XComFiles) | Supernatural investigation and progression in an X-COM-like framework |
+| High | Syndicate (1993) | Isometric presentation, environment proportions, civilians, grounded urban atmosphere |
+| High | Aliens: Dark Descent; Darkwood; Alien: Isolation | Squad horror, uncertainty, lighting, sound and tension without constant combat |
+| High | Control; Phasmophobia | Supernatural research, otherworldly entities, evidence and identification |
+| Medium | Shadow of War; Jagged Alliance 3; Darkest Dungeon | Recurring personalities, grudges, character relationships and psychological effects |
+| Medium | Phantom Doctrine; Invisible, Inc. | Surveillance, covert operations, strategic intelligence and escalating danger |
+| Medium | Xenonauts 2; Othercide; The Lamplighters League | Alternate tactical rules and supernatural tactical design |
+| Medium | The Thaumaturge; F.E.A.R. | Folklore and paranormal atmosphere |
+| Technical | Teardown; [GDC Vault](https://gdcvault.com/) | Voxel destruction, performance and documented development lessons |
+
+For each research pass, distinguish observed mechanics, developer-stated intentions, player feedback, proposed lessons and explicit project decisions. Avoid feature accumulation merely because a reference contains an interesting mechanic.
+
+## 5. Technology reuse backlog
+
+Existing project candidates (not audited):
+
+- SirensWentQuiet: primary visual reference; voxel architecture, characters, props, lighting and destruction.
+- VoxelRacing / HyperCars: voxel model pipelines, vehicle assets, destruction and recurring personality systems.
+- Crusoe: terrain and vegetation performance experiments.
+- Wolf of the Deep: intelligence, detection, time progression and soundscape concepts.
+- Chicago, 1932: urban environments and persistent NPC concepts.
+- DragonLands: overworld and fog-of-war concepts.
+- _StarterGodotPack: engineering conventions and replaceable asset architecture.
+
+Audit actual code and licenses before importing any module. Existing voxel technology is the intended foundation, not proof that all required systems exist or are performant. Specific engine version, rendering architecture and implementation scope remain open.
+
+## 6. Open decisions
+
+1. What organization does the player lead, and what does it already know?
+2. What is the starting time period and geographic scope?
+3. What is the true nature of the other realm and the veil?
+4. Why do the Architects want Earth, and how many are active?
+5. What does the alignment permit, and can it be altered?
+6. What do artifacts do, and how does ownership affect the campaign?
+7. How do independent supernatural species interact with each other and humanity?
+8. What is the tactical ruleset (movement, action economy, cover, detection, time)?
+9. How much simulation runs autonomously on the strategic map?
+10. How does the Listening Room function, and what consequences can contact have?
+11. Which visual, audio and performance targets define the first prototype?
+12. What is the smallest meaningful playable slice, once we choose to implement?
+
+## 7. Decision log
+
+| ID | Status | Decision / proposal |
+| --- | --- | --- |
+| D001 | Agreed direction | Full XCOM-inspired tactical and strategic experience in voxels. |
+| D002 | Agreed direction | Supernatural horror; no angel/demon-centric mythology. |
+| D003 | Agreed direction | Independent supernatural ecosystem; Architects need not command all creatures. |
+| D004 | Agreed direction | SWQ-aligned colors, eerie atmosphere, lighting and soundscape prioritized. |
+| D005 | Agreed direction | Persistent, recognizable antagonist characters as a design goal. |
+| D006 | Working title | The Architects. Title availability pending. |
+| D007 | Exploring | Special agents and researched equipment for risky two-way other-realm surveillance. |
+| D008 | Exploring | Celestial alignment, thinning veil and competing Architects. |
+| D009 | Exploring | Three-way contested relic missions and autonomous strategic competition. |
+| D010 | Research | Study reference games and audit existing technology before selecting implementation scope. |
+| D011 | Agreed direction | Public repository documentation is acceptable for now. |
+
+No gameplay numbers, character names, story outcomes, art specifications or production milestones are approved by this initial record.
