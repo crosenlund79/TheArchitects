@@ -42,6 +42,13 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.45;
 	ROUGHNESS = roughness;
 	SPECULAR = 0.35;
+	if (mode == 2) {
+		// interpolated smooth normals can face away from the camera at the
+		// silhouette (specular spikes that bloom): keep them facing the viewer
+		vec3 nn = normalize(NORMAL);
+		float nv = dot(nn, VIEW);
+		NORMAL = nv < 0.08 ? normalize(nn + VIEW * (0.08 - nv)) : nn;
+	}
 	if (mode == 1) {
 		int m = int(v_mask + 0.5);
 		vec3 n = v_flat;
@@ -55,6 +62,8 @@ void fragment() {
 		n = normalize(n);
 		// blend toward the smooth vertex normal on the flat middle of the face
 		NORMAL = normalize(mix(n, normalize(NORMAL), smooth_amount * smoothstep(0.0, 1.0, edge)));
+		float nv = dot(NORMAL, VIEW);
+		NORMAL = nv < 0.08 ? normalize(NORMAL + VIEW * (0.08 - nv)) : NORMAL;
 		// a hint of edge darkening (fades out when voxels get tiny on screen)
 		float px = length(fwidth(UV));
 		ALBEDO *= 1.0 - 0.12 * (1.0 - edge) * (1.0 - smoothstep(0.25, 0.6, px));

@@ -256,8 +256,9 @@ static func surface_nets(v: VoxelVolume) -> Array:
 							var zz := z + dz
 							if xx < 0 or yy < 0 or zz < 0 or xx >= n.x or yy >= n.y or zz >= n.z:
 								continue
-							var cv := v.col[(yy * n.z + zz) * n.x + xx]
-							if cv < 0 or cv > 0xffffff:
+							var vi2 := (yy * n.z + zz) * n.x + xx
+							var cv := v.col[vi2]
+							if cv < 0 or cv > 0xffffff or not _exposed(v, xx, yy, zz):
 								continue
 							var dd := Vector3(xx, yy, zz).distance_squared_to(p)
 							if dd < bd:
@@ -330,6 +331,17 @@ static func surface_nets(v: VoxelVolume) -> Array:
 	arr[Mesh.ARRAY_COLOR] = cols
 	arr[Mesh.ARRAY_INDEX] = inds
 	return arr
+
+
+## True if the voxel has an empty face neighbour (only those are painted).
+static func _exposed(v: VoxelVolume, x: int, y: int, z: int) -> bool:
+	if x <= 0 or y <= 0 or z <= 0 or x >= v.n.x - 1 or y >= v.n.y - 1 or z >= v.n.z - 1:
+		return true
+	var i := (y * v.n.z + z) * v.n.x + x
+	var sx := v.n.x
+	var sxz := v.n.x * v.n.z
+	return v.col[i - 1] < 0 or v.col[i + 1] < 0 or v.col[i - sx] < 0 or v.col[i + sx] < 0 \
+		or v.col[i - sxz] < 0 or v.col[i + sxz] < 0
 
 
 ## Two triangles for quad q (vertex indices in ring order), front faces
