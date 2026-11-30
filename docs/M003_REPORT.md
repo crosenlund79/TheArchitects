@@ -102,7 +102,7 @@ The M002 station also took ~27 s here, but with the window frozen.
 
 ## Verification
 
-- **Tests:** `godot --headless --path . --script tests/run_tests.gd` → **191 passed, 0 failed**. That covers M001 and M002 plus new checks: the smoothing rules, and the connected loop from New Game to the station and back.
+- **Tests:** `godot --headless --path . --script tests/run_tests.gd` → **193 passed, 0 failed**. That covers M001 and M002 plus new checks: the smoothing rules, and the connected loop from New Game to the station and back.
 - **Exported build:** the exact Windows pack (`--export-pack "Windows Desktop"`) was run from outside the project with `-- --smoke`. It played the whole loop with no errors.
 - **CI:** the Windows `.exe` is built by CI. It was not launched on Windows here.
 

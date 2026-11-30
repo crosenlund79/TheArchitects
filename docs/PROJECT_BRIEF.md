@@ -32,7 +32,7 @@ Active game: **The Architects**. Creative direction lives in [`FOUNDATION.md`](F
   - The loading screen animates during heavy builds.
   - A Windows build exists.
   - Basic smoke verification only.
-- **Relevant module tests:** `tests/run_tests.gd`, 191 checks, including the smoothing rules and the connected loop.
+- **Relevant module tests:** `tests/run_tests.gd`, 193 checks, including the smoothing rules and the connected loop.
 - **Relevant integration/manual checks:** The owner's playtest. See `docs/M003_REPORT.md`.
 - **Previous objectives:** M001 — The First Encounter; M002 — The Old Station (visual prototypes).
 
