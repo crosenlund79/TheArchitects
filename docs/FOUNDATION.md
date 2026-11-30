@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.9 | 2026-11-30 | Initial design conversation record
+Version 0.10 | 2026-11-30 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -95,6 +95,8 @@ Owner direction: hunters can develop genuine romantic relationships and become c
 
 Investigate reusing SirensWentQuiet's building system for the Old Station, while avoiding a material-gathering/crafting economy or detailed construction logistics. Owner's proposed approach: construction is an ordinary ability/task; assign one or more people to build while others deploy. The primary trade-off is personnel availability and time. A specialist assigned to a needed facility may therefore be unavailable for an urgent field mission, and personal relationships can make those decisions emotionally consequential. Investigate physical room/facility construction or repurposing with a simple staffing/time model. Flat worker contribution, job durations, interruption, optional resources, placement freedom, and exact reuse are exploratory; no code audit of SWQ construction is claimed here.
 
+Owner's follow-up construction concept: freely design a prospective build as a template/blueprint before committing it; on commitment, assigned personnel physically work on the planned construction, visibly walking between storage and the worksite carrying tools and materials. Explore visible staged completion of walls, fixtures and equipment. Keep the existing lightweight staffing/time approach; visual deliveries need not imply a detailed stockpile economy. Proposed implementation: a persistent progress counter and committed blueprint orders drive completion, with worker routes and carrying/work animations representing those jobs rather than requiring exact material accounting. Allow reassignment and resumed progress as a candidate rule. Exact construction simulation, pathfinding, scheduling, and facility validity rules remain open; no implementation authorized by this note.
+
 ### Recent visual and setting work
 
 M002 visual direction: an old combined fire/police station repurposed as HQ and a town/region overview, using SWQ city visualization where practical. The regional setting near an approaching alignment and discovery of systematic strange radio waves by technically minded locals using repurposed equipment and a modified antenna are leading narrative concepts, not finalized campaign rules. The latest hybrid selective smoothing direction is preferred for visual evaluation; exact asset-level treatment remains revisable. AI-assisted 3D asset creation from hand-drawn sketches (Meshy/Tripo comparison and GLB/voxel integration) is deferred to a future experiment, not an implementation requirement.
@@ -177,7 +179,7 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D022 | Agreed direction | Selected areas may be extremely dark; players can compensate through items and abilities. Preserve tactical readability without revealing unknown threats. |
 | D023 | Agreed prototype baseline | Three AP per hunter per turn; tune through playtesting, with individual action costs still open. |
 | D024 | Agreed direction | Hunters can form genuine romantic relationships and become couples; keep relationships lightweight and personally meaningful. |
-| D025 | Exploring | SWQ-style HQ construction with simple worker assignments and time, rather than a deep materials economy. |
+| D025 | Exploring | SWQ-style HQ construction with editable templates before commitment, simple worker assignments and time, visible trips carrying tools/materials, rather than a deep materials economy. |
 | D026 | Agreed visual prototype direction | M002: old combined fire/police station and town/region visual prototypes; final regional campaign scope remains open. |
 | D027 | Research backlog | AI-assisted 3D assets from owner sketches, including Meshy/Tripo and potential voxel integration. |
 
