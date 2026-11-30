@@ -108,6 +108,62 @@ static func build(name: String, k: PropKit) -> String:
 			k.add(Vector3(-0.2, 0.08, -0.2), Vector3(0.2, 0.22, 0.2), G, 0x3a4a3e)
 			k.carve(Vector3(-0.16, 0.08, -0.16), Vector3(0.16, 0.18, 0.16))
 			k.cbox(Vector3(0, 0.12, 0), Vector3(0.1, 0.1, 0.1), E, 0xf0d8a8, 0.0)
+		# --- M003 light fixtures --------------------------------------------------------
+		"pendant":
+			# an enamel shade on a cord (origin at its base; the cord reaches 0.9 m up)
+			k.cbox(Vector3(0, 0.6, 0), Vector3(0.025, 0.6, 0.025), R, 0x1e1e1e)
+			k.add(Vector3(-0.24, 0.04, -0.24), Vector3(0.24, 0.16, 0.24), G, 0x3e4a40)
+			k.add(Vector3(-0.12, 0.16, -0.12), Vector3(0.12, 0.3, 0.12), G, 0x3e4a40)
+			k.carve(Vector3(-0.2, 0.04, -0.2), Vector3(0.2, 0.12, 0.2))
+			k.cbox(Vector3(0, 0.1, 0), Vector3(0.1, 0.08, 0.1), E, 0xf4dcb0, 0.0)
+		"highbay":
+			k.cbox(Vector3(0, 0.55, 0), Vector3(0.03, 0.7, 0.03), R, 0x1e1e1e)
+			k.add(Vector3(-0.32, 0.0, -0.32), Vector3(0.32, 0.14, 0.32), G, 0x4a4e48)
+			k.add(Vector3(-0.18, 0.14, -0.18), Vector3(0.18, 0.24, 0.18), G, 0x4a4e48)
+			k.carve(Vector3(-0.28, 0.0, -0.28), Vector3(0.28, 0.08, 0.28))
+			k.cbox(Vector3(0, 0.06, 0), Vector3(0.14, 0.1, 0.14), E, 0xf0d8a8, 0.0)
+		"sconce":
+			# a wall lamp: back plate on the wall (+Z), a frosted shade
+			k.cbox(Vector3(0, 0, 0.05), Vector3(0.12, 0.2, 0.03), G, 0x6a5a3a)
+			k.cbox(Vector3(0, -0.02, -0.06), Vector3(0.03, 0.03, 0.2), G, 0x6a5a3a)
+			k.cbox(Vector3(0, 0.04, -0.17), Vector3(0.16, 0.16, 0.16), E, 0xe8d8b8, 0.0)
+		"gooseneck":
+			# an exterior barn light over a door: wall plate, curved arm, shade
+			k.cbox(Vector3(0, 0, 0.04), Vector3(0.14, 0.2, 0.04), G, 0x2e3430)
+			for i in 6:
+				var a := i / 5.0
+				k.cbox(Vector3(0, 0.1 * sin(a * PI) + a * -0.06, -a * 0.45), Vector3(0.04, 0.04, 0.1), G, 0x2e3430)
+			k.add(Vector3(-0.2, -0.22, -0.75), Vector3(0.2, -0.08, -0.35), G, 0x2e3430)
+			k.carve(Vector3(-0.16, -0.22, -0.71), Vector3(0.16, -0.14, -0.39))
+			k.cbox(Vector3(0, -0.17, -0.55), Vector3(0.1, 0.08, 0.1), E, 0xf0d0a0, 0.0)
+		"picture_light":
+			# a brass picture lamp over the evidence board
+			k.cbox(Vector3(0, 0, 0.03), Vector3(0.08, 0.1, 0.03), G, 0x8a7444)
+			k.cbox(Vector3(0, 0.02, -0.1), Vector3(0.03, 0.03, 0.22), G, 0x8a7444)
+			k.cbox(Vector3(0, 0, -0.22), Vector3(1.2, 0.07, 0.08), G, 0x8a7444)
+			k.cbox(Vector3(0, -0.04, -0.22), Vector3(1.1, 0.02, 0.05), E, 0xf4e0b8, 0.0)
+		# --- M003 the Command Center --------------------------------------------------
+		"model_table":
+			# a heavy work table, the region model sits on its top (0.82 m)
+			k.cbox(Vector3(0, 0.79, 0), Vector3(3.4, 0.06, 2.8), R, 0x4e3a2a)
+			k.cbox(Vector3(0, 0.7, -1.38), Vector3(3.4, 0.12, 0.04), R, 0x3e2e22)
+			k.cbox(Vector3(0, 0.7, 1.38), Vector3(3.4, 0.12, 0.04), R, 0x3e2e22)
+			for sx in [-1, 1]:
+				for sz in [-1, 1]:
+					k.cbox(Vector3(sx * 1.6, 0.38, sz * 1.3), Vector3(0.1, 0.76, 0.1), R, 0x3e2e22)
+			k.cbox(Vector3(0, 0.18, 0), Vector3(3.2, 0.04, 2.6), R, 0x46342a)          # lower shelf
+			for i in 6:
+				k.cbox(Vector3(-1.2 + i * 0.45, 0.25, 0.2 * sin(i)), Vector3(0.35, 0.1, 0.45), R, [0xb8b0a0, 0x9a8a6a, 0xa8a090][i % 3])   # rolled maps, folders
+		"evidence_frame":
+			# the frame round the evidence board (the board itself is a textured panel)
+			k.cbox(Vector3(0, 0.0, 0.04), Vector3(5.8, 0.08, 0.06), R, 0x3a2c20)
+			k.cbox(Vector3(0, 2.02, 0.04), Vector3(5.8, 0.08, 0.06), R, 0x3a2c20)
+			for sx in [-2.86, 2.86]:
+				k.cbox(Vector3(sx, 1.01, 0.04), Vector3(0.08, 2.1, 0.06), R, 0x3a2c20)
+			k.cbox(Vector3(0, 1.01, 0.06), Vector3(5.7, 2.0, 0.02), R, 0x6e5236)        # cork backing
+			k.cbox(Vector3(-2.3, -0.06, -0.06), Vector3(0.8, 0.04, 0.12), R, 0x3a2c20)  # a ledge with a few things on it
+			k.cbox(Vector3(-2.5, -0.01, -0.06), Vector3(0.12, 0.06, 0.03), G, 0xa02a24)
+			k.cbox(Vector3(-2.2, -0.01, -0.06), Vector3(0.14, 0.04, 0.06), R, 0xc8c0a8)
 		"blinds":
 			for i in 18:
 				k.cbox(Vector3(0, 0.06 + i * 0.1, 0), Vector3(1.4, 0.03, 0.06), R, 0xa8a290, 0.04)

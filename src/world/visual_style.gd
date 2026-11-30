@@ -114,7 +114,27 @@ static func hunter_sharpness(vol: VoxelVolume, part: String, skin: int) -> void:
 
 ## The 15 experimental part meshes of a hunter look ({part: ArrayMesh}),
 ## built in parallel on the WorkerThreadPool.
+static var _parts_cache := {}
+static var _parts_mutex := Mutex.new()
+
+
 static func hunter_parts(look: Dictionary, material: Material) -> Dictionary:
+	# M003: cached per look for the session (the station, the mission and
+	# every return trip share the smoothed figures); built on any thread
+	var key := str(look.get("key", "")) + "#" + str(material.get_instance_id())
+	_parts_mutex.lock()
+	var hit: Variant = _parts_cache.get(key)
+	_parts_mutex.unlock()
+	if hit != null:
+		return hit
+	var built := _hunter_parts_build(look, material)
+	_parts_mutex.lock()
+	_parts_cache[key] = built
+	_parts_mutex.unlock()
+	return built
+
+
+static func _hunter_parts_build(look: Dictionary, material: Material) -> Dictionary:
 	var sculpt := HumanoidSculpt.new(look)
 	var skin := int((look["face"] as Dictionary).get("skin", 0xc89a80))
 	var jobs := []

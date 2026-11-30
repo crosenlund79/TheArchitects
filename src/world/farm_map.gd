@@ -94,15 +94,10 @@ func _merge_props(root: Node3D) -> void:
 			continue
 		var merged := []
 		for style in 2:
-			var st := SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var list := []
 			for it in items:
-				var m: ArrayMesh = Props.model(it[0]) if style == 0 else Props.model_e(it[0])
-				if m.get_surface_count() > 0:
-					st.append_from(m, 0, it[1])
-			var mesh := st.commit()
-			if mesh.get_surface_count() > 0:
-				mesh.surface_set_material(0, VoxelModel.material("") if style == 0 else VisualStyle.material(""))
+				list.append([Props.model(it[0]) if style == 0 else Props.model_e(it[0]), it[1]])
+			var mesh := SmoothRules.merge(list)
 			var mi := MeshInstance3D.new()
 			mi.name = "props_%s_%s" % ["shadow" if shadows else "flat", "original" if style == 0 else "experimental"]
 			mi.mesh = mesh

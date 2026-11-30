@@ -25,12 +25,12 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = UiStyle.theme()
 	add_child(root)
-	_title = UiStyle.label("", 24, UiStyle.TEXT)
+	_title = UiStyle.heading("", 34, UiStyle.TEXT)
 	_title.position = Vector2(18, 12)
 	_title.add_theme_constant_override("outline_size", 6)
 	_title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	root.add_child(_title)
-	_caption = UiStyle.label("", 17, UiStyle.TEXT)
+	_caption = UiStyle.styled("", "CaptionLabel", 18)
 	_caption.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_caption.position = Vector2(-500, -112)
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_caption.add_theme_constant_override("outline_size", 5)
 	_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	root.add_child(_caption)
-	_fps = UiStyle.label("", 14, UiStyle.DIM)
+	_fps = UiStyle.mono("", 13, UiStyle.SAGE)
 	_fps.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_fps.position = Vector2(-260, 10)
 	_fps.size = Vector2(250, 60)
@@ -56,11 +56,12 @@ func _ready() -> void:
 	_help.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_help.position = Vector2(14, -250)
 	root.add_child(_help)
-	_help_label = UiStyle.label("", 14, UiStyle.TEXT)
+	_help_label = UiStyle.label("", 13, UiStyle.DIM)
 	_help.add_child(_help_label)
 	_loading = UiStyle.label("Loading ...", 22, UiStyle.DIM)
 	_loading.set_anchors_preset(Control.PRESET_CENTER)
 	_loading.position = Vector2(-160, -20)
+	_loading.visible = false
 	root.add_child(_loading)
 
 
@@ -96,7 +97,7 @@ func add_option(label: String, action: Callable, state := Callable()) -> Button:
 
 
 func add_separator(text: String) -> void:
-	var l := UiStyle.label(text, 12, UiStyle.DIM)
+	var l := UiStyle.mono(text, 11, Color(UiStyle.SAGE, 0.8))
 	_buttons.add_child(l)
 
 

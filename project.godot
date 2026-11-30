@@ -11,9 +11,12 @@ config_version=5
 [application]
 
 config/name="The Architects"
-config/description="M001 - The First Encounter (tactical prototype); M002 - The Old Station and the Town (visual prototypes)."
-config/version="0.2.0-m002"
+config/description="The Architects: a supernatural investigation in turn-based tactics. M003: the connected prototype (station, region, the farmhouse)."
+config/version="0.3.0-m003"
 run/main_scene="res://src/menu/main_menu.tscn"
+boot_splash/bg_color=Color(0.125, 0.145, 0.129, 1)
+boot_splash/image="res://assets/graphics/branding/splash.png"
+boot_splash/fullsize=true
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [audio]

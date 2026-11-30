@@ -98,7 +98,7 @@ static func model(name: String) -> ArrayMesh:
 		else:
 			_estate(k)
 		_models[name] = k.mesh()
-		_models_e[name] = VisualStyle.smooth_mesh(k.grid(), SHARP, VisualStyle.material(""))
+		_models_e[name] = SmoothRules.mesh(k.grid(), name)
 	return _models[name]
 
 

@@ -640,8 +640,8 @@ func _remote() -> void:
 
 func _places() -> void:
 	places = [
-		["station", Vector3(STATION.x, 0, STATION.y), "The Old Station  -  our headquarters"],
-		["farm", Vector3(FARM_M001.x, 0, FARM_M001.y), "The farmhouse  (M001)"],
+		["station", Vector3(STATION.x, 0, STATION.y), "The Old Station"],
+		["farm", Vector3(FARM_M001.x, 0, FARM_M001.y), "The farmhouse"],
 		["lake", Vector3(LAKE_C.x, 0, LAKE_C.y), "Wren Lake"],
 		["tower", Vector3(TOWER_POS.x, 0, TOWER_POS.y), "Pine Ridge transmitter"],
 		["town_hall", Vector3(1500, 0, 1180), "Town hall"],

@@ -65,7 +65,10 @@ func grid() -> VoxelGrid:
 					var cc := base
 					if stripe > 0 and ((x + y + z) / stripe) % 2 == 1:
 						cc = cc.darkened(0.12)
-					if jit > 0.0:
+					# M003: per-voxel colour noise only on soft / leaf voxels (the
+					# shaders add the grain; on hard parts it would stop the greedy
+					# mesher from merging faces)
+					if jit > 0.0 and (kind == VoxelModel.SOFT or kind == VoxelModel.LEAF):
 						var h := VoxelMesher.hash3(x, y, z) - 0.5
 						cc = Color(cc.r * (1.0 + h * jit), cc.g * (1.0 + h * jit), cc.b * (1.0 + h * jit))
 					g.set_v(x, y, z, kind, cc)

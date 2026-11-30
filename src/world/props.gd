@@ -291,8 +291,8 @@ static func model(name: String) -> ArrayMesh:
 static func model_e(name: String) -> ArrayMesh:
 	if not _models_e.has(name):
 		model(name)
-		var mat := VisualStyle.material("plant" if name == "laundry" else "")
-		_models_e[name] = VisualStyle.smooth_mesh(_grids[name], SHARP, mat)
+		# M003: object-dependent smoothing (SmoothRules): hard parts stay voxels
+		_models_e[name] = SmoothRules.mesh(_grids[name], "farm:" + name, "plant" if name == "laundry" else "")
 	return _models_e[name]
 
 

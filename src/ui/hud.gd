@@ -12,6 +12,7 @@ signal flashlight_pressed
 signal hunter_clicked(index: int)
 signal restart_pressed
 signal menu_pressed
+signal home_pressed          ## M003: back to the station (campaign)
 
 var _cards := []
 var _banner: Label
@@ -40,7 +41,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = UiStyle.theme()
 	add_child(root)
-	_banner = UiStyle.label("", 26, UiStyle.TEXT)
+	_banner = UiStyle.heading("", 34, UiStyle.TEXT)
 	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.position = Vector2(-400, 18)
@@ -177,10 +178,13 @@ func _build_pause() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	pc.add_child(v)
-	v.add_child(UiStyle.label("Paused", 22, UiStyle.ACCENT))
-	for spec in [["Resume", func() -> void: toggle_pause()], ["Settings", func() -> void: _show_settings()],
-			["Restart mission", func() -> void: restart_pressed.emit()], ["Main menu", func() -> void: menu_pressed.emit()],
-			["Exit game", func() -> void: get_tree().quit()]]:
+	v.add_child(UiStyle.heading("PAUSED", 30, UiStyle.ACCENT))
+	var entries := [["Resume", func() -> void: toggle_pause()], ["Settings", func() -> void: _show_settings()],
+			["Restart mission", func() -> void: restart_pressed.emit()]]
+	if GameFlow.campaign:
+		entries.append(["Withdraw to the station", func() -> void: home_pressed.emit()])
+	entries.append_array([["Main menu", func() -> void: menu_pressed.emit()], ["Exit game", func() -> void: get_tree().quit()]])
+	for spec in entries:
 		var b := Button.new()
 		b.text = spec[0]
 		b.pressed.connect(spec[1])
@@ -213,13 +217,18 @@ func _build_end() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	_end.add_child(v)
-	_end_title = UiStyle.label("", 26, UiStyle.ACCENT)
+	_end_title = UiStyle.heading("", 34, UiStyle.ACCENT)
 	_end_text = UiStyle.label("", 16)
 	_end_text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	v.add_child(_end_title)
 	v.add_child(_end_text)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
+	if GameFlow.campaign:
+		var home := Button.new()
+		home.text = "Return to the station"
+		home.pressed.connect(func() -> void: home_pressed.emit())
+		h.add_child(home)
 	var r := Button.new()
 	r.text = "Play again"
 	r.pressed.connect(func() -> void: restart_pressed.emit())

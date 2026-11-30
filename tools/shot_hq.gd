@@ -57,6 +57,7 @@ func _run() -> void:
 			push_error("scene never finished building")
 			quit(1)
 			return
+	await _shot("start_view", 30)
 	for night in [false, true]:
 		if scene.lighting.night != night:
 			scene._toggle_night()

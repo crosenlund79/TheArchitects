@@ -39,15 +39,29 @@ var _mouse := Vector2.ZERO
 
 func _ready() -> void:
 	rng.randomize()
+	# M003: the LoadingScreen covers the build; the farm and the hunters'
+	# figures are built on worker threads while it animates
+	LoadingScreen.open(get_tree(), "THE FARMHOUSE")
 	hud = Hud.new()
 	add_child(hud)
-	hud.set_loading(true)
-	# let the loading text draw before the (blocking) build
+	hud.set_loading(false)
 	await get_tree().process_frame
+	var t0 := Time.get_ticks_msec()
+	LoadingScreen.status("Establishing contact ...", 0.1)
+	map = FarmMap.new()
+	map.name = "Farm"
+	await Bg.run(get_tree(), func() -> void:
+		map.build()
+		for i in HunterLooks.count():
+			var look := HunterLooks.look(i)
+			HumanoidSculpt.meshes(look, HumanoidRig.material_for(look))
+			VisualStyle.hunter_parts(look, VoxelRig.look_material(true)))
+	LoadingScreen.status("Signal detected ...", 0.85)
 	await get_tree().process_frame
 	_build()
-	hud.set_loading(false)
-	hud.set_mode_text("H  controls      V  visuals: %s" % ("experimental" if VisualStyle.experimental else "original"))
+	print("M003 mission load: %d ms" % (Time.get_ticks_msec() - t0))
+	LoadingScreen.close()
+	hud.set_mode_text("H  controls      V  visuals: %s" % ("object-smoothed" if VisualStyle.experimental else "raw voxels"))
 	_start_player_turn()
 	hud.banner("The First Encounter", UiStyle.ACCENT, 4.0)
 	hud.message("The farmhouse. The lights are on. Nobody has answered the phone since dusk.", UiStyle.TEXT, 7.0)
@@ -58,10 +72,11 @@ func _build() -> void:
 	# SWQ's character shader: the cool readability rim at full night strength
 	for m in [VoxelRig.shared_material(), VoxelRig.look_material(true), VoxelRig.look_material(false)]:
 		m.set_shader_parameter("night", 0.45)
-	map = FarmMap.new()
-	map.name = "Farm"
+	if map == null:
+		map = FarmMap.new()
+		map.name = "Farm"
+		map.build()
 	add_child(map)
-	map.build()
 	grid = TacticalGrid.new(map.world, MAP_CELLS)
 	perception = Perception.new(map.world, grid)
 	for spec in FarmLayout.DOORS:
@@ -121,8 +136,9 @@ func _build() -> void:
 	hud.end_turn_pressed.connect(_end_player_turn)
 	hud.flashlight_pressed.connect(_toggle_flashlight)
 	hud.hunter_clicked.connect(_select)
-	hud.restart_pressed.connect(func() -> void: get_tree().reload_current_scene())
-	hud.menu_pressed.connect(func() -> void: get_tree().change_scene_to_file("res://src/menu/main_menu.tscn"))
+	hud.restart_pressed.connect(func() -> void: GameFlow.go(get_tree(), GameFlow.MISSION, "THE FARMHOUSE", "Establishing contact ..."))
+	hud.menu_pressed.connect(func() -> void: GameFlow.main_menu(get_tree()))
+	hud.home_pressed.connect(func() -> void: GameFlow.return_home(get_tree()))
 	print("M001 build: ", map.stats)
 
 
@@ -299,7 +315,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_V:
 				VisualStyle.set_experimental(not VisualStyle.experimental)
 				hud.message("Visuals: %s" % ("experimental (smoothed)" if VisualStyle.experimental else "original M001"), UiStyle.ACCENT, 2.5)
-				hud.set_mode_text("H  controls      V  visuals: %s" % ("experimental" if VisualStyle.experimental else "original"))
+				hud.set_mode_text("H  controls      V  visuals: %s" % ("object-smoothed" if VisualStyle.experimental else "raw voxels"))
 		if hud.is_paused() or phase != Phase.PLAYER:
 			return
 		match kc:

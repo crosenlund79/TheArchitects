@@ -19,8 +19,9 @@ const OUT := 2.9
 const TOP := 15.6           ## hose tower roof
 
 ## Models that keep their own instance: model -> light id ("" = always on, "-" = dark)
-const GLOWING := ["tube_light", "bulb_shade", "desk_lamp", "console", "radio_rack", "receiver", "freq_display",
-	"radio_charger", "street_lamp", "phone_booth", "police_lamp", "beacon", "fire_engine", "van"]
+const GLOWING := ["tube_light", "bulb_shade", "desk_lamp", "pendant", "highbay", "sconce", "gooseneck", "picture_light",
+	"console", "radio_rack", "receiver", "freq_display", "radio_charger", "street_lamp", "phone_booth", "police_lamp", "beacon",
+	"fire_engine", "van"]
 ## Small things that cast no shadow
 const NO_SHADOW := ["papers", "phone", "typewriter", "headphones", "pizza", "ashtray", "map_wall", "noticeboard",
 	"corkboard", "whiteboard", "chalkboard", "pinboard_string", "patch_panel", "eye_chart", "foil", "blinds", "farm:mug",
@@ -32,22 +33,19 @@ const NO_SHADOW := ["papers", "phone", "typewriter", "headphones", "pizza", "ash
 const PLACEMENTS := [
 	# --- engine bay 1: the old pumper ------------------------------------------------------------
 	["fire_engine", 5.4, 14.6, 2, G0, "-"], ["turnout", 2.62, 10.3, 1, G0], ["turnout", 2.62, 12.4, 1, G0],
-	["hose_rack", 2.38, 17.0, 1, G0 + 2.0], ["tires", 3.0, 20.6, 0, G0], ["bulb_shade", 5.5, 14.0, 0, 6.1, "bay1"],
-	["farm:boots", 3.2, 13.6, 1, G0],
+	["hose_rack", 2.38, 17.0, 1, G0 + 2.0], ["tires", 3.0, 20.6, 0, G0], ["farm:boots", 3.2, 13.6, 1, G0],
 	# --- engine bay 2: workshop and the van --------------------------------------------------------
 	["van", 11.9, 14.6, 2, G0, "-"], ["workbench_big", 13.4, 3.75, 2, G0], ["tool_wall", 13.4, 3.33, 2, G0 + 1.6],
 	["farm:shelves", 9.3, 5.0, 1, G0], ["drums", 14.0, 20.6, 1, G0], ["generator", 9.7, 19.6, 1, G0],
 	["toolbox", 12.6, 3.8, 2, G0 + 0.92], ["van_antenna_parts", 10.0, 8.4, 0, G0], ["fire_pole", 13.0, 11.0, 0, G0],
-	["tube_light", 11.8, 12.0, 1, 6.8, "workshop"], ["battery", 9.9, 7.5, 0, G0], ["crates", 9.6, 21.0, 0, G0],
+	["battery", 9.9, 7.5, 0, G0], ["crates", 9.6, 21.0, 0, G0],
 	["farm:jerrycans", 14.3, 9.5, 1, G0],
 	# --- hose tower: hoses hung to dry, the antenna feed climbing the shaft ----------------------
 	["hose_rack", 2.4, 5.0, 1, 9.5], ["hose_rack", 5.0, 3.38, 2, 11.0],
 	["coax", 5.6, 3.6, 0, G0], ["coax", 5.6, 3.6, 0, G0 + 3.2], ["coax", 5.6, 3.6, 0, G0 + 6.4], ["coax", 5.6, 3.6, 0, G0 + 9.4],
 	# --- lobby -----------------------------------------------------------------------------------
 	["counter", 18.45, 18.8, 3, G0], ["bench", 15.45, 19.2, 1, G0], ["noticeboard", 15.13, 16.4, 1, G0 + 1.6],
-	["water_cooler", 15.5, 21.2, 1, G0], ["farm:coat_rack", 18.6, 21.3, 0, G0], ["bulb_shade", 17.0, 18.0, 0, 6.1, "lobby"],
-	["tube_light", 28.0, 13.0, 0, 6.8, "corridor"], ["tube_light", 22.0, 13.0, 0, 6.8, "corridor"],
-	# --- police office ----------------------------------------------------------------------------
+	["water_cooler", 15.5, 21.2, 1, G0], ["farm:coat_rack", 18.6, 21.3, 0, G0], # --- police office ----------------------------------------------------------------------------
 	["desk_steel", 21.0, 19.5, 0, G0], ["office_chair", 21.0, 18.8, 2, G0], ["desk_steel", 24.0, 19.5, 0, G0],
 	["office_chair", 24.2, 18.7, 2, G0], ["typewriter", 24.3, 19.55, 2, G0 + 0.76], ["phone", 21.5, 19.6, 2, G0 + 0.76],
 	["papers", 20.6, 19.5, 0, G0 + 0.76], ["papers", 23.6, 19.4, 1, G0 + 0.76], ["desk_lamp", 20.5, 19.8, 2, G0 + 0.76, "office"],
@@ -71,18 +69,15 @@ const PLACEMENTS := [
 	["receiver", 26.6, 18.0, 1, G0 + 0.0, ""], ["crates", 27.3, 21.1, 0, G0],
 	# --- infirmary -----------------------------------------------------------------------------------
 	["hospital_bed", 36.4, 17.4, 0, G0], ["med_cabinet", 33.35, 19.6, 1, G0], ["iv_stand", 35.2, 16.6, 0, G0],
-	["screen_fold", 35.6, 19.8, 0, G0], ["eye_chart", 35.6, 14.13, 2, G0 + 1.5], ["tube_light", 35.4, 18.0, 1, 6.8, "infirmary"],
-	# --- equipment and armory -----------------------------------------------------------------
+	["screen_fold", 35.6, 19.8, 0, G0], ["eye_chart", 35.6, 14.13, 2, G0 + 1.5], # --- equipment and armory -----------------------------------------------------------------
 	["lockers", 20.6, 3.58, 2, G0], ["lockers", 22.3, 3.58, 2, G0], ["gun_rack", 19.17, 7.0, 1, G0 + 1.1],
 	["cage", 24.6, 7.2, 0, G0], ["ammo", 24.8, 5.0, 0, G0], ["crates", 24.6, 4.0, 0, G0],
 	["farm:shelves", 19.5, 10.2, 1, G0], ["desk_steel", 22.6, 10.9, 2, G0], ["radio_charger", 22.6, 10.9, 2, G0 + 0.76, ""],
-	["flashlights", 23.2, 10.8, 0, G0 + 0.76], ["tube_light", 22.4, 7.5, 1, 6.8, "armory"],
-	# --- cells: one of them lined with foil ------------------------------------------------------------
+	["flashlights", 23.2, 10.8, 0, G0 + 0.76], # --- cells: one of them lined with foil ------------------------------------------------------------
 	["cot", 28.55, 4.4, 0, G0], ["cot", 31.95, 4.4, 0, G0], ["cot", 35.25, 4.4, 0, G0],
 	["foil", 36.3, 3.36, 2, G0], ["foil", 34.86, 6.0, 1, G0], ["foil", 37.64, 6.0, 3, G0],
 	["folding_chair", 36.3, 6.6, 2, G0], ["receiver", 36.9, 6.2, 3, G0, ""], ["headphones", 36.4, 7.1, 0, G0],
-	["papers", 35.9, 7.4, 2, G0], ["bulb_shade", 31.0, 10.4, 0, 6.1, "cells"],
-	# --- upper: dormitory ----------------------------------------------------------------------------
+	["papers", 35.9, 7.4, 2, G0], # --- upper: dormitory ----------------------------------------------------------------------------
 	["bunk", 7.4, 4.4, 0, U0], ["bunk", 9.1, 4.4, 0, U0], ["bunk", 10.8, 4.4, 0, U0], ["bunk", 3.4, 8.6, 1, U0],
 	["footlocker", 7.4, 5.85, 0, U0], ["footlocker", 9.1, 5.85, 0, U0], ["footlocker", 10.8, 5.85, 0, U0],
 	["footlocker", 5.0, 10.0, 1, U0], ["desk_lamp", 5.0, 9.9, 1, U0 + 0.47, "dorm"], ["duffel", 8.2, 6.6, 1, U0],
@@ -96,21 +91,17 @@ const PLACEMENTS := [
 	["farm:mug", 7.0, 17.2, 0, U0 + 0.76], ["papers", 6.9, 17.6, 1, U0 + 0.76], ["farm:plates", 6.4, 17.3, 0, U0 + 0.76],
 	["farm:sofa", 11.5, 20.7, 0, U0], ["farm:tv_stand", 11.5, 17.4, 2, U0], ["farm:crt_tv", 11.5, 17.4, 2, U0 + 0.5],
 	["farm:armchair", 13.9, 19.0, 3, U0], ["farm:coffee_table", 11.5, 19.3, 0, U0], ["farm:rug", 11.5, 19.4, 0, U0],
-	["dartboard", 14.86, 16.0, 3, U0 + 1.6], ["farm:bookshelf", 8.8, 21.42, 2, U0], ["bulb_shade", 8.5, 17.5, 0, 9.4, "kitchen"],
-	["farm:calendar", 2.32, 19.0, 1, U0 + 1.5], ["farm:picture", 6.5, 21.66, 0, U0 + 1.6],
+	["dartboard", 14.86, 16.0, 3, U0 + 1.6], ["farm:bookshelf", 8.8, 21.42, 2, U0], ["farm:calendar", 2.32, 19.0, 1, U0 + 1.5], ["farm:picture", 6.5, 21.66, 0, U0 + 1.6],
 	# --- upper: operations -------------------------------------------------------------------------
-	["ops_table", 24.5, 18.0, 0, U0], ["farm:chair", 23.3, 16.8, 2, U0], ["farm:chair", 25.7, 16.8, 2, U0],
-	["farm:chair", 26.2, 19.3, 0, U0], ["pinboard_string", 26.0, 14.14, 2, U0 + 1.55], ["chalkboard", 19.14, 17.8, 1, U0 + 1.5],
+	["chalkboard", 19.14, 17.8, 1, U0 + 1.5],
 	["map_wall", 25.7, 21.66, 0, U0 + 1.55], ["filing_cabinet", 29.55, 15.0, 3, U0], ["filing_cabinet", 29.55, 15.7, 3, U0],
-	["projector", 22.0, 18.0, 1, U0 + 0.91], ["desk_steel", 28.6, 20.8, 2, U0], ["radio_charger", 28.6, 20.9, 2, U0 + 0.76, ""],
-	["desk_lamp", 28.0, 20.7, 2, U0 + 0.76, "ops_lamp"], ["office_chair", 28.6, 20.1, 0, U0], ["farm:mug", 25.4, 17.6, 0, U0 + 0.92],
-	["bulb_shade", 24.5, 17.8, 0, 9.4, "ops"], ["papers", 23.6, 18.4, 1, U0 + 0.92], ["farm:boxes", 20.0, 21.0, 0, U0],
+	["desk_steel", 28.6, 20.8, 2, U0], ["radio_charger", 28.6, 20.9, 2, U0 + 0.76, ""],
+	["desk_lamp", 28.0, 20.7, 2, U0 + 0.76, "ops_lamp"], ["office_chair", 28.6, 20.1, 0, U0], ["farm:boxes", 20.0, 21.0, 0, U0],
 	# --- upper: laboratory ----------------------------------------------------------------------------
 	["lab_bench", 35.8, 14.62, 2, U0], ["fume_hood", 37.3, 17.6, 3, U0], ["specimen_shelf", 30.45, 15.6, 1, U0],
 	["lab_bench", 33.6, 19.0, 0, U0], ["microscope", 33.0, 19.0, 0, U0 + 0.905], ["jars", 34.4, 19.0, 0, U0 + 0.905],
 	["jars", 36.2, 14.6, 2, U0 + 0.905], ["geiger", 35.0, 14.7, 2, U0 + 0.905], ["eeg", 36.95, 20.6, 3, U0],
-	["office_chair", 33.4, 19.8, 2, U0], ["farm:fridge", 31.0, 21.2, 2, U0], ["tube_light", 34.0, 17.8, 1, 10.1, "lab"],
-	# --- upper: the founders' office -----------------------------------------------------------------
+	["office_chair", 33.4, 19.8, 2, U0], ["farm:fridge", 31.0, 21.2, 2, U0], # --- upper: the founders' office -----------------------------------------------------------------
 	["desk_wood", 21.8, 6.8, 0, U0], ["office_chair", 21.8, 6.05, 2, U0], ["safe", 24.35, 3.8, 2, U0],
 	["farm:bookshelf", 20.0, 3.62, 2, U0], ["filing_cabinet", 22.8, 3.66, 2, U0], ["farm:sofa", 19.6, 9.9, 1, U0],
 	["desk_lamp", 21.2, 6.95, 0, U0 + 0.79, "founders"], ["typewriter", 22.2, 6.8, 0, U0 + 0.79], ["phone", 22.8, 7.0, 0, U0 + 0.79],
@@ -125,13 +116,11 @@ const PLACEMENTS := [
 	["ladder", 37.4, 8.0, 3, U0], ["farm:boxes", 33.2, 7.0, 1, U0], ["crates", 36.4, 7.0, 1, U0],
 	# --- basement ------------------------------------------------------------------------------------
 	["boiler", 22.0, 6.4, 0, B0], ["pipes", 22.6, 11.4, 0, 2.2], ["pipes", 32.0, 11.6, 0, 2.2], ["fuse_panel", 25.75, 9.5, 3, B0 + 1.3],
-	["generator", 24.3, 4.2, 0, B0], ["farm:propane", 19.8, 4.0, 0, B0], ["bulb_shade", 22.6, 7.6, 0, 1.9, "boiler"],
-	["archive_shelf", 30.0, 4.0, 0, B0], ["archive_shelf", 32.6, 4.0, 0, B0], ["archive_shelf", 35.6, 4.0, 0, B0],
+	["generator", 24.3, 4.2, 0, B0], ["farm:propane", 19.8, 4.0, 0, B0], ["archive_shelf", 30.0, 4.0, 0, B0], ["archive_shelf", 32.6, 4.0, 0, B0], ["archive_shelf", 35.6, 4.0, 0, B0],
 	["archive_shelf", 30.0, 7.0, 0, B0], ["archive_shelf", 32.6, 7.0, 0, B0], ["archive_shelf", 35.6, 7.0, 0, B0],
-	["archive_shelf", 33.0, 10.2, 0, B0], ["farm:boxes", 29.0, 10.6, 0, B0], ["bulb_shade", 33.0, 8.6, 0, 1.9, "archive"],
-	["crates", 20.4, 15.2, 0, B0], ["water_drums", 20.2, 20.6, 0, B0], ["cot", 26.8, 17.5, 0, B0 + 0.0],
+	["archive_shelf", 33.0, 10.2, 0, B0], ["farm:boxes", 29.0, 10.6, 0, B0], ["crates", 20.4, 15.2, 0, B0], ["water_drums", 20.2, 20.6, 0, B0], ["cot", 26.8, 17.5, 0, B0 + 0.0],
 	["cd_radio", 23.6, 14.7, 2, B0], ["farm:chair", 23.6, 15.4, 0, B0], ["crates", 26.8, 20.9, 1, B0],
-	["bulb_shade", 23.6, 18.0, 0, 1.9, "shelter"], ["geiger", 23.1, 14.8, 2, B0 + 0.765],
+	["geiger", 23.1, 14.8, 2, B0 + 0.765],
 	["farm:chair", 36.9, 14.7, 3, B0], ["coil", 37.66, 16.6, 3, B0 + 1.3], ["candles", 33.0, 18.0, 0, B0],
 	["papers", 32.6, 17.4, 0, B0], ["papers", 34.0, 19.0, 2, B0], ["receiver", 33.4, 18.4, 1, B0, "-"],
 	# --- roof -----------------------------------------------------------------------------------
@@ -154,6 +143,64 @@ const PLACEMENTS := [
 	["guy_anchor", 1.0, 1.0, 0, OUT],
 ]
 
+## M003: the light fixtures (their lights: StationLighting, positioned from
+## these placements by fixture_lights()), and the Command Center.
+const FIXTURES := [
+	# ground floor
+	["highbay", 5.0, 10.5, 0, 6.0, "bay1_a"], ["highbay", 5.0, 17.5, 0, 6.0, "bay1_b"],
+	["tube_light", 11.8, 12.0, 1, 6.8, "workshop"], ["tube_light", 13.0, 5.0, 0, 6.8, "workbench"], ["highbay", 11.6, 18.5, 0, 6.0, "bay2_b"],
+	["bulb_shade", 4.0, 5.0, 0, 6.1, "tower"], ["bulb_shade", 17.0, 18.0, 0, 6.1, "lobby"], ["sconce", 15.12, 20.6, 1, G0 + 2.0, "lobby_wall"],
+	["sconce", 15.12, 9.0, 1, G0 + 2.2, "stair"],
+	["tube_light", 21.5, 13.0, 0, 6.8, "corridor_a"], ["tube_light", 27.5, 13.0, 0, 6.8, "corridor_b"], ["tube_light", 34.0, 13.0, 0, 6.8, "corridor_c"],
+	["tube_light", 22.5, 17.0, 1, 6.8, "office_ceiling"], ["pendant", 29.6, 18.6, 0, 6.0, "listening_ceiling"],
+	["tube_light", 35.4, 18.0, 1, 6.8, "infirmary"], ["tube_light", 22.4, 7.5, 1, 6.8, "armory"], ["bulb_shade", 27.0, 5.5, 0, 6.1, "cellar"],
+	["bulb_shade", 31.0, 10.4, 0, 6.1, "cells"], ["bulb_shade", 36.3, 5.6, 0, 6.1, "cell3"],
+	# upper floor
+	["bulb_shade", 9.0, 8.0, 0, 9.4, "dorm_ceiling"], ["pendant", 6.6, 17.4, 0, 9.3, "kitchen"], ["bulb_shade", 11.5, 19.0, 0, 9.4, "lounge"],
+	["pendant", 24.3, 18.4, 0, 9.3, "cmd_a"], ["pendant", 25.7, 18.4, 0, 9.3, "cmd_b"], ["picture_light", 26.6, 14.3, 2, U0 + 2.86, "board"],
+	["sconce", 19.12, 20.4, 1, U0 + 2.0, "cmd_wall"],
+	["tube_light", 32.5, 17.5, 1, 10.1, "lab"], ["tube_light", 35.6, 17.5, 1, 10.1, "lab_b"], ["bulb_shade", 22.0, 8.6, 0, 9.4, "founders_ceiling"],
+	["tube_light", 27.0, 6.0, 0, 10.1, "showers"], ["bulb_shade", 17.0, 18.0, 0, 9.4, "washroom"],
+	["bulb_shade", 21.0, 13.0, 0, 9.4, "ucorr_a"], ["bulb_shade", 27.0, 13.0, 0, 9.4, "ucorr_b"], ["bulb_shade", 34.0, 13.0, 0, 9.4, "ucorr_c"],
+	["bulb_shade", 17.0, 11.3, 0, 9.4, "landing"], ["bulb_shade", 33.0, 8.0, 0, 9.4, "dorm2"],
+	# basement
+	["bulb_shade", 22.6, 7.6, 0, 1.9, "boiler"], ["bulb_shade", 31.0, 5.5, 0, 1.9, "archive"], ["bulb_shade", 35.0, 8.5, 0, 1.9, "archive_b"],
+	["bulb_shade", 23.6, 18.0, 0, 1.9, "shelter"], ["bulb_shade", 25.0, 13.0, 0, 1.9, "basement_corr"], ["bulb_shade", 27.0, 5.4, 0, 1.9, "landing_b"],
+	# outside: lamps over the doors
+	["gooseneck", 5.2, 22.02, 2, 6.75, "door_bay1"], ["gooseneck", 11.4, 22.02, 2, 6.75, "door_bay2"], ["gooseneck", 11.1, 2.98, 0, 5.6, "door_back"],
+	# the Command Center: the table that carries the region model, the evidence board's frame
+	["model_table", 25.0, 18.4, 0, U0], ["evidence_frame", 26.6, 14.14, 2, U0 + 0.75],
+	["farm:chair", 22.9, 18.4, 1, U0], ["farm:chair", 27.1, 18.9, 3, U0],
+]
+
+## light offset from its fixture's origin (fixture space)
+const LIGHT_OFFSET := {
+	"tube_light": Vector3(0, -0.14, 0), "bulb_shade": Vector3(0, 0.02, 0), "pendant": Vector3(0, -0.02, 0),
+	"highbay": Vector3(0, -0.06, 0), "sconce": Vector3(0, 0.04, -0.28), "gooseneck": Vector3(0, -0.32, -0.55),
+	"picture_light": Vector3(0, -0.14, -0.32), "desk_lamp": Vector3(0, 0.28, -0.08), "street_lamp": Vector3(0, 6.85, -2.0),
+	"police_lamp": Vector3(0, 0.05, -0.32), "beacon": Vector3(0, 0.12, 0),
+}
+## Hung on walls: hidden in their level's cut view (the wall is cut away)
+const WALL_MODELS := ["noticeboard", "corkboard", "whiteboard", "chalkboard", "map_wall", "patch_panel", "tool_wall",
+	"hose_rack", "gun_rack", "eye_chart", "dartboard", "farm:picture", "farm:wall_clock", "farm:calendar", "farm:mirror",
+	"farm:upper_cabinet", "fuse_panel", "coil", "blinds", "sconce", "foil", "evidence_frame", "picture_light"]
+
+
+## Every placement: the furniture and the fixtures.
+static func all_placements() -> Array:
+	return PLACEMENTS + FIXTURES
+
+
+## Light id -> world position, from the fixture that carries it.
+static func fixture_lights() -> Dictionary:
+	var out := {}
+	for p in all_placements():
+		if p.size() > 5 and str(p[5]) != "" and str(p[5]) != "-" and LIGHT_OFFSET.has(p[0]):
+			var b := Basis(Vector3.UP, -int(p[3]) * PI * 0.5)
+			out[p[5]] = Vector3(p[1], p[4], p[2]) + b * (LIGHT_OFFSET[p[0]] as Vector3)
+	return out
+
+
 ## [tree model, x, z]
 const TREES := [["oak_a", 5.0, 35.6], ["birch_a", 22.0, 35.6], ["oak_b", 40.0, 35.6], ["oak_a", -6.0, -1.5],
 	["birch_a", 45.0, -3.0], ["oak_b", 55.0, 26.0], ["oak_a", -10.0, 14.0]]
@@ -164,6 +211,10 @@ var lighting: StationLighting
 var figures: Array[StationFigure] = []
 var listening: ListeningRoom
 var _meshes := {}         ## model -> [original, experimental]
+## M003: built model meshes stay cached for the session (returning to the
+## station does not rebuild them)
+static var _cache := {}
+static var _merged_cache := {}     ## merged prop cells (the layout never changes)
 
 
 static func level_of(y: float) -> String:
@@ -178,7 +229,8 @@ static func level_of(y: float) -> String:
 
 func build(l: StationLighting) -> void:
 	lighting = l
-	for lvl in ["basement", "ground", "upper", "roof", "outside", "basement_hi", "ground_hi", "upper_hi"]:
+	for lvl in ["basement", "ground", "upper", "roof", "outside", "basement_wall", "ground_wall", "upper_wall",
+			"basement_ceil", "ground_ceil", "upper_ceil"]:
 		var n := Node3D.new()
 		n.name = "level_" + lvl
 		add_child(n)
@@ -188,7 +240,7 @@ func build(l: StationLighting) -> void:
 	var t1 := Time.get_ticks_msec()
 	var groups := {}           ## "level|shadow" -> [[model, transform]]
 	var count := 0
-	for p in PLACEMENTS:
+	for p in all_placements():
 		var name: String = p[0]
 		var pos := Vector3(p[1], p[4], p[2])
 		var lvl := level_of(pos.y)
@@ -196,8 +248,11 @@ func build(l: StationLighting) -> void:
 			lvl = "outside"
 		if name == "mast" or name == "beacon":
 			lvl = "outside"         # stays when the roof is off: it is the landmark
-		elif lvl in ["basement", "ground", "upper"] and (pos.y > float(L.LEVEL_Y[lvl]) + 2.3 or name == "blinds"):
-			lvl += "_hi"            # ceiling lamps, high shelves: hidden in that level's cut view
+		elif lvl in ["basement", "ground", "upper"]:
+			if (pos.y > float(L.LEVEL_Y[lvl]) + 2.3 or name in ["pendant", "highbay"]) and name not in WALL_MODELS:
+				lvl += "_ceil"      # ceiling fixtures: hidden when the ceiling is gone
+			elif name in WALL_MODELS or (name == "coax" and pos.y > float(L.LEVEL_Y[lvl]) + 0.5):
+				lvl += "_wall"      # hung on a wall: hidden when the wall is cut
 		var t := Transform3D(Basis(Vector3.UP, -int(p[3]) * PI * 0.5), pos)
 		count += 1
 		if name in GLOWING:
@@ -227,35 +282,55 @@ func build(l: StationLighting) -> void:
 	listening = ListeningRoom.new()
 	listening.name = "ListeningRoom"
 	(levels["ground"] as Node3D).add_child(listening)
-	var t3 := Time.get_ticks_msec()
+	stats = {"props": count, "models": _meshes.size(), "models_ms": t1 - t0, "place_ms": t2 - t1}
+
+
+## On the main thread, once the props are in the scene tree: the people
+## (their sculpted meshes are prewarmed on a worker, see prewarm_figures).
+func finish() -> void:
+	var t0 := Time.get_ticks_msec()
 	_figures()
-	var t4 := Time.get_ticks_msec()
+	stats["figures_ms"] = Time.get_ticks_msec() - t0
 	lighting.set_night(lighting.night)
-	stats = {"props": count, "models": _meshes.size(), "models_ms": t1 - t0, "place_ms": t2 - t1, "figures_ms": t4 - t3}
+
+
+const FIGURES := [
+	[2, Vector3(28.6, G0, 15.85), 0.0, "sit_console"],       # Ade at the receivers, headphones on
+	[0, Vector3(25.0, U0, 20.05), 0.1, "lean"],              # Ruth over the region model
+	[1, Vector3(11.7, G0, 10.2), PI, "stand"],               # Tomas at the van's back doors
+	[3, Vector3(6.6, U0, 18.3), 0.0, "sit"],                 # Harald at the kitchen table
+]
+
+
+## Thread-safe: builds (and caches) the people's sculpted and smoothed parts.
+static func prewarm_figures() -> void:
+	for s in FIGURES:
+		var look := HunterLooks.look(int(s[0]))
+		HumanoidSculpt.meshes(look, HumanoidRig.material_for(look))
+		VisualStyle.hunter_parts(look, VoxelRig.look_material(true))
 
 
 ## Builds every model used (in parallel for the station's own models).
 func _build_models() -> void:
+	_meshes = _cache
 	var names := []
-	for p in PLACEMENTS:
+	for p in all_placements():
 		if not _meshes.has(p[0]) and not (p[0] as String).begins_with("farm:") and not names.has(p[0]):
 			names.append(p[0])
 	var jobs := []
 	for n in names:
 		jobs.append({"name": n, "orig": [], "exp": []})
-	var task := WorkerThreadPool.add_group_task(_model_job.bind(jobs), jobs.size(), -1, true)
-	WorkerThreadPool.wait_for_group_task_completion(task)
+	if not jobs.is_empty():
+		var task := WorkerThreadPool.add_group_task(_model_job.bind(jobs), jobs.size(), -1, true)
+		WorkerThreadPool.wait_for_group_task_completion(task)
 	for j in jobs:
 		var o := ArrayMesh.new()
 		if not (j["orig"] as Array).is_empty():
 			o.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, j["orig"])
 			o.surface_set_material(0, VoxelModel.material(""))
-		var e := ArrayMesh.new()
-		if not (j["exp"] as Array).is_empty():
-			e.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, j["exp"])
-			e.surface_set_material(0, VisualStyle.material(""))
+		var e := SmoothRules.mesh_from(j["exp"])
 		_meshes[j["name"]] = [o, e]
-	for p in PLACEMENTS:
+	for p in all_placements():
 		var n: String = p[0]
 		if n.begins_with("farm:") and not _meshes.has(n):
 			var fn := n.trim_prefix("farm:")
@@ -273,26 +348,22 @@ static func _model_job(i: int, jobs: Array) -> void:
 	StationModels.build(str(j["name"]), k)
 	var g := k.grid()
 	j["orig"] = VoxelMesher.build_arrays(g)
-	if str(j["name"]) in COARSE:
-		g = VoxelMesher.downsample(g, 2)
-	var v := VoxelVolume.from_crusoe(g, Props.SHARP)
-	j["exp"] = SelectiveMesher.build(v, 10, 0.6)
+	# M003: object-dependent smoothing; large models smooth their rounded
+	# parts from 10 cm voxels
+	j["exp"] = SmoothRules.arrays(g, str(j["name"]), str(j["name"]) in COARSE)
 
 
 func _merge(lvl: String, shadows: bool, items: Array, cell: String) -> void:
 	var merged := []
+	var key := "%s|%s|%s" % [lvl, cell, str(shadows)]
 	for style in 2:
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var any := false
-		for it in items:
-			var m: ArrayMesh = _meshes[it[0]][style]
-			if m.get_surface_count() > 0:
-				st.append_from(m, 0, it[1])
-				any = true
-		var mesh: ArrayMesh = st.commit() if any else ArrayMesh.new()
-		if mesh.get_surface_count() > 0:
-			mesh.surface_set_material(0, VoxelModel.material("") if style == 0 else VisualStyle.material(""))
+		var mesh: ArrayMesh = _merged_cache.get(key + "|" + str(style))
+		if mesh == null:
+			var list := []
+			for it in items:
+				list.append([_meshes[it[0]][style], it[1]])
+			mesh = SmoothRules.merge(list)
+			_merged_cache[key + "|" + str(style)] = mesh
 		var mi := MeshInstance3D.new()
 		mi.name = "props_%s_%s_%s_%s" % [lvl, cell, "shadow" if shadows else "flat", "original" if style == 0 else "experimental"]
 		mi.mesh = mesh
@@ -330,13 +401,7 @@ func _trees() -> void:
 
 ## The people: four of the organisation's members, off duty and at work.
 func _figures() -> void:
-	var specs := [
-		[2, Vector3(28.6, G0, 15.85), 0.0, "sit_console"],       # Ade at the receivers, headphones on
-		[0, Vector3(24.6, U0, 19.25), 0.15, "lean"],             # Ruth over the map table
-		[1, Vector3(11.7, G0, 10.2), PI, "stand"],               # Tomas at the van's back doors
-		[3, Vector3(6.6, U0, 18.3), 0.0, "sit"],                 # Harald at the kitchen table
-	]
-	for s in specs:
+	for s in FIGURES:
 		var look := HunterLooks.look(int(s[0]))
 		var f := StationFigure.new(look)
 		f.pose = s[3]
@@ -347,11 +412,13 @@ func _figures() -> void:
 		figures.append(f)
 
 
-func set_level_visible(lvl: String, v: bool, ceiling := true) -> void:
+func set_level_visible(lvl: String, v: bool, walls := true, ceiling := true) -> void:
 	if levels.has(lvl):
 		(levels[lvl] as Node3D).visible = v
-	if levels.has(lvl + "_hi"):
-		(levels[lvl + "_hi"] as Node3D).visible = v and ceiling
+	if levels.has(lvl + "_wall"):
+		(levels[lvl + "_wall"] as Node3D).visible = v and walls
+	if levels.has(lvl + "_ceil"):
+		(levels[lvl + "_ceil"] as Node3D).visible = v and ceiling
 
 
 func set_night(v: bool) -> void:

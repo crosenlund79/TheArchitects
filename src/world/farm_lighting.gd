@@ -50,6 +50,10 @@ func _ready() -> void:
 	_moon()
 	for l in FarmLayout.LIGHTS:
 		_practical(l)
+	# M003: the map may be built off the tree (on a worker); lamps registered
+	# then get their glow now
+	for id in lamp_meshes:
+		_apply_emit(id)
 
 
 func _environment() -> void:

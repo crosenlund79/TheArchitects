@@ -1,59 +1,83 @@
 class_name StationLighting
 extends Node3D
-## M002: daylight and night for The Old Station. Day: a low, overcast
-## autumn sun, a muted sky. Night: the town's sodium glow in the fog, a cold
-## moon, and the station's own practical lights: some rooms lit, some left
-## dark (the unconverted dormitory, the bricked-up room, the cells), the
-## Listening Room glowing with its screens, a blue police lamp at the door.
-## Practicals are OmniLights; only a few cast shadows (QUALITY). Cosmetic
-## flicker only (a failing tube in the workshop, the screens).
+## The Old Station's light (M002, relit in M003). Day: a low, overcast autumn
+## sun. Night: the station is home: warm practical lights in the rooms that
+## are lived in (ceiling tubes and bulbs, pendants over the tables, desk and
+## wall lamps, the garage high-bays, the screens' glow, lamps over the doors),
+## the unconverted rooms left dark. No global brightening: every room is lit
+## by the fixture you can see in it.
+##
+## Each light is an OmniLight3D placed from its fixture (StationProps
+## FIXTURES / fixture_lights()). Only a few cast shadows (QUALITY decides);
+## the rest are cheap clustered lights with short ranges. Lights belong to
+## their floor and hide with it in the cut views (no light through floors).
 
 ## kind -> [energy, range, colour, shadow-capable]
 const KINDS := {
-	"tube": [1.6, 8.0, Color(0.86, 0.94, 1.0), true],
-	"bulb": [1.5, 6.0, Color(1.0, 0.78, 0.5), true],
-	"desk": [1.1, 4.0, Color(1.0, 0.72, 0.44), false],
-	"screen": [0.7, 3.6, Color(0.45, 0.95, 0.6), false],
-	"amber": [0.6, 3.2, Color(1.0, 0.62, 0.25), false],
+	"tube": [3.0, 9.0, Color(0.86, 0.94, 1.0), true],
+	"bulb": [2.8, 7.5, Color(1.0, 0.76, 0.48), true],
+	"pendant": [2.6, 7.0, Color(1.0, 0.74, 0.44), true],
+	"table": [1.5, 6.0, Color(1.0, 0.76, 0.5), true],      ## over the region model: kinder to its plaster
+	"highbay": [4.2, 12.0, Color(1.0, 0.84, 0.64), true],
+	"desk": [1.7, 4.5, Color(1.0, 0.72, 0.44), false],
+	"wall": [2.0, 5.5, Color(1.0, 0.72, 0.46), false],
+	"picture": [1.6, 3.8, Color(1.0, 0.82, 0.6), false],
+	"dim": [1.0, 5.0, Color(1.0, 0.6, 0.32), false],
+	"screen": [0.9, 4.0, Color(0.45, 0.95, 0.6), false],
+	"amber": [0.8, 3.6, Color(1.0, 0.62, 0.25), false],
+	"door": [3.2, 9.5, Color(1.0, 0.74, 0.46), false],
 	"street": [6.0, 18.0, Color(1.0, 0.66, 0.34), true],
-	"police": [1.4, 6.0, Color(0.35, 0.55, 1.0), false],
+	"police": [1.8, 7.0, Color(0.35, 0.55, 1.0), false],
 	"red": [0.6, 3.0, Color(1.0, 0.2, 0.15), false],
 }
 
-## [id, kind, position, on at night, shadow]
+## [id, kind, position (Vector3.INF: from its fixture), on at night, shadow, on by day]
 const LIGHTS := [
-	["workshop", "tube", Vector3(11.8, 6.65, 12.0), true, true],
-	["bay1", "bulb", Vector3(5.5, 6.12, 14.0), false, false],
-	["lobby", "bulb", Vector3(17.0, 6.12, 18.0), true, false],
-	["corridor", "tube", Vector3(25.0, 6.65, 13.0), true, false],
-	["office", "desk", Vector3(20.5, 4.15, 19.7), true, false],
-	["listening_a", "screen", Vector3(29.6, 4.4, 15.1), true, true],
-	["listening_b", "amber", Vector3(26.95, 4.2, 16.25), true, false],
-	["listening_desk", "desk", Vector3(32.1, 4.15, 19.6), true, false],
-	["infirmary", "tube", Vector3(35.4, 6.65, 18.0), false, false],
-	["armory", "tube", Vector3(22.4, 6.65, 7.5), false, false],
-	["cells", "bulb", Vector3(31.0, 6.12, 10.4), true, false],
-	["kitchen", "bulb", Vector3(8.5, 9.45, 17.5), true, true],
-	["dorm", "desk", Vector3(5.0, 8.0, 9.9), true, false],
-	["ops", "bulb", Vector3(24.5, 9.45, 17.8), true, true],
-	["ops_lamp", "desk", Vector3(28.0, 8.3, 20.7), true, false],
-	["lab", "tube", Vector3(34.0, 9.95, 17.8), true, false],
-	["founders", "desk", Vector3(21.2, 8.32, 6.95), true, false],
-	["boiler", "bulb", Vector3(22.6, 1.95, 7.6), true, false],
-	["archive", "bulb", Vector3(33.0, 1.95, 8.6), false, false],
-	["shelter", "bulb", Vector3(23.6, 1.95, 18.0), false, false],
-	["police_lamp", "police", Vector3(18.45, 5.95, 22.55), true, false],
-	["street_w", "street", Vector3(-1.0, 9.8, 27.1), true, true],
-	["street_e", "street", Vector3(30.0, 9.8, 27.1), true, false],
-	["mast", "red", Vector3(4.0, 25.1, 5.0), true, false],
+	["bay1_a", "highbay", Vector3.INF, true, false, false], ["bay1_b", "highbay", Vector3.INF, false, false, false],
+	["workshop", "tube", Vector3.INF, true, true, true], ["workbench", "tube", Vector3.INF, true, false, true],
+	["bay2_b", "highbay", Vector3.INF, true, false, false], ["tower", "bulb", Vector3.INF, false, false, false],
+	["lobby", "bulb", Vector3.INF, true, false, false], ["lobby_wall", "wall", Vector3.INF, true, false, false],
+	["stair", "wall", Vector3.INF, true, false, true],
+	["corridor_a", "tube", Vector3.INF, true, false, true], ["corridor_b", "tube", Vector3.INF, true, false, true],
+	["corridor_c", "tube", Vector3.INF, true, false, true], ["office_ceiling", "tube", Vector3.INF, false, false, false],
+	["office", "desk", Vector3.INF, true, false, false],
+	["listening_ceiling", "dim", Vector3.INF, true, false, true],
+	["listening_a", "screen", Vector3(29.6, 4.4, 15.1), true, true, true],
+	["listening_b", "amber", Vector3(26.95, 4.2, 16.25), true, false, true],
+	["listening_desk", "desk", Vector3.INF, true, false, true],
+	["infirmary", "tube", Vector3.INF, true, false, false], ["armory", "tube", Vector3.INF, false, false, false],
+	["cellar", "bulb", Vector3.INF, true, false, true], ["cells", "bulb", Vector3.INF, true, false, false],
+	["cell3", "bulb", Vector3.INF, false, false, false],
+	["dorm_ceiling", "bulb", Vector3.INF, false, false, false], ["dorm", "desk", Vector3.INF, true, false, false],
+	["kitchen", "pendant", Vector3.INF, true, true, false], ["lounge", "bulb", Vector3.INF, true, false, false],
+	["cmd_a", "table", Vector3.INF, true, true, true], ["cmd_b", "table", Vector3.INF, true, false, true],
+	["board", "picture", Vector3.INF, true, false, true], ["cmd_wall", "wall", Vector3.INF, true, false, false],
+	["ops_lamp", "desk", Vector3.INF, true, false, false],
+	["lab", "tube", Vector3.INF, true, false, false], ["lab_b", "tube", Vector3.INF, false, false, false],
+	["founders", "desk", Vector3.INF, true, false, false], ["founders_ceiling", "bulb", Vector3.INF, false, false, false],
+	["showers", "tube", Vector3.INF, false, false, false], ["washroom", "bulb", Vector3.INF, false, false, false],
+	["ucorr_a", "bulb", Vector3.INF, true, false, true], ["ucorr_b", "bulb", Vector3.INF, true, false, true],
+	["ucorr_c", "bulb", Vector3.INF, false, false, false], ["landing", "bulb", Vector3.INF, true, false, true],
+	["dorm2", "bulb", Vector3.INF, false, false, false],
+	["boiler", "bulb", Vector3.INF, true, false, true], ["archive", "bulb", Vector3.INF, true, false, true],
+	["archive_b", "bulb", Vector3.INF, false, false, false], ["shelter", "bulb", Vector3.INF, false, false, false],
+	["basement_corr", "bulb", Vector3.INF, true, false, true], ["landing_b", "bulb", Vector3.INF, true, false, true],
+	["door_bay1", "door", Vector3.INF, true, false, false], ["door_bay2", "door", Vector3.INF, true, false, false],
+	["door_back", "door", Vector3.INF, true, false, false],
+	["police_lamp", "police", Vector3.INF, true, false, false],
+	["street_w", "street", Vector3.INF, true, true, false], ["street_e", "street", Vector3.INF, true, false, false],
+	["mast", "red", Vector3.INF, true, false, true],
 ]
 
 var environment: Environment
 var sun: DirectionalLight3D
-var lights := {}
+var lights := {}            ## id -> OmniLight3D
 var kinds := {}
+var level := {}             ## id -> "basement" | "ground" | "upper" | "outside"
+var on := {}                ## id -> currently switched on
 var night := true
 var lamp_meshes := {}
+var _hidden_levels := {}
 var _t := 0.0
 var _stutter := 2.0
 var _sky: ProceduralSkyMaterial
@@ -73,15 +97,20 @@ func _ready() -> void:
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.2
 	add_child(sun)
+	var from_fixtures := StationProps.fixture_lights()
 	for l in LIGHTS:
+		var id: String = l[0]
 		var k: Array = KINDS[l[1]]
+		var pos: Vector3 = l[2]
+		if pos == Vector3.INF:
+			pos = from_fixtures.get(id, Vector3(0, -100, 0))
 		var o := OmniLight3D.new()
-		o.name = "light_" + str(l[0])
-		o.position = l[2]
+		o.name = "light_" + id
+		o.position = pos
 		o.light_color = k[2]
 		o.light_energy = k[0]
 		o.omni_range = k[1]
-		o.omni_attenuation = 1.3
+		o.omni_attenuation = 0.9
 		o.light_size = 0.05
 		o.shadow_enabled = bool(l[4]) and bool(k[3])
 		o.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
@@ -89,8 +118,12 @@ func _ready() -> void:
 		o.shadow_normal_bias = 1.2
 		o.light_specular = 0.25
 		add_child(o)
-		lights[l[0]] = o
-		kinds[l[0]] = l[1]
+		lights[id] = o
+		kinds[id] = l[1]
+		var lv := StationProps.level_of(pos.y)
+		if pos.z > StationLayout.BLD.end.y or pos.z < StationLayout.BLD.position.y or lv == "roof":
+			lv = "outside"
+		level[id] = lv
 	set_night(true)
 
 
@@ -101,8 +134,7 @@ func register_lamp(id: String, mesh: GeometryInstance3D) -> void:
 
 
 func is_on(id: String) -> bool:
-	var o: OmniLight3D = lights.get(id)
-	return o != null and o.visible
+	return bool(on.get(id, false))
 
 
 func set_night(v: bool) -> void:
@@ -131,12 +163,11 @@ func set_night(v: bool) -> void:
 		e.glow_bloom = 0.04
 		e.fog_light_color = Color(0.05, 0.05, 0.07)
 		e.fog_density = 0.008
-		e.adjustment_saturation = 0.85
+		e.adjustment_saturation = 0.88
 		e.adjustment_contrast = 1.06
 		sun.light_color = Color(0.55, 0.65, 0.92)
 		sun.light_energy = 0.32
 		sun.rotation_degrees = Vector3(-42.0, -28.0, 0.0)
-		RenderingServer.global_shader_parameter_set("indoor_ambient", 0.22)
 	else:
 		_sky = ProceduralSkyMaterial.new()
 		_sky.sky_top_color = Color(0.36, 0.42, 0.5)
@@ -156,22 +187,35 @@ func set_night(v: bool) -> void:
 		e.glow_bloom = 0.0
 		e.fog_light_color = Color(0.6, 0.62, 0.63)
 		e.fog_density = 0.0035
-		e.adjustment_saturation = 0.78
+		e.adjustment_saturation = 0.8
 		e.adjustment_contrast = 1.04
 		sun.light_color = Color(1.0, 0.9, 0.76)
 		sun.light_energy = 1.7
 		sun.rotation_degrees = Vector3(-34.0, 32.0, 0.0)
-		RenderingServer.global_shader_parameter_set("indoor_ambient", 0.42)
 	for l in LIGHTS:
-		var on: bool = bool(l[3]) if v else (l[1] in ["screen", "amber", "red"])
-		(lights[l[0]] as OmniLight3D).visible = on
-		_apply_emit(l[0], 2.2 if on else 0.0)
+		var id: String = l[0]
+		on[id] = bool(l[3]) if v else bool(l[5])
+		_apply(id)
+
+
+func _apply(id: String) -> void:
+	var o: OmniLight3D = lights[id]
+	o.visible = is_on(id) and not _hidden_levels.get(level[id], false)
+	_apply_emit(id, (3.0 if kinds[id] in ["red"] else 2.2) if is_on(id) else 0.0)
 
 
 func _apply_emit(id: String, e: float) -> void:
 	for m: GeometryInstance3D in lamp_meshes.get(id, []):
 		if is_instance_valid(m):
 			m.set_instance_shader_parameter("emit", e)
+
+
+## The cut views hide a floor: its lights go with it.
+func set_level_visible(lvl: String, v: bool) -> void:
+	_hidden_levels[lvl] = not v
+	for id in lights:
+		if level[id] == lvl:
+			_apply(id)
 
 
 func apply_quality(practical_shadows: bool, ssao: bool, glow: bool) -> void:
@@ -188,18 +232,18 @@ func _process(delta: float) -> void:
 	var tube: OmniLight3D = lights["workshop"]
 	if tube.visible:
 		_stutter -= delta
-		var e := 1.6
+		var e := 3.0
 		if _stutter < 0.0:
 			if _stutter < -0.5:
 				_stutter = randf_range(5.0, 13.0)
 			else:
-				e = 1.6 * (0.15 if int(_t * 30.0) % 4 == 0 else 0.85)
+				e = 3.0 * (0.15 if int(_t * 30.0) % 4 == 0 else 0.85)
 		tube.light_energy = e
-		_apply_emit("workshop", e * 1.4)
-	# the screens breathe a little
+		_apply_emit("workshop", e * 0.75)
 	var a: OmniLight3D = lights["listening_a"]
 	if a.visible:
-		a.light_energy = 0.7 * (0.85 + 0.15 * sin(_t * 9.0) * sin(_t * 3.1))
+		a.light_energy = 0.9 * (0.85 + 0.15 * sin(_t * 9.0) * sin(_t * 3.1))
 	var red: OmniLight3D = lights["mast"]
-	red.visible = fmod(_t, 2.0) < 1.0
-	_apply_emit("mast", 3.0 if red.visible else 0.2)
+	var blink := fmod(_t, 2.0) < 1.0
+	red.visible = blink and not _hidden_levels.get("outside", false)
+	_apply_emit("mast", 3.0 if blink else 0.2)
