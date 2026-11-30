@@ -1,6 +1,6 @@
 # The Architects — Design Foundation
 
-Version 0.8 | 2026-11-29 | Initial design conversation record
+Version 0.9 | 2026-11-30 | Initial design conversation record
 
 **Status:** Pre-production / discovery. This document is not a build specification. No implementation is authorized by it. The game title is a working title; title availability has not been checked. Public design documentation is acceptable to the project owner for now.
 
@@ -83,6 +83,22 @@ Owner clarification: The Architects is primarily a tactical strategy game about 
 
 Owner-approved direction: realistic voxel environments, rotatable and zoomable tactical camera (exact angle and limits remain open), SWQ-aligned colors and strong light/shadow contrast, and realistic human characters with a target detail level potentially above SWQ's newer detailed models. Some selected areas may approach near-total darkness (roughly 90% black as a visual ambition, not a measured rendering target); this does not apply to the entire map. Darkness should be a meaningful tactical obstacle that players can compensate for using items and abilities. Keep essential orders and tactical feedback readable without automatically revealing unseen information or flattening the atmosphere. Exact visibility rules, light sources, equipment, abilities, costs and character resolution are open. Flashlights and working lights are already in M001; additional items and abilities are not automatically in scope. Prioritize establishing and evaluating this look in the visual prototype before further expansion of investigation and strategic systems.
 
+### Tactical action economy — initial playtest baseline
+
+Owner decision: use three action points per hunter per turn as our initial tactical ruleset. Validate through actual playtesting in The Architects rather than selecting a system solely from comparisons with other games. Individual action costs, fractional movement, weapon behavior, reaction rules, turn-ending actions and balancing remain open. This is a revisable prototype baseline, not a permanent constraint.
+
+### Hunter relationships
+
+Owner direction: hunters can develop genuine romantic relationships and become couples. Preserve the lightweight relationship philosophy of D015; explore friendships and romance through meaningful shared experiences and consequences rather than a deep social simulator. Romantic relationships should create personal stakes in deployment, separation, injury, rescue, sacrifice and loss. Exact formation rules, player control, relationship effects and presentation remain open. No automatic combat bonus for romance is approved.
+
+### Headquarters construction and staffing (exploring)
+
+Investigate reusing SirensWentQuiet's building system for the Old Station, while avoiding a material-gathering/crafting economy or detailed construction logistics. Owner's proposed approach: construction is an ordinary ability/task; assign one or more people to build while others deploy. The primary trade-off is personnel availability and time. A specialist assigned to a needed facility may therefore be unavailable for an urgent field mission, and personal relationships can make those decisions emotionally consequential. Investigate physical room/facility construction or repurposing with a simple staffing/time model. Flat worker contribution, job durations, interruption, optional resources, placement freedom, and exact reuse are exploratory; no code audit of SWQ construction is claimed here.
+
+### Recent visual and setting work
+
+M002 visual direction: an old combined fire/police station repurposed as HQ and a town/region overview, using SWQ city visualization where practical. The regional setting near an approaching alignment and discovery of systematic strange radio waves by technically minded locals using repurposed equipment and a modified antenna are leading narrative concepts, not finalized campaign rules. The latest hybrid selective smoothing direction is preferred for visual evaluation; exact asset-level treatment remains revisable. AI-assisted 3D asset creation from hand-drawn sketches (Meshy/Tripo comparison and GLB/voxel integration) is deferred to a future experiment, not an implementation requirement.
+
 ## 4. Research backlog
 
 These are candidate sources and research questions, not completed deep dives. Links were identified in the design conversation and should be checked when research begins. Verify licenses before any code reuse; use independent implementations unless reuse is specifically authorized and compatible.
@@ -159,16 +175,22 @@ Audit actual code and licenses before importing any module. Existing voxel techn
 | D020 | Agreed direction | Eerie supernatural mystery is the primary tone; horror is an accent, not the defining genre or a mandatory intensity target. |
 | D021 | Agreed direction | Realistic voxel environments and characters; SWQ color direction, strong light/shadow contrast, rotatable and zoomable camera. Character detail may exceed newer SWQ models. |
 | D022 | Agreed direction | Selected areas may be extremely dark; players can compensate through items and abilities. Preserve tactical readability without revealing unknown threats. |
+| D023 | Agreed prototype baseline | Three AP per hunter per turn; tune through playtesting, with individual action costs still open. |
+| D024 | Agreed direction | Hunters can form genuine romantic relationships and become couples; keep relationships lightweight and personally meaningful. |
+| D025 | Exploring | SWQ-style HQ construction with simple worker assignments and time, rather than a deep materials economy. |
+| D026 | Agreed visual prototype direction | M002: old combined fire/police station and town/region visual prototypes; final regional campaign scope remains open. |
+| D027 | Research backlog | AI-assisted 3D assets from owner sketches, including Meshy/Tripo and potential voxel integration. |
 
 ## 8. First prototype — M001: The First Encounter
 
 Owner approved the proposed direction on 2026-11-29. A small rural environment with a furnished house, four controllable hunters, isometric camera with rotation and zoom, darkness, working lights and flashlights, unsettling ambient audio, basic turn-based movement and combat, and one unknown supernatural creature. Primary question: can a turn-based voxel tactical game feel genuinely eerie, mysterious and compelling?
 
-Exclude the strategic map, base building, research tree and Architects from M001. This is approval of prototype direction, not authorization to begin implementation or approval of a specific technical mission brief. Exact action economy, combat rules, creature, assets and performance targets remain to be decided. No gameplay numbers or final art specifications are approved.
+Exclude the strategic map, base building, research tree and Architects from M001. This is approval of prototype direction, not authorization to begin implementation or approval of a specific technical mission brief. The initial action economy is now three AP per hunter (D023); exact action costs, combat rules, creature, assets and performance targets remain open. No gameplay numbers or final art specifications are approved.
 
 ## 9. Research records
 
 - [R001 — The XCOM DNA](research/R001_XCOM_DNA.md)
+- [R001A — Star Wars Zero Company](research/R001A_ZERO_COMPANY.md)
 - [R002 — The Phoenix Point Vision](research/R002_PHOENIX_POINT_VISION.md)
 - [R003 — The Living Adversary](research/R003_THE_LIVING_ADVERSARY.md)
 - [R003A — Resonance and Consequential Choices](research/R003A_RESONANCE_AND_CHOICES.md)
