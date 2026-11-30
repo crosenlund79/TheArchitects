@@ -68,7 +68,7 @@ static func look_material(player: bool) -> ShaderMaterial:
 	m.shader = shared_material().shader
 	var x := ShaderMaterial.new()
 	x.shader = load("res://src/voxel/shaders/voxel_xray.gdshader")
-	x.set_shader_parameter("tint", Color(1.0, 0.72, 0.35, 0.5) if player else Color(0.95, 0.5, 0.45, 0.32))
+	x.set_shader_parameter("tint", Color(1.0, 0.76, 0.45, 0.22) if player else Color(0.95, 0.5, 0.45, 0.32))   # The Architects: fainter
 	m.next_pass = x
 	if player:
 		_player_material = m

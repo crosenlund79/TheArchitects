@@ -6,6 +6,8 @@
 shader_type spatial;
 render_mode depth_draw_opaque, cull_disabled, specular_schlick_ggx;
 
+#include "res://src/voxel/shaders/indoor.gdshaderinc"
+
 uniform float bevel = 0.12;
 uniform float jitter = 0.07;
 uniform float cut_y = 100.0;
@@ -47,11 +49,50 @@ void fragment() {
 		float edge = min(e2.x, e2.y);
 		float px = length(fwidth(UV2));
 		float show = 1.0 - smoothstep(0.15, 0.5, px);
-		c *= 1.0 - bevel * show * (1.0 - smoothstep(0.0, 0.12, edge));
+		float rough = 0.88;
+		float spec = 0.28;
+		float metal = 0.0;
+		float bev = bevel;
+		if (kind < 1.5) {
+			// paint (walls, trim): soft mottling, almost no grain
+			c *= 0.97 + 0.06 * vnoise(wpos * 1.7);
+			rough = 0.86; spec = 0.3; bev *= 0.35;
+		} else if (kind < 2.5) {
+			// wood (floors, deck, fences): fine grain streaks along the boards
+			vec3 an = abs(NORMAL);
+			float along = dot(wpos, vec3(1.0, 0.0, 0.35));
+			float grain = vnoise(vec3(along * 1.5, wpos.y * 30.0, wpos.z * 30.0 + wpos.x * 4.0));
+			c *= 0.9 + 0.2 * grain;
+			rough = 0.72; spec = 0.32;
+		} else if (kind < 3.5) {
+			// lino / ceramic tiles: smooth and a little glossy
+			rough = 0.32; spec = 0.5; bev *= 0.6;
+		} else if (kind < 4.5) {
+			// sheet metal
+			rough = 0.42; spec = 0.5; metal = 0.35;
+		} else if (kind < 6.5) {
+			// concrete / stone: speckled, very rough
+			c *= 0.88 + 0.12 * vnoise(wpos * 9.0) + 0.06 * (vhash(floor(wpos * 40.0)) - 0.5);
+			rough = 0.97; spec = 0.12;
+		} else if (kind < 7.5) {
+			// roofing felt / shingles: rough, granular
+			c *= 0.92 + 0.12 * vhash(floor(wpos * 25.0));
+			rough = 0.95; spec = 0.15;
+		} else if (kind < 8.5) {
+			// glass shards on a floor: glinting
+			rough = 0.08; spec = 0.9;
+		} else {
+			// soil: damp, uneven
+			c *= 0.8 + 0.3 * vnoise(wpos * 6.0);
+			rough = 0.98; spec = 0.1;
+		}
+		c *= 1.0 - bev * show * (1.0 - smoothstep(0.0, 0.12, edge));
 		ALBEDO = c;
-		AO = COLOR.a;
-		AO_LIGHT_AFFECT = 0.55;
-		ROUGHNESS = kind > 3.5 ? 0.35 : 0.88;
-		SPECULAR = kind > 3.5 ? 0.5 : 0.28;
+		float ind = indoor_factor(wpos);
+		AO = COLOR.a * ind;
+		AO_LIGHT_AFFECT = 0.55 * mix(1.0, 0.2, 1.0 - ind);
+		ROUGHNESS = rough;
+		SPECULAR = spec;
+		METALLIC = metal;
 	}
 }

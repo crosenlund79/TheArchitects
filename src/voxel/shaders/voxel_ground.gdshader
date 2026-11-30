@@ -6,6 +6,8 @@
 shader_type spatial;
 render_mode specular_schlick_ggx;
 
+#include "res://src/voxel/shaders/indoor.gdshaderinc"
+
 uniform sampler2D ground_tex : source_color, filter_nearest_mipmap, repeat_disable;
 uniform vec2 img_size = vec2(44.0, 44.0);
 uniform vec3 far_color : source_color = vec3(0.16, 0.17, 0.13);
@@ -41,6 +43,17 @@ void fragment() {
 	float px = length(fwidth(wpos.xz / 0.1));
 	c *= 1.0 - 0.12 * (1.0 - smoothstep(0.15, 0.5, px)) * (1.0 - smoothstep(0.0, 0.12, min(e.x, e.y)));
 	ALBEDO = c;
-	ROUGHNESS = 0.95;
-	SPECULAR = 0.15;
+	// refinement: fine relief, stronger in grass than on gravel, so raking
+	// light (flashlights, the moon) shows a living surface, not a flat plane
+	float green = clamp((c.g - max(c.r, c.b)) * 30.0, 0.0, 1.0);
+	float amp = mix(0.35, 0.9, green);
+	vec3 q = vec3(wpos.x, 0.0, wpos.z);
+	float ee = 0.04;
+	float h0 = vnoise(q * 9.0) + 0.5 * vnoise(q * 23.0);
+	float hx = vnoise((q + vec3(ee, 0, 0)) * 9.0) + 0.5 * vnoise((q + vec3(ee, 0, 0)) * 23.0);
+	float hz = vnoise((q + vec3(0, 0, ee)) * 9.0) + 0.5 * vnoise((q + vec3(0, 0, ee)) * 23.0);
+	vec3 nw = normalize(vec3(-(hx - h0) / ee * 0.06 * amp, 1.0, -(hz - h0) / ee * 0.06 * amp));
+	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
+	ROUGHNESS = mix(0.9, 0.98, green);
+	SPECULAR = mix(0.2, 0.12, green);
 }

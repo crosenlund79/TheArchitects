@@ -8,6 +8,8 @@
 shader_type spatial;
 render_mode depth_draw_opaque, cull_back, specular_schlick_ggx;
 
+#include "res://src/voxel/shaders/indoor.gdshaderinc"
+
 global uniform float wind_strength;
 global uniform vec2 wind_dir;
 global uniform vec3 view_eye;
@@ -82,19 +84,42 @@ void fragment() {
 	vec3 c = to_linear(COLOR.rgb);
 	// per-face value variation (the merged models lost the per-voxel grain)
 	c *= 1.0 + (hash13(floor(wpos * 20.0)) - 0.5) * 2.0 * jitter;
+	bool leafy = v_kind > 1.5 && v_kind < 2.5;
+	bool soft = v_kind > 2.5 && v_kind < 3.5;
+	bool glossy = v_kind > 3.5 && v_kind < 4.5;
+	// wood: rigid surfaces in brown hues get fine grain
+	float maxc = max(COLOR.r, max(COLOR.g, COLOR.b));
+	float minc = min(COLOR.r, min(COLOR.g, COLOR.b));
+	bool woody = !leafy && !soft && !glossy && v_kind < 1.5 && COLOR.r > COLOR.g && COLOR.g > COLOR.b && (maxc - minc) > 0.08;
+	float rough = 0.9;
+	float spec = 0.18;
+	if (woody) {
+		float g = vnoise(vec3(dot(wpos, vec3(1.0, 0.2, 0.7)) * 2.0, wpos.y * 35.0, wpos.z * 35.0 - wpos.x * 20.0));
+		c *= 0.88 + 0.22 * g;
+		rough = 0.7; spec = 0.3;
+	} else if (soft) {
+		// fabric: a soft woven variation and no hard highlight
+		c *= 0.95 + 0.08 * vnoise(wpos * 60.0);
+		rough = 1.0; spec = 0.08;
+		RIM = 0.1;
+		RIM_TINT = 0.9;
+	} else if (glossy) {
+		rough = 0.38; spec = 0.5;
+	} else if (leafy) {
+		rough = 0.85; spec = 0.25;
+	}
 	ALBEDO = c;
-	AO = COLOR.a;
-	AO_LIGHT_AFFECT = 0.35;
+	float ind = indoor_factor(wpos);
+	AO = COLOR.a * ind;
+	AO_LIGHT_AFFECT = 0.35 * mix(1.0, 0.2, 1.0 - ind);
 	vec3 sn = normalize(NORMAL);
 	vec3 fn = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
 	if (dot(fn, sn) < 0.0) fn = -fn;
 	vec3 nn = normalize(mix(sn, fn, clamp(UV.x, 0.0, 1.0) * facet));
 	float nv = dot(nn, VIEW);
 	NORMAL = nv < 0.08 ? normalize(nn + VIEW * (0.08 - nv)) : nn;
-	bool leafy = v_kind > 1.5 && v_kind < 2.5;
-	bool glossy = v_kind > 3.5 && v_kind < 4.5;
-	ROUGHNESS = glossy ? 0.55 : 0.92;
-	SPECULAR = glossy ? 0.4 : 0.18;
+	ROUGHNESS = rough;
+	SPECULAR = spec;
 	if (leafy) {
 		BACKLIGHT = c * 0.5;
 	}

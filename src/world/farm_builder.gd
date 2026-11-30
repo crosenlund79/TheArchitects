@@ -53,6 +53,7 @@ func build() -> void:
 	_woodpile(Vector3(31.2, 0, 10.0))
 	_kennel(Vector3(13.2, 0, 26.6))
 	_chimney()
+	_smears()
 
 
 # --- house ----------------------------------------------------------------------------------
@@ -84,7 +85,12 @@ func _foundation_and_floors() -> void:
 						c = TILE if (x % 3 != 0 and z % 3 != 0) else 0x7a7c78
 					"concrete":
 						c = VoxelArt.jitter(CONCRETE, x, z, 5, 0.08)
-				w.set_v(x, y, z, W.FLOOR, c)
+				var fm := W.FLOOR
+				if kind == "lino" or kind == "tiles":
+					fm = W.FLOOR_TILE
+				elif kind == "concrete":
+					fm = W.FLOOR_CONC
+				w.set_v(x, y, z, fm, c)
 
 
 ## The wall voxel colour: siding outside the house, the room's paint inside.
@@ -369,7 +375,7 @@ func _fences() -> void:
 	# vegetable beds: dark soil rows inside
 	for r in 4:
 		var z := g.position.y + 0.6 + r * 0.85
-		w.box_m(Vector3(g.position.x + 0.5, 0, z), Vector3(g.end.x - 0.5, 0.1, z + 0.45), W.FLOOR, VoxelArt.jitter(0x3a2e24, r, 1, 1, 0.1), 0.15, r)
+		w.box_m(Vector3(g.position.x + 0.5, 0, z), Vector3(g.end.x - 0.5, 0.1, z + 0.45), W.SOIL, VoxelArt.jitter(0x3a2e24, r, 1, 1, 0.1), 0.15, r)
 
 
 func _woodpile(at: Vector3) -> void:
@@ -403,3 +409,20 @@ func _kennel(at: Vector3) -> void:
 		var lift := 4 - absi(z - 4)
 		for x in range(-1, 12):
 			w.set_v(int(x0 / W.VS) + x, 7 + mini(lift, 2), int(z0 / W.VS) + z, W.FENCE, 0x3a3634)
+
+
+## Refinement: faint mud smears on the bedroom floor, from under the broken
+## window toward the dark corner by the wardrobe (no voxels added: only the
+## floor boards' colour).
+func _smears() -> void:
+	var y := roundi(0.3 / W.VS)
+	var pts := [Vector2(19.3, 16.35), Vector2(19.5, 16.9), Vector2(19.35, 17.45), Vector2(19.6, 17.95), Vector2(19.45, 18.4)]
+	for p: Vector2 in pts:
+		for dz in range(-2, 3):
+			for dx in range(-2, 3):
+				var x := int(p.x / W.VS) + dx
+				var z := int(p.y / W.VS) + dz
+				if dx * dx + dz * dz > 5 or VoxelMesher.hash3(x, z, 13) < 0.3:
+					continue
+				if w.get_m(x, y, z) == W.FLOOR:
+					w.set_v(x, y, z, W.FLOOR, VoxelArt.mix(w.col[w.idx(x, y, z)], 0x2a2018, 0.55))

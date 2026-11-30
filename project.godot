@@ -77,3 +77,15 @@ view_focus={
 "type": "vec3",
 "value": Vector3(0, -100, 0)
 }
+indoor_min={
+"type": "vec3",
+"value": Vector3(16.12, -1, 16.12)
+}
+indoor_max={
+"type": "vec3",
+"value": Vector3(27.88, 2.95, 24.88)
+}
+indoor_ambient={
+"type": "float",
+"value": 0.25
+}

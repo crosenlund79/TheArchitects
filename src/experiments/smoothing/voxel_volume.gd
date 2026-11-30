@@ -87,3 +87,34 @@ static func from_world(w: WorldVoxels, lo_m: Vector3, hi_m: Vector3, sharp_by_ma
 				v.col[vi] = w.col[w.idx(x, y, z)]
 				v.sharp[vi] = float(sharp_by_mat.get(m, 0.5))
 	return v
+
+
+## A 2x coarser copy (a coarse cell is solid when >= 3 of its 8 fine cells
+## are; colour of the first solid one). Used for cheap shadow proxies.
+func downsample2() -> VoxelVolume:
+	var o := VoxelVolume.new()
+	o.vs = vs * 2.0
+	o.n = Vector3i((n.x + 1) / 2 + 2, (n.y + 1) / 2 + 2, (n.z + 1) / 2 + 2)
+	# coarse interior cell (x+1) holds fine cells 2x, 2x+1: centre at origin + (2x + 0.5) vs
+	o.origin = origin - Vector3.ONE * vs * 1.5
+	o.col.resize(o.n.x * o.n.y * o.n.z)
+	o.col.fill(-1)
+	for y in range(0, o.n.y - 2):
+		for z in range(0, o.n.z - 2):
+			for x in range(0, o.n.x - 2):
+				var cnt := 0
+				var c := -1
+				for k in 8:
+					var fx := x * 2 + (k & 1)
+					var fy := y * 2 + ((k >> 1) & 1)
+					var fz := z * 2 + ((k >> 2) & 1)
+					if fx >= n.x or fy >= n.y or fz >= n.z:
+						continue
+					var v := col[idx(fx, fy, fz)]
+					if v >= 0:
+						cnt += 1
+						if c < 0:
+							c = v
+				if cnt >= 3:
+					o.col[o.idx(x + 1, y + 1, z + 1)] = c
+	return o

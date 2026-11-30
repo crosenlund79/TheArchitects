@@ -12,6 +12,8 @@
 shader_type spatial;
 render_mode depth_draw_opaque, cull_back, specular_schlick_ggx;
 
+#include "res://src/voxel/shaders/indoor.gdshaderinc"
+
 global uniform float wind_strength;
 global uniform vec2 wind_dir;
 // The Architects: trees between the camera and its focus dissolve
@@ -104,8 +106,9 @@ void fragment() {
 	float show = 1.0 - smoothstep(0.15, 0.5, px);
 	c *= 1.0 - bevel * show * (1.0 - smoothstep(0.0, 0.12, edge));
 	ALBEDO = c;
-	AO = COLOR.a;
-	AO_LIGHT_AFFECT = 0.5;
+	float ind = indoor_factor(wpos);
+	AO = COLOR.a * ind;
+	AO_LIGHT_AFFECT = 0.5 * mix(1.0, 0.2, 1.0 - ind);
 	bool is_leaf = kind > 1.5 && kind < 3.5;
 	ROUGHNESS = is_leaf ? 0.55 : (kind > 3.5 ? 0.3 : 0.85);
 	SPECULAR = is_leaf ? 0.45 : 0.3;

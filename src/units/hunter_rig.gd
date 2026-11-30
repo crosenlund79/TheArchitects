@@ -35,6 +35,9 @@ func _ready() -> void:
 	light.spot_attenuation = 1.5
 	light.shadow_enabled = true
 	light.shadow_caster_mask = FarmLighting.SHADOW_CASTERS
+	light.light_projector = flashlight_cookie()
+	light.spot_angle_attenuation = 0.6
+	light.spot_angle = 27.0
 	light.shadow_bias = 0.05
 	light.shadow_normal_bias = 1.0
 	light.light_size = 0.03
@@ -46,6 +49,38 @@ func _ready() -> void:
 	for mi in parts:
 		mi.material_override = VoxelRig.look_material(true)
 	animate(0.0)
+
+
+static var _cookie: ImageTexture
+
+
+## The beam's pattern: a hot centre, a soft falloff, a faint brighter ring
+## from the reflector and a slightly uneven, dusty edge (generated once).
+static func flashlight_cookie() -> ImageTexture:
+	if _cookie != null:
+		return _cookie
+	var n := 128
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var noise := FastNoiseLite.new()
+	noise.seed = 3
+	noise.frequency = 0.09
+	for y in n:
+		for x in n:
+			var p := Vector2(x + 0.5 - n * 0.5, y + 0.5 - n * 0.5) / (n * 0.5)
+			var r := p.length()
+			var a := atan2(p.y, p.x)
+			var edge := 0.92 + 0.05 * noise.get_noise_2d(cos(a) * 40.0, sin(a) * 40.0)
+			var v := 0.0
+			if r < edge:
+				var t := r / edge
+				v = 0.42 + 0.58 * exp(-t * t * 5.5)                   # hotspot over a broad spill
+				v += 0.16 * exp(-pow((t - 0.78) / 0.06, 2.0))          # reflector ring
+				v *= 1.0 - smoothstep(0.85, 1.0, t)                    # soft rim
+				v *= 0.94 + 0.06 * noise.get_noise_2d(x * 1.0, y * 1.0)
+			v = clampf(v, 0.0, 1.0)
+			img.set_pixel(x, y, Color(v, v * 0.97, v * 0.9, 1.0))
+	_cookie = ImageTexture.create_from_image(img)
+	return _cookie
 
 
 func muzzle_global() -> Vector3:

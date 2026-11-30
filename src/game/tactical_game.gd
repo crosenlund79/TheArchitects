@@ -135,6 +135,15 @@ func _smooth_hunter(h: Hunter, i: int) -> void:
 		for part in base:
 			if base[part] == mi.mesh:
 				VisualStyle.swap(mi, mi.mesh, smooth[part])
+				# shadows from a 2x coarser proxy (both looks): ~4x fewer
+				# triangles in every flashlight / lamp / moon shadow pass
+				var proxy := MeshInstance3D.new()
+				proxy.name = "ShadowProxy"
+				proxy.mesh = smooth["shadow:" + str(part)]
+				proxy.transform = mi.transform
+				proxy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				mi.get_parent().add_child(proxy)
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				break
 
 

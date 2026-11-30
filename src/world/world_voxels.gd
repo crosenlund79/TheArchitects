@@ -32,6 +32,12 @@ const STONE := 10        ## chimney, rocks
 const METAL := 11        ## sheet metal shed
 const ROOF_TRIM := 12
 const DEBRIS := 13       ## glass shards, litter on floors (no blocking)
+const FLOOR_TILE := 14   ## lino / ceramic floor (walkable)
+const FLOOR_CONC := 15   ## bare concrete floor (walkable)
+const SOIL := 16         ## garden beds (walkable)
+
+## Shader material classes (UV.x of the world mesh; see voxel_world.gdshader)
+enum Mat { PAINT = 1, WOOD = 2, TILE = 3, METAL = 4, CONCRETE = 6, ROOFING = 7, SHARDS = 8, SOIL_MAT = 9 }
 const PROP_LOW := 20     ## hidden: furniture below eye height
 const PROP_TALL := 21    ## hidden: wardrobes, trunks, vehicles' cabins
 const DOOR := 22         ## hidden: a closed door leaf
@@ -60,11 +66,12 @@ static func _tables() -> void:
 	for a in [LAYER, KIND, MOVE, SIGHT]:
 		a.resize(256)
 	var def := {
-		FOUNDATION: [Layer.MAIN, 1, 1, 1], FLOOR: [Layer.MAIN, 1, 0, 0], WALL: [Layer.MAIN, 1, 1, 1],
-		WALL_IN: [Layer.MAIN, 1, 1, 1], TRIM: [Layer.MAIN, 1, 1, 1], ROOF: [Layer.ROOF, 1, 1, 1],
-		GLASS: [Layer.GLASS, 4, 1, 0], DECK: [Layer.MAIN, 1, 0, 0], FENCE: [Layer.MAIN, 1, 1, 0],
-		STONE: [Layer.MAIN, 1, 1, 1], METAL: [Layer.MAIN, 4, 1, 1], ROOF_TRIM: [Layer.ROOF, 1, 1, 1],
-		DEBRIS: [Layer.MAIN, 4, 0, 0],
+		FOUNDATION: [Layer.MAIN, Mat.CONCRETE, 1, 1], FLOOR: [Layer.MAIN, Mat.WOOD, 0, 0], WALL: [Layer.MAIN, Mat.PAINT, 1, 1],
+		WALL_IN: [Layer.MAIN, Mat.PAINT, 1, 1], TRIM: [Layer.MAIN, Mat.PAINT, 1, 1], ROOF: [Layer.ROOF, Mat.ROOFING, 1, 1],
+		GLASS: [Layer.GLASS, 4, 1, 0], DECK: [Layer.MAIN, Mat.WOOD, 0, 0], FENCE: [Layer.MAIN, Mat.WOOD, 1, 0],
+		STONE: [Layer.MAIN, Mat.CONCRETE, 1, 1], METAL: [Layer.MAIN, Mat.METAL, 1, 1], ROOF_TRIM: [Layer.ROOF, Mat.PAINT, 1, 1],
+		DEBRIS: [Layer.MAIN, Mat.SHARDS, 0, 0], FLOOR_TILE: [Layer.MAIN, Mat.TILE, 0, 0],
+		FLOOR_CONC: [Layer.MAIN, Mat.CONCRETE, 0, 0], SOIL: [Layer.MAIN, Mat.SOIL_MAT, 0, 0],
 		PROP_LOW: [Layer.HIDDEN, 0, 1, 0], PROP_TALL: [Layer.HIDDEN, 0, 1, 1], DOOR: [Layer.HIDDEN, 0, 1, 1],
 	}
 	for id in def:
@@ -241,7 +248,7 @@ func floor_height(x: float, z: float, max_y := 1.2) -> float:
 		return 0.0
 	for y in range(mini(int(max_y / VS), ny - 1), -1, -1):
 		var m := mat[idx(vx, y, vz)]
-		if m == FLOOR or m == DECK or m == FOUNDATION:
+		if m == FLOOR or m == DECK or m == FOUNDATION or m == FLOOR_TILE or m == FLOOR_CONC or m == SOIL:
 			return (y + 1) * VS
 	return 0.0
 

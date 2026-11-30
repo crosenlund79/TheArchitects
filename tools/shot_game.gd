@@ -12,10 +12,17 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
 		_out = args[0]
+	if args.size() > 1:
+		ONLY = args[1]
 	_run.call_deferred()
 
 
+var ONLY := ""   ## optional 2nd argument: render only this view
+
+
 func _shot(name: String, frames := 4) -> void:
+	if ONLY != "" and name != ONLY:
+		return
 	# both looks of the same moment (visual pass): experimental, then original
 	for style in [true, false]:
 		VisualStyle.set_experimental(style)

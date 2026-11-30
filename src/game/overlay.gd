@@ -6,12 +6,12 @@ extends Node3D
 ## selection ring and interaction markers. Rebuilt only when the selection,
 ## hover cell or reach changes.
 
-const C_ONE := Color(0.3, 0.42, 0.55, 0.045)
-const C_TWO := Color(0.5, 0.38, 0.2, 0.03)
-const C_EDGE_ONE := Color(0.55, 0.75, 0.95, 0.5)
-const C_EDGE_TWO := Color(0.95, 0.68, 0.32, 0.4)
-const C_PATH := Color(0.85, 0.92, 1.0, 0.85)
-const C_SELECT := Color(0.9, 0.95, 1.0, 0.9)
+const C_ONE := Color(0.35, 0.48, 0.62, 0.035)
+const C_TWO := Color(0.55, 0.42, 0.24, 0.022)
+const C_EDGE_ONE := Color(0.62, 0.78, 0.95, 0.42)
+const C_EDGE_TWO := Color(0.95, 0.7, 0.38, 0.3)
+const C_PATH := Color(0.85, 0.92, 1.0, 0.6)
+const C_SELECT := Color(0.95, 0.93, 0.86, 0.65)
 
 var _range_mi: MeshInstance3D
 var _path_mi: MeshInstance3D
@@ -57,16 +57,16 @@ func show_range(cost: Dictionary, one_ap: float, grid: TacticalGrid) -> void:
 			continue
 		var p := grid.center(c) + Vector3(0, 0.03, 0)
 		var two := v > one_ap + 1e-4
-		_quad(st, p, 0.44, 0.44, C_TWO if two else C_ONE)
+		_quad(st, p, 0.5, 0.5, C_TWO if two else C_ONE)
 		# edges toward cells outside this band
 		for d in 4:
 			var n: Vector2i = c + TacticalGrid.DIRS[d]
 			var nv: float = cost.get(n, INF)
 			var out := (nv > one_ap + 1e-4) if not two else not cost.has(n)
 			if out:
-				var off := Vector3(TacticalGrid.DIRS[d].x, 0, TacticalGrid.DIRS[d].y) * 0.47
-				var hx := 0.015 if d < 2 else 0.47
-				var hz := 0.47 if d < 2 else 0.015
+				var off := Vector3(TacticalGrid.DIRS[d].x, 0, TacticalGrid.DIRS[d].y) * 0.49
+				var hx := 0.01 if d < 2 else 0.5
+				var hz := 0.5 if d < 2 else 0.01
 				_quad(st, p + off, hx, hz, C_EDGE_TWO if two else C_EDGE_ONE)
 		any = true
 	_range_mi.mesh = st.commit() if any else null
@@ -86,10 +86,15 @@ func show_path(points: Array, color := C_PATH) -> void:
 	for i in range(1, points.size()):
 		var a: Vector3 = points[i - 1] + Vector3(0, 0.06, 0)
 		var b: Vector3 = points[i] + Vector3(0, 0.06, 0)
-		var steps := int(a.distance_to(b) / 0.25)
+		var steps := int(a.distance_to(b) / 0.3)
 		for s in steps:
-			_quad(st, a.lerp(b, float(s) / steps), 0.04, 0.04, color)
-	_quad(st, points[-1] + Vector3(0, 0.06, 0), 0.22, 0.22, Color(color, 0.5))
+			_quad(st, a.lerp(b, float(s) / steps), 0.025, 0.025, color)
+	# destination: a thin square outline
+	var e: Vector3 = points[-1] + Vector3(0, 0.06, 0)
+	for k in 4:
+		var dv: Vector2i = TacticalGrid.DIRS[k]
+		var o := Vector3(dv.x, 0, dv.y) * 0.24
+		_quad(st, e + o, 0.012 if k < 2 else 0.25, 0.25 if k < 2 else 0.012, color)
 	_path_mi.mesh = st.commit()
 
 
@@ -114,7 +119,7 @@ func show_ring(p: Vector3, radius := 0.45, col := C_SELECT) -> void:
 		var a0 := TAU * i / n
 		var a1 := TAU * (i + 1) / n
 		var r0 := radius
-		var r1 := radius - 0.05
+		var r1 := radius - 0.028
 		var pts := [Vector3(cos(a0) * r0, 0, sin(a0) * r0), Vector3(cos(a1) * r0, 0, sin(a1) * r0),
 			Vector3(cos(a1) * r1, 0, sin(a1) * r1), Vector3(cos(a0) * r1, 0, sin(a0) * r1)]
 		for k in [0, 1, 2, 0, 2, 3]:

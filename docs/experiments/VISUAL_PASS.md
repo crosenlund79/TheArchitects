@@ -53,3 +53,56 @@ All figures are from the software renderer here. Please read real FPS with F3.
 | --- | --- |
 | ![](img/pass_squad_close_exp.jpg) | ![](img/pass_squad_close_orig.jpg) |
 | ![](img/pass_encounter_exp.jpg) | ![](img/pass_encounter_orig.jpg) |
+
+---
+
+# Refinement — "Into the Shadows" (2026-11-30)
+
+**Checkpoint before this pass:** commit `0290c2d` on this branch. A local tag `checkpoint-visual-pass-20261130` exists, but pushing tags is not allowed from this environment (HTTP 403). **V** still switches to the original M001 look.
+
+## Materials
+
+| Where | Changes |
+| --- | --- |
+| **House structure** | Per-material shading classes: paint (walls, trim: soft mottling, matte), wood (floors, deck, fences: fine grain), lino and tiles (smoother, slightly glossy), concrete and stone (speckled, very rough), sheet metal (semi-metallic), roofing (granular), glass shards (glinting), soil (garden beds). New floor ids keep lino, tiles and concrete apart from wooden boards. |
+| **Props, vehicles, trees** | Wood grain on brown rigid surfaces. Fabric is fully matte with a faint woven variation and sheen. Ceramics and metal are a little glossy. |
+| **Hunters** | Skin (softer, slightly translucent at thin edges), hair, leather (boots, belts, straps: smoother, a soft highlight) and cloth (rough, matte). |
+| **Ground** | Fine relief, stronger in grass than on gravel, so flashlights and the moon rake across it. |
+
+## Lighting
+
+- **Indoor ambient:** inside the farmhouse the sky's ambient light is mostly shut out. Rooms with their lamps off fall to near-black, while lamps, flashlights and moonlight through the windows still read in full.
+- **Flashlights:** they project a beam pattern with a hot centre, broad spill, a faint reflector ring and an uneven edge, and their cone is slightly wider.
+
+## Tactical presentation
+
+- **Movement area:** one seamless faint wash (no cell grid lines), a thin boundary line, smaller path dots, and a thin outline at the destination.
+- **Selection ring:** thinner and warm-white.
+- **Silhouettes:** the x-ray outline of hunters behind walls is fainter.
+
+## Environmental storytelling
+
+Small props, none of which block movement:
+- A dropped grocery bag and rolling apples by the front door.
+- A blanket and an open book on the sofa, a fallen family photo with broken glass, a wall clock.
+- A kettle, a mug, a tipped mug with a dried spill, a calendar.
+- A half-packed suitcase, slippers, a towel on the bathroom floor.
+- A laundry basket and the fuse box hanging open.
+- Newspapers on the porch; in the yard a bicycle in the grass, a rake, a watering can, a child's ball.
+- Faint mud smears on the bedroom floor from the broken window.
+
+## Performance
+
+- **Hunter shadows:** hunters cast shadows from 2× coarser proxies (both looks): about 4× fewer triangles in every flashlight, lamp and moon shadow pass.
+- **Frame cost** (software renderer, start view, experimental look):
+
+  | | Primitives | Draw calls |
+  | --- | --- | --- |
+  | M001 as delivered | 11.4 M | 1,082 |
+  | Previous pass | 6.7 M | 598 |
+  | This pass | **5.8 M** | **608** |
+
+- **Shader cost:** the new material detail is a few procedural noise lookups per pixel.
+- **New props:** they join the merged prop meshes, so no extra draw calls.
+
+![inside](img/refine_inside_exp.jpg)

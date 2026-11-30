@@ -84,10 +84,14 @@ const PART_SHARP := {"head": 0.1, "hand": 0.25, "uarm": 0.35, "farm": 0.35, "che
 
 
 static func hunter_sharpness(vol: VoxelVolume, part: String, skin: int) -> void:
+	## Also sets each voxel's material class (UV.y in the character shader):
+	## 1 cloth, 3 hair, 6 skin, 7 leather (boots, belts, straps, gloves).
 	var base := part.trim_suffix("_l").trim_suffix("_r")
 	var s0: float = PART_SHARP.get(base, 0.5)
 	var sk := Color.hex((skin << 8) | 0xff)
 	vol.sharp.resize(vol.col.size())
+	vol.kind.resize(vol.col.size())
+	vol.kind.fill(7 if base == "foot" else 1)
 	for i in vol.col.size():
 		var c := vol.col[i]
 		if c < 0 or c > 0xffffff:
@@ -98,8 +102,13 @@ static func hunter_sharpness(vol: VoxelVolume, part: String, skin: int) -> void:
 		var ratio := Vector3(cc.r, cc.g, cc.b).normalized().dot(Vector3(sk.r, sk.g, sk.b).normalized())
 		if ratio > 0.995 and cc.v > sk.v * 0.55:
 			s = minf(s, 0.12)
+			vol.kind[i] = 6
+		elif base == "head":
+			vol.kind[i] = 3                     # hair, brows, beard: soft-ish, a little sheen
+			s = 0.3
 		elif cc.v < 0.17 and cc.s < 0.45:
 			s = maxf(s, 0.85)
+			vol.kind[i] = 7
 		vol.sharp[i] = s
 
 
@@ -114,7 +123,9 @@ static func hunter_parts(look: Dictionary, material: Material) -> Dictionary:
 		EliSculpt._shade(g)
 		var vol := VoxelVolume.from_eli(g, HumanoidSculpt.VS)
 		hunter_sharpness(vol, part, skin)
-		jobs.append({"part": part, "vol": vol, "arr": []})
+		var proxy := vol.downsample2()
+		proxy.fill_sharp(0.3)
+		jobs.append({"part": part, "vol": vol, "arr": [], "proxy": proxy, "parr": []})
 	var task := WorkerThreadPool.add_group_task(_part_job.bind(jobs), jobs.size(), -1, true)
 	WorkerThreadPool.wait_for_group_task_completion(task)
 	var out := {}
@@ -125,9 +136,26 @@ static func hunter_parts(look: Dictionary, material: Material) -> Dictionary:
 			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 			m.surface_set_material(0, material)
 		out[j["part"]] = m
+		var pm := ArrayMesh.new()
+		var parr: Array = j["parr"]
+		if not parr.is_empty():
+			pm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parr)
+			pm.surface_set_material(0, shadow_material())
+		out["shadow:" + str(j["part"])] = pm
 	return out
+
+
+static var _shadow_mat: StandardMaterial3D
+
+
+static func shadow_material() -> StandardMaterial3D:
+	if _shadow_mat == null:
+		_shadow_mat = StandardMaterial3D.new()
+		_shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	return _shadow_mat
 
 
 static func _part_job(i: int, jobs: Array) -> void:
 	var j: Dictionary = jobs[i]
 	j["arr"] = SelectiveMesher.build(j["vol"], 8, 0.55)
+	j["parr"] = SelectiveMesher.build(j["proxy"], 4, 0.5)

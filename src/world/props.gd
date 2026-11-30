@@ -59,6 +59,17 @@ const PLACEMENTS := [
 	["wheelbarrow", 32.2, 31.0, 1, 0.0, 1], ["trash_bins", 15.4, 25.9, 0, 0.0, 1], ["chopping_block", 30.6, 11.4, 0, 0.0, 1],
 	["propane", 28.6, 17.6, 0, 0.0, 1], ["dog_bowl", 13.6, 27.9, 0, 0.0, 0], ["chain", 14.2, 27.5, 0, 0.0, 0],
 	["crate", 10.2, 36.6, 0, 0.0, 1], ["jerrycans", 4.4, 33.4, 0, 0.0, 1],
+	# refinement: everyday life, interrupted (small, never blocking)
+	["grocery_bag", 20.55, 24.35, 1, F, 0], ["apples", 20.9, 23.95, 0, F, 0],
+	["blanket", 21.35, 22.9, 2, F + 0.32, 0], ["book_open", 20.15, 22.8, 2, F + 0.5, 0],
+	["fallen_photo", 16.95, 21.55, 0, F, 0], ["wall_clock", 17.4, 20.12, 2, F + 1.75, 0],
+	["kettle", 27.6, 24.0, 3, F + 0.92, 0], ["mug", 27.62, 22.9, 3, F + 0.92, 0],
+	["mug_tipped", 25.2, 23.35, 1, F + 0.76, 0], ["calendar", 23.12, 21.0, 1, F + 1.45, 0],
+	["suitcase_open", 16.75, 18.95, 1, F, 0], ["slippers", 19.1, 18.55, 0, F, 0],
+	["towel", 22.45, 19.0, 0, F, 0], ["laundry_basket", 25.6, 16.6, 0, F, 0],
+	["fuse_box", 24.12, 17.2, 1, F + 1.4, 0], ["newspapers", 19.0, 26.45, 0, F, 0],
+	["bicycle", 17.4, 30.6, 1, 0.0, 0], ["rake", 24.85, 30.3, 1, 0.0, 0],
+	["watering_can", 27.6, 31.6, 0, 0.0, 0], ["ball", 16.3, 31.8, 0, 0.0, 0],
 ]
 
 
@@ -190,6 +201,81 @@ static func model(name: String) -> ArrayMesh:
 			"jerrycans":
 				for s in [-0.2, 0.2]:
 					k.cbox(Vector3(s, 0.32, 0), Vector3(0.18, 0.64, 0.46), G, 0x3e4a36, 0.04)
+			"grocery_bag":
+				k.cbox(Vector3(0, 0.12, 0), Vector3(0.3, 0.24, 0.18), S, 0x9a8a6a, 0.08)
+				k.cbox(Vector3(0.18, 0.04, 0.05), Vector3(0.12, 0.08, 0.1), G, 0xd8d0c0)          # milk carton on its side
+			"apples":
+				for i in 7:
+					var a := i * 1.7
+					var d := 0.12 + i * 0.09
+					k.cbox(Vector3(cos(a) * d, 0.04, sin(a) * d * 0.6 - i * 0.04), Vector3(0.08, 0.08, 0.08), G, 0x7a2a20 if i % 3 else 0x8a6a24, 0.1)
+			"blanket":
+				k.cbox(Vector3(0, 0.2, 0), Vector3(0.8, 0.05, 0.6), S, 0x5a3a3a, 0.08, 3)
+				k.cbox(Vector3(0.38, -0.05, 0.25), Vector3(0.05, 0.45, 0.4), S, 0x5a3a3a, 0.08, 3)
+			"book_open":
+				k.cbox(Vector3(0, 0.02, 0), Vector3(0.3, 0.04, 0.2), R, 0xd8d0bc)
+				k.cbox(Vector3(0, 0.0, 0), Vector3(0.32, 0.02, 0.22), R, 0x3a4a5a)
+			"fallen_photo":
+				k.cbox(Vector3(0, 0.02, 0), Vector3(0.35, 0.03, 0.28), R, 0x3e3024)
+				k.cbox(Vector3(0, 0.035, 0), Vector3(0.27, 0.01, 0.2), R, 0x8a7a68, 0.25)
+				for i in 6:
+					k.cbox(Vector3(0.25 + i * 0.06, 0.01, -0.1 + sin(i * 2.1) * 0.15), Vector3(0.05, 0.02, 0.04), G, 0xa8b4b8)
+			"wall_clock":
+				k.cbox(Vector3(0, 0, 0), Vector3(0.3, 0.3, 0.05), R, 0x4a3a2a)
+				k.cbox(Vector3(0, 0, -0.03), Vector3(0.24, 0.24, 0.02), G, 0xd8d4c4)
+				k.cbox(Vector3(0, 0.04, -0.045), Vector3(0.02, 0.1, 0.01), R, 0x1a1a1a)
+				k.cbox(Vector3(0.04, 0, -0.045), Vector3(0.08, 0.02, 0.01), R, 0x1a1a1a)
+			"kettle":
+				k.cbox(Vector3(0, 0.08, 0), Vector3(0.2, 0.16, 0.2), G, 0x6a6c6e)
+				k.cbox(Vector3(0, 0.2, 0), Vector3(0.06, 0.06, 0.16), G, 0x1a1a1a)
+				k.cbox(Vector3(0, 0.1, -0.13), Vector3(0.04, 0.04, 0.08), G, 0x6a6c6e)
+			"mug":
+				k.cbox(Vector3(0, 0.05, 0), Vector3(0.1, 0.1, 0.1), G, 0xc8c0a8)
+			"mug_tipped":
+				k.cbox(Vector3(0, 0.05, 0), Vector3(0.1, 0.1, 0.12), G, 0x8a3a2a)
+				k.cbox(Vector3(0.05, 0.0, -0.22), Vector3(0.3, 0.02, 0.3), G, 0x3a2418, 0.05)      # a dried coffee spill
+			"calendar":
+				k.cbox(Vector3(0, 0, 0), Vector3(0.3, 0.42, 0.02), R, 0xd8d4c8)
+				k.cbox(Vector3(0, 0.1, -0.015), Vector3(0.26, 0.16, 0.01), R, 0x6a7a5a, 0.2)
+			"suitcase_open":
+				k.cbox(Vector3(0, 0.08, 0), Vector3(0.7, 0.16, 0.45), R, 0x4a3a30)
+				k.carve(Vector3(-0.3, 0.06, -0.18), Vector3(0.3, 0.17, 0.18))
+				k.cbox(Vector3(-0.1, 0.1, 0.0), Vector3(0.35, 0.06, 0.3), S, 0x6a7a8a, 0.15, 2)    # folded shirts
+				k.cbox(Vector3(0, 0.3, 0.3), Vector3(0.7, 0.45, 0.05), R, 0x4a3a30)                # the open lid
+			"slippers":
+				for s in [-0.08, 0.1]:
+					k.cbox(Vector3(s, 0.03, s * 0.8), Vector3(0.1, 0.06, 0.26), S, 0x7a5a6a)
+			"towel":
+				k.cbox(Vector3(0, 0.03, 0), Vector3(0.6, 0.06, 0.4), S, 0x8a9aa8, 0.1, 2)
+			"laundry_basket":
+				k.add(Vector3(-0.25, 0, -0.18), Vector3(0.25, 0.35, 0.18), R, 0xa89a7a, 0.08, 2)
+				k.carve(Vector3(-0.21, 0.04, -0.14), Vector3(0.21, 0.36, 0.14))
+				k.cbox(Vector3(0, 0.26, 0), Vector3(0.4, 0.12, 0.26), S, 0x9aa0a8, 0.15, 2)
+			"fuse_box":
+				k.cbox(Vector3(0, 0, 0), Vector3(0.36, 0.48, 0.1), G, 0x8a8c88)
+				k.cbox(Vector3(0, 0, -0.051), Vector3(0.28, 0.36, 0.01), R, 0x2a2a2a)
+				for r in 3:
+					k.cbox(Vector3(-0.08, 0.12 - r * 0.1, -0.06), Vector3(0.18, 0.05, 0.02), G, 0xd8d4c8)
+				k.cbox(Vector3(0.36, 0, -0.2), Vector3(0.02, 0.48, 0.34), G, 0x8a8c88)             # the door hangs open
+			"newspapers":
+				for i in 3:
+					k.cbox(Vector3(i * 0.05, 0.03 + i * 0.03, i * 0.08), Vector3(0.3, 0.03, 0.2), R, 0xb8b4a8 if i % 2 else 0xa8a498, 0.1)
+			"bicycle":
+				# lying on its side in the grass
+				for w in [-0.55, 0.55]:
+					k.add(Vector3(w - 0.33, 0, -0.33), Vector3(w + 0.33, 0.05, 0.33), R, 0x1e1e1e)
+					k.carve(Vector3(w - 0.27, 0, -0.27), Vector3(w + 0.27, 0.06, 0.27))
+				k.cbox(Vector3(0, 0.06, 0), Vector3(1.0, 0.05, 0.05), G, 0x2a4a6a)
+				k.cbox(Vector3(-0.15, 0.06, 0.15), Vector3(0.05, 0.05, 0.35), G, 0x2a4a6a)
+				k.cbox(Vector3(0.45, 0.06, -0.25), Vector3(0.05, 0.05, 0.4), G, 0x5a5c5e)          # handlebar
+			"rake":
+				k.cbox(Vector3(0, 0.75, 0.1), Vector3(0.04, 1.5, 0.04), R, 0x6a5038)
+				k.cbox(Vector3(0, 1.48, 0.12), Vector3(0.4, 0.04, 0.06), G, 0x5a5c5e)
+			"watering_can":
+				k.cbox(Vector3(0, 0.12, 0), Vector3(0.24, 0.24, 0.16), G, 0x4a6a5a)
+				k.cbox(Vector3(0.18, 0.18, 0), Vector3(0.16, 0.04, 0.04), G, 0x4a6a5a)
+			"ball":
+				k.cbox(Vector3(0, 0.1, 0), Vector3(0.2, 0.2, 0.2), G, 0x8a2a24)
 			_:
 				k.cbox(Vector3(0, 0.25, 0), Vector3(0.5, 0.5, 0.5), R, 0x808080)
 		if name in ["laundry"]:
@@ -224,7 +310,8 @@ static func place_all(parent: Node3D, world: WorldVoxels) -> Dictionary:
 
 static func place(parent: Node3D, world: WorldVoxels, name: String, pos: Vector3, quarter: int, occ: int) -> MeshInstance3D:
 	var m := model(name)
-	var mi := VoxelModel.instance(m, name not in ["rug", "plates", "phone_off_hook", "dog_bowl", "chain", "clothes_pile", "picture", "mirror"])
+	var mi := VoxelModel.instance(m, name not in ["rug", "plates", "phone_off_hook", "dog_bowl", "chain", "clothes_pile", "picture", "mirror",
+		"apples", "book_open", "fallen_photo", "wall_clock", "mug", "mug_tipped", "calendar", "slippers", "towel", "newspapers", "ball"])
 	mi.name = name
 	mi.position = pos
 	mi.rotation.y = -quarter * PI * 0.5
