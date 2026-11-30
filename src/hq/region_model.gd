@@ -60,7 +60,7 @@ static func build_mesh() -> ArrayMesh:
 				elif road == T.R_RAIL:
 					col = col.lerp(Color(0.25, 0.22, 0.2), 0.5)
 			# painted plaster: a little lighter and flatter than the real land
-			col = Color(col.r * 0.82, col.g * 0.82, col.b * 0.82).lerp(Color(0.42, 0.4, 0.35), 0.08)
+			col = col.lerp(Color(0.5, 0.48, 0.42), 0.1)
 			hs[j * nx + i] = BASE + snappedf(maxf(h - 3.0, 0.0) * SCALE * VEXAG, 0.003)
 			cols[j * nx + i] = col
 	var st := SurfaceTool.new()
@@ -163,6 +163,7 @@ func _ready() -> void:
 	mi.mesh = build_mesh()
 	_mat = StandardMaterial3D.new()
 	_mat.vertex_color_use_as_albedo = true
+	_mat.vertex_color_is_srgb = true
 	_mat.roughness = 0.95
 	_mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	_mat.emission_enabled = true

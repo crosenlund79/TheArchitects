@@ -72,6 +72,6 @@ jobs:
       - name: Upload the build
         uses: actions/upload-artifact@v4
         with:
-          name: TheArchitects-M002-windows-${{ github.sha }}
+          name: TheArchitects-M003-windows-${{ github.sha }}
           path: build/windows/
           retention-days: 30

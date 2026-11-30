@@ -254,8 +254,8 @@ func _build_ui() -> void:
 ## The opening view: over the Command Center, the roof off, its lamps lit.
 func _command_center_view() -> void:
 	set_view(1)
-	camera.focus_on(Vector3(25.4, L.U0 + 0.6, 16.6))
-	camera._goal_distance = 9.5
+	camera.focus_on(Vector3(25.3, L.U0 + 0.6, 17.3))
+	camera._goal_distance = 10.5
 	camera._goal_yaw = deg_to_rad(-12.0)
 	camera._goal_pitch_offset = -24.0
 	if not ready_done:

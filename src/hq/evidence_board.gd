@@ -45,6 +45,7 @@ func _ready() -> void:
 	pins.multimesh = mm
 	var pm := StandardMaterial3D.new()
 	pm.vertex_color_use_as_albedo = true
+	pm.vertex_color_is_srgb = true
 	pm.roughness = 0.35
 	pins.material_override = pm
 	add_child(pins)

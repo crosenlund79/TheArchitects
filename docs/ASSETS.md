@@ -63,6 +63,10 @@ The station and town also reuse `ambient/hum`, `ambient/tv_static`, `ambient/win
 | --- | --- |
 | `ground/ground` | The 44 × 44 m map's ground, one pixel per 0.1 m (440 × 440 PNG). Without an override, the game paints it in code. |
 
+| `branding/logo` | The Architects logo (menu, loading screen). Transparent PNG, any size (template 2142 × 571). Rebuilt by `tools/branding/make_logo.py`. |
+| `hq/evidence_board` | The Command Center's evidence board, 2800 × 950 PNG for a 5.6 × 1.9 m board. Its pins and red threads are 3D and placed by `src/hq/evidence_pins.gd`; if you replace the picture, the pins stay where the template's items were. Rebuilt by `tools/branding/make_evidence_board.py`. |
 | `hq/ground` | The ground around The Old Station, one pixel per 0.1 m (680 × 480 PNG, from x −14 m, z −6 m). Without an override, the game paints it in code. |
 
-Voxel models (house, station, props, characters, trees, town buildings) are built in code. Replacing them with files is not part of M001 or M002.
+Voxel models (house, station, props, characters, trees, town buildings) are built in code. Replacing them with files is not part of M001–M003.
+
+**Not replaceable at runtime:** the boot splash (`assets/graphics/branding/splash.png`) is shown by the engine before any game code runs, so it is baked into the build. The fonts are bundled in `assets/fonts/` (SIL Open Font License, licences next to the files).

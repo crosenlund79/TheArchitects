@@ -54,3 +54,38 @@ static func main_menu(tree: SceneTree) -> void:
 static func prototype(tree: SceneTree, path: String, title: String) -> void:
 	campaign = false
 	await go(tree, path, title)
+
+
+## Diagnostic: `TheArchitects.exe -- --smoke` plays the connected loop
+## unattended (station, map, farmhouse, home), prints the timings and quits
+## with code 0, or 1 if a stage does not come up within its time.
+static func smoke(tree: SceneTree) -> void:
+	var t0 := Time.get_ticks_msec()
+	var stages := [[HQ, "new_game"], [TOWN, "open_map"], [MISSION, "deploy"], [HQ, "return_home"]]
+	for st in stages:
+		var ts := Time.get_ticks_msec()
+		match st[1]:
+			"new_game":
+				new_game(tree)
+			"open_map":
+				open_map(tree)
+			"deploy":
+				deploy(tree)
+			_:
+				return_home(tree)
+		var ok := false
+		while Time.get_ticks_msec() - ts < 300000:
+			await tree.process_frame
+			var s := tree.current_scene
+			if s != null and s.scene_file_path == st[0]:
+				if (s is TacticalGame and (s as TacticalGame).phase == TacticalGame.Phase.PLAYER) or (not (s is TacticalGame) and bool(s.get("ready_done"))):
+					ok = true
+					break
+		print("SMOKE %s: %s in %d ms" % [st[1], "ok" if ok else "TIMEOUT", Time.get_ticks_msec() - ts])
+		if not ok:
+			tree.quit(1)
+			return
+		for i in 30:
+			await tree.process_frame
+	print("SMOKE OK: the connected loop in %d ms" % (Time.get_ticks_msec() - t0))
+	tree.quit(0)

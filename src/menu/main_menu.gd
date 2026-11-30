@@ -102,6 +102,8 @@ func _ready() -> void:
 			add_child(p)
 			p.play()
 	(_menu.get_child(0) as Button).grab_focus()
+	if "--smoke" in OS.get_cmdline_user_args():
+		GameFlow.smoke.call_deferred(get_tree())
 
 
 ## A column of menu entries with a description line under them.

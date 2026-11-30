@@ -19,3 +19,9 @@ Record only observations found during approved work. An item here is **not** per
 | 2026-11-30 | The town map's buildings are regional-scale (0.5 m voxels, box trees). They do not match the tactical maps' detail; entering a location would need its own tactical map. | M002 town |
 | 2026-11-30 | Most new M002 sounds are synthesised placeholders (ventilation, static, the signal, traffic, birds, crickets, bell, train horn). | M002 audio |
 | 2026-11-30 | Godot warns about a few resources still in use at exit after the headless screenshot tools (no effect in play). | M002 tools |
+| 2026-11-30 | M003: on this 4-core software renderer the first station load takes ~27–30 s of background building (people ~10 s, props ~7 s, structure ~7 s); return trips use session caches (~0.2 s of building). Persisting the built meshes to disk (user://) would make even the first load fast. | M003 loading |
+| 2026-11-30 | M003: the station at night uses ~1,100–1,200 draw calls (56 lights, separate lamp instances, a few shadowed lamps re-rendering nearby cells). Merging the fixtures per room would cut this if real FPS is low. | M003 performance |
+| 2026-11-30 | M003: `IBMPlexSans` ships only as a variable font upstream and carries the Reserved Font Name "Plex", so the game uses the unmodified variable font with FontVariation weights rather than cut static instances. | M003 branding |
+| 2026-11-30 | M003: "Continue" is not offered: there is no saved campaign yet. | M003 menu |
+| 2026-11-30 | M003: the farmhouse mission is the only deployable place; other places show investigation notes. Mission results are not carried back to the station (no campaign state). | M003 flow |
+| 2026-11-30 | M003: smoothing rules are per model and material kind (and near-black colour for tyres and rubber). A material tag per voxel from the model builders would allow finer control. | M003 smoothing |

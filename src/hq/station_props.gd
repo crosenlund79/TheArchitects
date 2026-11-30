@@ -249,7 +249,7 @@ func build(l: StationLighting) -> void:
 		if name == "mast" or name == "beacon":
 			lvl = "outside"         # stays when the roof is off: it is the landmark
 		elif lvl in ["basement", "ground", "upper"]:
-			if (pos.y > float(L.LEVEL_Y[lvl]) + 2.3 or name in ["pendant", "highbay"]) and name not in WALL_MODELS:
+			if (pos.y > float(L.LEVEL_Y[lvl]) + 2.3 or name in ["pendant", "highbay", "pipes"]) and name not in WALL_MODELS:
 				lvl += "_ceil"      # ceiling fixtures: hidden when the ceiling is gone
 			elif name in WALL_MODELS or (name == "coax" and pos.y > float(L.LEVEL_Y[lvl]) + 0.5):
 				lvl += "_wall"      # hung on a wall: hidden when the wall is cut

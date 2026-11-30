@@ -32,6 +32,8 @@ func _run() -> void:
 	await _test_mission()
 	_test_m002_layouts()
 	await _test_m002_scenes()
+	_test_m003_smoothing()
+	await _test_m003_flow()
 	print("tests: %d passed, %d failed" % [_passes, _fails])
 	quit(1 if _fails > 0 else 0)
 
@@ -282,3 +284,57 @@ func _test_m002_scenes() -> void:
 		check(town.camera.zoom_max > 2000.0, "the town camera reaches a regional overview")
 	town.queue_free()
 	await process_frame
+
+
+# --- M003: object-dependent smoothing, the connected game -------------------------------------
+
+func _test_m003_smoothing() -> void:
+	check(SmoothRules.sharpness("desk_steel", VoxelModel.RIGID, Color(0.4, 0.4, 0.4)) >= 0.99, "a desk stays hard")
+	check(SmoothRules.sharpness("farm:sofa", VoxelModel.SOFT, Color(0.3, 0.3, 0.3)) < 0.5, "upholstery is smoothed")
+	check(SmoothRules.sharpness("pipes", VoxelModel.GLOSSY, Color(0.4, 0.35, 0.3)) < 0.5, "pipes are smoothed")
+	check(SmoothRules.sharpness("van", VoxelModel.RIGID, Color(0.05, 0.05, 0.05)) < 0.5, "tyres are round")
+	var sofa := Props.model_e("sofa")
+	check(sofa.get_surface_count() == 2, "a sofa: hard frame and soft cushions")
+	var table := Props.model_e("dining_table")
+	check(table.get_surface_count() == 1, "a table: hard voxels only")
+
+
+func _wait_scene(path: String, limit_ms: int) -> Node:
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < limit_ms:
+		await process_frame
+		var s := current_scene
+		if s != null and s.scene_file_path == path:
+			if s is TacticalGame and (s as TacticalGame).phase == TacticalGame.Phase.PLAYER:
+				return s
+			if not (s is TacticalGame) and bool(s.get("ready_done")):
+				return s
+	return null
+
+
+## The connected loop: New Game -> the station -> the regional map ->
+## deploy to the farmhouse -> withdraw to the station.
+func _test_m003_flow() -> void:
+	GameFlow.new_game(self)
+	var hq: HqScene = await _wait_scene(GameFlow.HQ, 240000)
+	check(hq != null, "New Game opens the station")
+	if hq == null:
+		return
+	check(hq.campaign and hq.view == 1, "the station opens over the Command Center")
+	check(hq.region_model != null, "the region model stands on its table")
+	check(not LoadingScreen.is_open(), "the loading screen closes")
+	hq._open_map()
+	var town: TownScene = await _wait_scene(GameFlow.TOWN, 120000)
+	check(town != null and town.campaign, "the region model opens the regional map")
+	if town == null:
+		return
+	town._deploy_farm()
+	var game: TacticalGame = await _wait_scene(GameFlow.MISSION, 120000)
+	check(game != null, "the farmhouse can be deployed to")
+	if game == null:
+		return
+	check(game.hunters.size() == 4, "the squad deploys")
+	game.hud.home_pressed.emit()
+	var home: HqScene = await _wait_scene(GameFlow.HQ, 120000)
+	check(home != null, "the team returns to the station")
+	GameFlow.campaign = false

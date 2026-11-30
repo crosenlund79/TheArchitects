@@ -24,6 +24,8 @@ var _t := 0.0
 var _closing := false
 var _root: Control
 var _t0 := 0
+var _pending_title := ""
+var _pending_status := "Initializing receiver ..."
 
 
 static func is_open() -> bool:
@@ -37,15 +39,19 @@ static func open(tree: SceneTree, title := "") -> LoadingScreen:
 	if _inst != null and is_instance_valid(_inst):
 		_inst.queue_free()
 	_inst = LoadingScreen.new()
-	tree.root.add_child(_inst)
-	_inst.set_title(title)
+	_inst._pending_title = title
+	# deferred: open() may be called while the root is still adding the
+	# first scene; the screen draws from the next frame on
+	tree.root.add_child.call_deferred(_inst)
 	return _inst
 
 
 static func status(text: String, progress := -1.0) -> void:
 	if is_open():
-		_inst._status.text = text
+		_inst._pending_status = text
 		_inst._progress = progress
+		if _inst._status != null:
+			_inst._status.text = text
 		print("[loading %5d ms] %s" % [Time.get_ticks_msec() - _inst._t0, text])
 
 
@@ -54,9 +60,12 @@ static func close() -> void:
 		_inst._fade_out()
 
 
+func _init() -> void:
+	_t0 = Time.get_ticks_msec()
+
+
 func _ready() -> void:
 	layer = 100
-	_t0 = Time.get_ticks_msec()
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.theme = UiStyle.theme()
@@ -93,19 +102,23 @@ func _ready() -> void:
 	col.add_child(_bar)
 	var row := HBoxContainer.new()
 	col.add_child(row)
-	_status = UiStyle.mono("Initializing receiver ...", 14, UiStyle.SAGE)
+	_status = UiStyle.mono(_pending_status, 14, UiStyle.SAGE)
 	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(_status)
 	_clock = UiStyle.mono("", 12, Color(UiStyle.SAGE, 0.6))
 	row.add_child(_clock)
+	set_title(_pending_title)
 
 
 func set_title(t: String) -> void:
+	_pending_title = t
 	if _title != null:
 		_title.text = t
 
 
 func _process(delta: float) -> void:
+	if _root == null:
+		return
 	_t += delta
 	if _progress >= 0.0:
 		_shown_progress = lerpf(_shown_progress, _progress, 1.0 - exp(-delta * 6.0))
@@ -153,6 +166,9 @@ func _draw_bar() -> void:
 func _fade_out() -> void:
 	_closing = true
 	_progress = 1.0
+	if _root == null or not is_inside_tree():
+		queue_free()
+		return
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 0.0, 0.45).set_delay(0.15)
 	tw.tween_callback(queue_free)
