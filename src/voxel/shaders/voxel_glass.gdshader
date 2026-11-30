@@ -5,6 +5,7 @@ shader_type spatial;
 render_mode blend_mix, cull_back, depth_draw_never, specular_schlick_ggx;
 
 uniform float cut_y = 100.0;
+uniform bool cut_shadows = false;   // M002: day cutaways let the sun into the rooms
 uniform vec4 cut_box = vec4(0.0, 0.0, 0.0, 0.0);
 
 varying vec3 wpos;

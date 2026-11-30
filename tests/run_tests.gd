@@ -5,7 +5,9 @@ extends SceneTree
 ## small synthetic world (walls, doors, diagonals), line of sight and light,
 ## the asset resolver (override precedence, missing / invalid fallback,
 ## formats, root selection), and a smoke run of the real mission: build,
-## move, doors, end turn, creature turn, a shot, victory.
+## move, doors, end turn, creature turn, a shot, victory. M002: the station
+## plan and the town layout hold their landmarks; both visual prototypes
+## build and switch their views, day / night and tours without errors.
 
 var _fails := 0
 var _passes := 0
@@ -28,6 +30,8 @@ func _run() -> void:
 	_test_grid_and_sight()
 	_test_resolver()
 	await _test_mission()
+	_test_m002_layouts()
+	await _test_m002_scenes()
 	print("tests: %d passed, %d failed" % [_passes, _fails])
 	quit(1 if _fails > 0 else 0)
 
@@ -213,4 +217,68 @@ func _test_mission() -> void:
 	check(not cr.alive, "creature can be killed")
 	check(game.phase == TacticalGame.Phase.OVER, "victory ends the mission")
 	game.queue_free()
+	await process_frame
+
+
+# --- M002: the visual prototypes ------------------------------------------------------
+
+func _test_m002_layouts() -> void:
+	check(StationLayout.room_at(Vector3(29.5, 3.2, 17.0)) == "listening", "the Listening Room on the ground floor")
+	check(StationLayout.room_at(Vector3(24.5, 7.4, 18.0)) == "ops", "operations upstairs")
+	check(StationLayout.room_at(Vector3(33.0, 0.5, 18.0)) == "sealed", "the sealed room in the basement")
+	var t := TownTerrain.shared()
+	var protos := {}
+	for b in t.buildings:
+		protos[b[0]] = true
+	for p in ["station_hq", "farm_m001", "radio_tower", "church", "town_hall", "school", "hospital"]:
+		check(protos.has(p), "the town has its " + p)
+	var lake := 0
+	var river := 0
+	for i in t.water.size():
+		if t.water[i] > 0:
+			if t.waterkind[i] == 2:
+				lake += 1
+			else:
+				river += 1
+	check(lake > 1000, "Wren Lake holds water")
+	check(river > 500, "the river runs")
+	var main := t.road[t.idx(TownTerrain.cell_of(Vector2(1500, TownTerrain.MAIN_Z)))]
+	check(main == TownTerrain.R_MAIN, "Main Street is a main road")
+	check(t.water[t.idx(TownTerrain.cell_of(TownTerrain.STATION))] == 0, "the station stands on dry ground")
+	check(t.trees.size() > 5000, "woods are planted")
+
+
+func _test_m002_scenes() -> void:
+	var hq: HqScene = (load("res://src/hq/hq_scene.tscn") as PackedScene).instantiate()
+	get_root().add_child(hq)
+	var t0 := Time.get_ticks_msec()
+	while not hq.ready_done and Time.get_ticks_msec() - t0 < 180000:
+		await process_frame
+	check(hq.ready_done, "the headquarters builds")
+	if hq.ready_done:
+		check(hq.props.figures.size() == 4, "four people at the station")
+		for v in HqScene.VIEWS.size():
+			hq.set_view(v)
+			await process_frame
+			check(hq.view == v, "view %d" % v)
+		hq._toggle_night()
+		hq._tour(1)
+		await process_frame
+		check(not hq.lighting.night, "day at the station")
+	hq.queue_free()
+	await process_frame
+	var town: TownScene = (load("res://src/town/town_scene.tscn") as PackedScene).instantiate()
+	get_root().add_child(town)
+	t0 = Time.get_ticks_msec()
+	while not town.ready_done and Time.get_ticks_msec() - t0 < 120000:
+		await process_frame
+	check(town.ready_done, "the town builds")
+	if town.ready_done:
+		town.set_night(true)
+		town._next_place(1)
+		town._overview()
+		await process_frame
+		check(town.night, "night over the town")
+		check(town.camera.zoom_max > 2000.0, "the town camera reaches a regional overview")
+	town.queue_free()
 	await process_frame

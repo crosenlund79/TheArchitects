@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="The Architects"
-config/description="M001 - The First Encounter: atmospheric turn-based tactical prototype."
-config/version="0.1.0-m001"
+config/description="M001 - The First Encounter (tactical prototype); M002 - The Old Station and the Town (visual prototypes)."
+config/version="0.2.0-m002"
 run/main_scene="res://src/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 

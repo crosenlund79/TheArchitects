@@ -1,6 +1,7 @@
 extends Control
 ## M001: main menu. Play, Settings, Exit, over a dark, slowly breathing
-## background with the forest bed playing quietly.
+## background with the forest bed playing quietly. M002: also opens the
+## headquarters (The Old Station) and the town prototypes.
 
 var _settings: SettingsPanel
 var _menu: VBoxContainer
@@ -25,7 +26,7 @@ func _ready() -> void:
 	_title = UiStyle.label("THE ARCHITECTS", 54, UiStyle.TEXT)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(_title)
-	var sub := UiStyle.label("M001  -  The First Encounter   (prototype)", 18, UiStyle.DIM)
+	var sub := UiStyle.label("Prototypes  -  M001 The First Encounter  ·  M002 The Old Station and the Town", 18, UiStyle.DIM)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(sub)
 	var spacer := Control.new()
@@ -33,15 +34,18 @@ func _ready() -> void:
 	col.add_child(spacer)
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 10)
-	_menu.custom_minimum_size = Vector2(260, 0)
+	_menu.custom_minimum_size = Vector2(340, 0)
 	_menu.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(_menu)
-	for spec in [["Play", _play], ["Settings", _show_settings],
+	for spec in [["M001  The First Encounter", _play],
+			["Headquarters  -  The Old Station", func() -> void: get_tree().change_scene_to_file("res://src/hq/hq_scene.tscn")],
+			["The Town  -  regional map", func() -> void: get_tree().change_scene_to_file("res://src/town/town_scene.tscn")],
 			["Visual lab: smoothing test", func() -> void: get_tree().change_scene_to_file("res://src/experiments/smoothing/smoothing_lab.tscn")],
+			["Settings", _show_settings],
 			["Exit", func() -> void: get_tree().quit()]]:
 		var b := Button.new()
 		b.text = spec[0]
-		b.custom_minimum_size = Vector2(260, 44)
+		b.custom_minimum_size = Vector2(340, 44)
 		b.pressed.connect(spec[1])
 		_menu.add_child(b)
 	_settings = SettingsPanel.new()

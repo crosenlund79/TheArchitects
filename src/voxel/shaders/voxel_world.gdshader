@@ -11,6 +11,7 @@ render_mode depth_draw_opaque, cull_disabled, specular_schlick_ggx;
 uniform float bevel = 0.12;
 uniform float jitter = 0.07;
 uniform float cut_y = 100.0;
+uniform bool cut_shadows = false;   // M002: day cutaways let the sun into the rooms
 uniform vec4 cut_box = vec4(0.0, 0.0, 0.0, 0.0);   // x0, z0, x1, z1
 uniform vec3 section_color : source_color = vec3(0.07, 0.065, 0.06);
 
@@ -31,7 +32,7 @@ void vertex() {
 }
 
 void fragment() {
-	if (!IN_SHADOW_PASS && wpos.y > cut_y && wpos.x > cut_box.x && wpos.x < cut_box.z && wpos.z > cut_box.y && wpos.z < cut_box.w) {
+	if ((!IN_SHADOW_PASS || cut_shadows) && wpos.y > cut_y && wpos.x > cut_box.x && wpos.x < cut_box.z && wpos.z > cut_box.y && wpos.z < cut_box.w) {
 		discard;
 	}
 	if (!FRONT_FACING) {
@@ -81,6 +82,27 @@ void fragment() {
 		} else if (kind < 8.5) {
 			// glass shards on a floor: glinting
 			rough = 0.08; spec = 0.9;
+		} else if (kind > 9.5) {
+			// M002 brick: courses and mortar drawn at real brick scale
+			// (0.225 x 0.075 m, stretcher bond), each brick its own tone;
+			// fades to the mean colour where the pattern would alias
+			vec3 wn = abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+			float along = wn.x > wn.z ? wpos.z : wpos.x;
+			float course = floor(wpos.y / 0.075);
+			float u = along / 0.225 + 0.5 * mod(course, 2.0);
+			float bi = floor(u);
+			vec2 f = vec2(fract(u), fract(wpos.y / 0.075));
+			float mortar = (1.0 - step(0.05, f.x) * step(f.x, 0.97)) + (1.0 - step(0.14, f.y));
+			float bpx = length(fwidth(vec2(u, wpos.y / 0.075)));
+			float detail = 1.0 - smoothstep(0.25, 0.7, bpx);
+			float tone = vhash(vec3(bi, course, floor(dot(wpos, wn) * 3.0)));
+			vec3 brick = c * (0.82 + 0.3 * tone) * (0.94 + 0.12 * vnoise(wpos * 14.0));
+			vec3 mort = mix(c, vec3(0.42, 0.4, 0.37), 0.75);
+			if (wn.y > 0.7) {
+				mortar = 0.0;   // copings and sills: no bond on top faces
+			}
+			c = mix(c * 0.97, mix(brick, mort, clamp(mortar, 0.0, 1.0)), detail);
+			rough = 0.93; spec = 0.16; bev *= 0.3;
 		} else {
 			// soil: damp, uneven
 			c *= 0.8 + 0.3 * vnoise(wpos * 6.0);

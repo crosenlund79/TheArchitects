@@ -10,22 +10,28 @@ Active game: **The Architects**. Creative direction lives in [`FOUNDATION.md`](F
 - **Perspective / art direction:** Rotatable, zoomable 3D tactical camera; realistic voxels in SirensWentQuiet colours, strong light and shadow (FOUNDATION D021, D022).
 - **Confirmed mechanics and constraints:** None
 - **Explicitly out of scope:** Undecided
-- **Existing modules / boundaries:** `src/voxel` (grid, greedy mesher, shaders), `src/character` (SWQ sculpted humans), `src/world` (map build, lights, props, vegetation), `src/tactics` (grid, perception, combat rules, creature AI), `src/units`, `src/game` (mission scene, camera, overlay, settings), `src/ui`, `src/audio`, `src/common/asset_resolver.gd`.
+- **Existing modules / boundaries:** `src/voxel` (grid, greedy mesher, shaders), `src/character` (SWQ sculpted humans), `src/world` (map build, lights, props, vegetation), `src/tactics` (grid, perception, combat rules, creature AI), `src/units`, `src/game` (mission scene, camera, overlay, settings), `src/ui`, `src/audio`, `src/common/asset_resolver.gd`. M002: `src/hq` (the station: layout, builder, props, Listening Room, figures, lighting, sound) and `src/town` (terrain data, mesher, models, scene, shaders).
 - **Testing framework (GUT or GdUnit4) and commands:** For M001 neither: a small self-contained headless runner (owner asked to avoid comprehensive suites). Command: `godot --headless --path . --script tests/run_tests.gd`. Adopting GUT or GdUnit4 later is still open.
-- **Target platforms:** Windows x64 for the M001 playtest build (owner request). Runtime asset overrides cover Windows/Linux.
+- **Target platforms:** Windows x64 for the M001 and M002 playtest builds (owner request). Runtime asset overrides cover Windows/Linux.
 - **Asset override notes:** Runtime `custom/` folder overrides required; see `assets/README.md`
 
 ## Current approved development objective
 
 **Status: Implemented, awaiting owner playtest.** This section records the approval; it is not an instruction to keep working.
 
-- **User approval (reference / summary):** Owner's M001 mission brief in the conversation of 2026-11-29: "This mission authorizes implementation of M001 only." It explicitly requested the Windows x64 build, the GitHub Actions artifact and the branch `claude/m001-the-first-encounter`.
-- **Objective (one by default):** M001 — The First Encounter. A playable visual and tactical prototype.
-- **In scope:** One night-time farmhouse map; four realistic voxel hunters; one hidden creature; pure turn-based movement, line of sight, shooting, health and damage, enemy turn; working lights, switches and flashlights; tactical camera with house cutaway; soundscape with replaceable audio; restrained HUD; main menu (Play, Settings, Exit); FPS display; Windows build.
-- **Out of scope:** Everything in FOUNDATION outside M001: strategic layer, research, progression, Architects, Resonance, Listening Room, additional missions, advanced AI and destruction.
-- **Acceptance criteria / done when:** The game starts; the scene loads; the camera works; hunters move; turns advance; basic combat works; a downloadable Windows build exists.
-- **Relevant module tests:** `tests/run_tests.gd`: combat numbers, grid, doors, sight, light, asset resolver, and a mission smoke run.
-- **Relevant integration/manual checks:** The owner's playtest: visuals, lighting, sound, feel and performance on real hardware. See `docs/M001_REPORT.md`.
+- **User approval (reference / summary):** Owner's M002 mission brief in the conversation of 2026-11-30 ("M002 — The Old Station: Headquarters and Regional Visual Prototype"). It asked to proceed after a short preflight report, and to deliver committed source, a downloadable Windows x64 build and a GitHub Actions artifact. It does not authorise merging into `main`.
+- **Objective (one by default):** M002. Two visual prototypes: The Old Station (the headquarters) and The Town (the regional map), opened from the main menu.
+- **In scope:**
+  - A believable former fire and police station with its interior, the Listening Room's visual concept, and a few existing characters for scale.
+  - A coherent town and countryside, adapting SWQ's regional map technology, showing the station and the M001 farmhouse.
+  - Rotate, zoom and pan; roof and wall visibility; day and night.
+  - Environmental sound, replaceable through `custom/`.
+  - The FPS display, efficient meshing and instancing.
+- **Out of scope:** Headquarters management, construction, research, recruitment, personnel, strategic simulation, mission generation, Architect personalities, relic competition, Listening Room mechanics, civilian simulation, driving, expanded combat, story sequences. M001's gameplay is preserved.
+- **Acceptance criteria / done when:** Both scenes load from the menu, and their camera and interface work; a Windows build artifact exists. Basic verification only (owner asked for no comprehensive testing).
+- **Relevant module tests:** `tests/run_tests.gd` (M001's 151 checks plus 30 for M002): the station plan, the town's landmarks, water and roads, and smoke runs of both scenes (all views, day/night, tours).
+- **Relevant integration/manual checks:** The owner's playtest: look, atmosphere, sound and FPS on real hardware. See `docs/M002_REPORT.md`.
+- **Previous objective:** M001 — The First Encounter (approved 2026-11-29, delivered; see `docs/M001_REPORT.md`).
 
 ## Proposals awaiting user approval
 

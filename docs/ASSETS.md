@@ -1,6 +1,6 @@
-# M001 replaceable assets — logical names
+# Replaceable assets — logical names (M001, M002)
 
-The contract itself is in [`assets/README.md`](../assets/README.md). This page lists what M001 actually loads, so you can replace any of these files without rebuilding the game.
+The contract itself is in [`assets/README.md`](../assets/README.md). This page lists what the prototypes actually load, so you can replace any of these files without rebuilding the game.
 
 **How to replace an asset.** Put your file in `custom/` next to `TheArchitects.exe`, or in the project's `custom/` folder when running from the editor.
 - **Path:** `custom/audio/<logical name>.ogg` (or `.wav`), or `custom/graphics/<logical name>.png`.
@@ -36,6 +36,25 @@ The contract itself is in [`assets/README.md`](../assets/README.md). This page l
 | `stinger/reveal` | The first sighting of the creature | |
 | `ui/click`, `ui/turn` | Interface | |
 
+### M002: the headquarters and the town
+
+| Logical name | Use | Notes |
+| --- | --- | --- |
+| `hq/vent` | Ventilation hum through the station | loop, synthesised placeholder |
+| `hq/radio_static` | Radio static in the Listening Room (3D) | loop, synthesised placeholder |
+| `hq/signal_1..3` | The signal coming through the static, every 35–70 s | synthesised placeholder |
+| `hq/relay` | Relay clicks in the dispatch console | synthesised placeholder |
+| `ambient/traffic_far` | Distant traffic (station by day, town by day) | loop, synthesised placeholder |
+| `town/day_bed` | Daytime countryside bed | loop, from SWQ "Natural ambiance 1" |
+| `town/wind_day` | Daytime wind | loop, SWQ `template_wind_day` |
+| `town/crickets` | Night crickets | loop, synthesised placeholder |
+| `town/car_pass_1..2` | A car passing | synthesised placeholder |
+| `town/birds_1..3` | Bird calls by day | synthesised placeholder |
+| `town/bell` | St. Brendan's bell, now and then by day | synthesised placeholder |
+| `town/train_horn` | A train on the line south of town, at night | synthesised placeholder |
+
+The station and town also reuse `ambient/hum`, `ambient/tv_static`, `ambient/wind`, `ambient/forest_bed`, `ambient/dog_1..2`, `ambient/owl_1..3`, `ambient/creak_1..4`, `ambient/wildlife_1..2` and `ambient/disturbance_1..2`. `tools/audio/synth_m002.py` rebuilds the M002 templates.
+
 **Where the template sounds come from.** Most are converted from the SirensWentQuiet sound library: its audio inbox recordings and its generated `template_` sounds. The hum and TV static are synthesised. `tools/audio/import_audio.py` documents every source and rebuilds the templates.
 
 ## Graphics
@@ -44,4 +63,6 @@ The contract itself is in [`assets/README.md`](../assets/README.md). This page l
 | --- | --- |
 | `ground/ground` | The 44 × 44 m map's ground, one pixel per 0.1 m (440 × 440 PNG). Without an override, the game paints it in code. |
 
-Voxel models (house, props, characters, trees) are built in code. Replacing them with files is not part of M001.
+| `hq/ground` | The ground around The Old Station, one pixel per 0.1 m (680 × 480 PNG, from x −14 m, z −6 m). Without an override, the game paints it in code. |
+
+Voxel models (house, station, props, characters, trees, town buildings) are built in code. Replacing them with files is not part of M001 or M002.

@@ -10,6 +10,7 @@ render_mode specular_schlick_ggx;
 
 uniform sampler2D ground_tex : source_color, filter_nearest_mipmap, repeat_disable;
 uniform vec2 img_size = vec2(44.0, 44.0);
+uniform vec2 img_origin = vec2(0.0, 0.0);   // M002: world xz of the image's corner
 uniform vec3 far_color : source_color = vec3(0.16, 0.17, 0.13);
 
 varying vec3 wpos;
@@ -25,7 +26,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 uv = wpos.xz / img_size;
+	vec2 uv = (wpos.xz - img_origin) / img_size;
 	vec3 c;
 	if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0) {
 		c = texture(ground_tex, uv).rgb;
@@ -34,7 +35,7 @@ void fragment() {
 		float h = hash12(cell);
 		float h2 = hash12(floor(wpos.xz / 0.7));
 		c = far_color * (0.8 + 0.35 * h) * (0.85 + 0.3 * h2);
-		vec2 d = max(max(-wpos.xz, wpos.xz - img_size), vec2(0.0));
+		vec2 d = max(max(img_origin - wpos.xz, wpos.xz - img_origin - img_size), vec2(0.0));
 		c *= mix(1.0, 0.35, clamp(length(d) / 30.0, 0.0, 1.0));
 	}
 	// voxel grain: darken texel edges a touch (fades out when far)

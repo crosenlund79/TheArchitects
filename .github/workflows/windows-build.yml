@@ -1,8 +1,9 @@
 name: Windows build
 
 # M001: builds the playable Windows x64 prototype and uploads it as a
-# downloadable artifact (approved by the owner for M001). Runs the headless
-# tests first. Triggers on pushes to claude/** branches and by hand.
+# downloadable artifact (approved by the owner for M001; M002 asks for the
+# same delivery). Runs the headless tests first. Triggers on pushes to
+# claude/** branches and by hand.
 on:
   push:
     branches:
@@ -71,6 +72,6 @@ jobs:
       - name: Upload the build
         uses: actions/upload-artifact@v4
         with:
-          name: TheArchitects-M001-windows-${{ github.sha }}
+          name: TheArchitects-M002-windows-${{ github.sha }}
           path: build/windows/
           retention-days: 30

@@ -35,9 +35,14 @@ const DEBRIS := 13       ## glass shards, litter on floors (no blocking)
 const FLOOR_TILE := 14   ## lino / ceramic floor (walkable)
 const FLOOR_CONC := 15   ## bare concrete floor (walkable)
 const SOIL := 16         ## garden beds (walkable)
+## M002 (the station)
+const BRICK := 17        ## exterior brick masonry
+const BRICK_ROOF := 18   ## parapets, the hose tower above the roof (roof layer)
+const BARS := 19         ## cell bars, cages (block movement, not sight)
+const ROOF_TAR := 23     ## flat-roof felt (roof layer; 20-22 are hidden occupancy ids)
 
 ## Shader material classes (UV.x of the world mesh; see voxel_world.gdshader)
-enum Mat { PAINT = 1, WOOD = 2, TILE = 3, METAL = 4, CONCRETE = 6, ROOFING = 7, SHARDS = 8, SOIL_MAT = 9 }
+enum Mat { PAINT = 1, WOOD = 2, TILE = 3, METAL = 4, CONCRETE = 6, ROOFING = 7, SHARDS = 8, SOIL_MAT = 9, BRICK_MAT = 10 }
 const PROP_LOW := 20     ## hidden: furniture below eye height
 const PROP_TALL := 21    ## hidden: wardrobes, trunks, vehicles' cabins
 const DOOR := 22         ## hidden: a closed door leaf
@@ -72,6 +77,8 @@ static func _tables() -> void:
 		STONE: [Layer.MAIN, Mat.CONCRETE, 1, 1], METAL: [Layer.MAIN, Mat.METAL, 1, 1], ROOF_TRIM: [Layer.ROOF, Mat.PAINT, 1, 1],
 		DEBRIS: [Layer.MAIN, Mat.SHARDS, 0, 0], FLOOR_TILE: [Layer.MAIN, Mat.TILE, 0, 0],
 		FLOOR_CONC: [Layer.MAIN, Mat.CONCRETE, 0, 0], SOIL: [Layer.MAIN, Mat.SOIL_MAT, 0, 0],
+		BRICK: [Layer.MAIN, Mat.BRICK_MAT, 1, 1], BRICK_ROOF: [Layer.ROOF, Mat.BRICK_MAT, 1, 1],
+		BARS: [Layer.MAIN, Mat.METAL, 1, 0], ROOF_TAR: [Layer.ROOF, Mat.ROOFING, 1, 1],
 		PROP_LOW: [Layer.HIDDEN, 0, 1, 0], PROP_TALL: [Layer.HIDDEN, 0, 1, 1], DOOR: [Layer.HIDDEN, 0, 1, 1],
 	}
 	for id in def:

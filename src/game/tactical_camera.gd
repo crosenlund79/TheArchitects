@@ -14,6 +14,19 @@ const PITCH_FAR := -62.0
 const PAN_SPEED := 14.0
 const BOUNDS := Rect2(0, 0, 44, 44)
 
+## M002: the headquarters and town viewers reuse this camera with their own
+## limits (defaults are M001's).
+var bounds := BOUNDS
+var zoom_max := ZOOM_MAX
+var pitch_close := PITCH_CLOSE
+var pitch_far := PITCH_FAR
+var far_plane := 160.0
+var focus_lift := 0.8
+var pitch_offset := 0.0            ## M002 viewers: R / F tilt the view
+var _goal_pitch_offset := 0.0
+var tilt_keys := false
+var pitch_zoom_min := ZOOM_MIN     ## where the pitch curve starts (M001: the fixed 5 m)
+
 var focus := Vector3(12, 0, 32)
 var yaw := deg_to_rad(-35.0)
 var distance := 22.0
@@ -30,7 +43,7 @@ var zoom_min := ZOOM_MIN           ## the smoothing lab lets you get closer
 func _ready() -> void:
 	fov = 38.0
 	near = 0.2
-	far = 160.0
+	far = far_plane
 	listener = AudioListener3D.new()
 	add_child(listener)
 	listener.top_level = true
@@ -46,8 +59,8 @@ func focus_on(p: Vector3, instant := false) -> void:
 
 
 func pitch_deg() -> float:
-	var t := (distance - ZOOM_MIN) / (ZOOM_MAX - ZOOM_MIN)
-	return lerpf(PITCH_CLOSE, PITCH_FAR, pow(clampf(t, 0.0, 1.0), 0.7))
+	var t := (distance - pitch_zoom_min) / maxf(zoom_max - pitch_zoom_min, 0.001)
+	return clampf(lerpf(pitch_close, pitch_far, pow(clampf(t, 0.0, 1.0), 0.7)) + pitch_offset, -88.0, -6.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -56,9 +69,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
-			_goal_distance = clampf(_goal_distance / 1.13, zoom_min, ZOOM_MAX)
+			_goal_distance = clampf(_goal_distance / 1.13, zoom_min, zoom_max)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
-			_goal_distance = clampf(_goal_distance * 1.13, zoom_min, ZOOM_MAX)
+			_goal_distance = clampf(_goal_distance * 1.13, zoom_min, zoom_max)
 		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
 			_drag_rotate = mb.pressed
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
@@ -76,6 +89,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_goal_yaw = _snap(_goal_yaw, 1)
 		elif kc == KEY_E:
 			_goal_yaw = _snap(_goal_yaw, -1)
+		elif tilt_keys and kc == KEY_R:
+			_goal_pitch_offset = clampf(_goal_pitch_offset - 8.0, -30.0, 30.0)
+		elif tilt_keys and kc == KEY_F:
+			_goal_pitch_offset = clampf(_goal_pitch_offset + 8.0, -30.0, 30.0)
 
 
 func _snap(y: float, dir: int) -> float:
@@ -97,8 +114,9 @@ func _process(delta: float) -> void:
 		if mv != Vector2.ZERO:
 			var k := PAN_SPEED * delta * (0.5 + distance / 30.0)
 			_goal_focus += (_right() * mv.x + _forward() * mv.y) * k
-	_goal_focus.x = clampf(_goal_focus.x, BOUNDS.position.x + 2, BOUNDS.end.x - 2)
-	_goal_focus.z = clampf(_goal_focus.z, BOUNDS.position.y + 2, BOUNDS.end.y - 2)
+	_goal_focus.x = clampf(_goal_focus.x, bounds.position.x + 2, bounds.end.x - 2)
+	_goal_focus.z = clampf(_goal_focus.z, bounds.position.y + 2, bounds.end.y - 2)
+	pitch_offset = lerpf(pitch_offset, _goal_pitch_offset, 1.0 - exp(-delta * 8.0))
 	var a := 1.0 - exp(-delta * 9.0)
 	focus = focus.lerp(_goal_focus, a)
 	yaw = lerp_angle(yaw, _goal_yaw, 1.0 - exp(-delta * 8.0))
@@ -110,7 +128,7 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	var p := deg_to_rad(pitch_deg())
 	var back := Vector3(sin(yaw) * cos(p), -sin(p), cos(yaw) * cos(p))
-	var target := focus + Vector3(0, 0.8, 0)
+	var target := focus + Vector3(0, focus_lift, 0)
 	look_at_from_position(target + back * distance, target, Vector3.UP)
 	RenderingServer.global_shader_parameter_set("view_eye", global_position)
 	RenderingServer.global_shader_parameter_set("view_focus", focus)
