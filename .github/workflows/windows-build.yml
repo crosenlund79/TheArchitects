@@ -74,4 +74,4 @@ jobs:
         with:
           name: TheArchitects-M003-windows-${{ github.sha }}
           path: build/windows/
-          retention-days: 30
+          retention-days: 3
