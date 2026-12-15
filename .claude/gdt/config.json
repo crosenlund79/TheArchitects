@@ -1,6 +1,6 @@
 {
   "schema": "frogbox.gdt.config/2",
-  "enabled": true,
+  "enabled": false,
   "public_name": "The Architects",
   "project_id": "p-31aa2bbd90",
   "tracker_repo": "crosenlund79/GameDevTracker"
