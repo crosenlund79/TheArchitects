@@ -24,3 +24,17 @@ The guidelines are the single authority for rules; this file only sets the mode 
 ## Implement, verify, stop
 
 Follow guidelines 1–10, then give the end-of-task report defined in the guidelines and stop.
+
+## Status reporting (GameDevTracker)
+
+Sessions report automatically (see the FrogBox GDT block below). Run the headless tests through the reporter, so that the result is recorded: `bash .claude/gdt/gdt.sh run --kind test -- godot --headless --path . --script tests/run_tests.gd` (exit 0 = all passed; if `godot` is missing, the run is recorded as not run). Exports go through `--kind build`, and only when approved (guideline 4). When an approved milestone is fully delivered: `bash .claude/gdt/gdt.sh commission completed --ref M###`.
+
+<!-- >>> FrogBox GDT (managed by the GameDevTracker installer; edits inside are replaced) -->
+## FrogBox status reporting (GameDevTracker)
+
+Hooks report session activity automatically. Reporting is best-effort: if it fails or is silent, carry on and don't debug it unless asked.
+- Run real builds, compile checks and tests through the reporter so their results are recorded honestly (exit 3 = not run; pass `--dry-run` for a dry run):
+  `bash .claude/gdt/gdt.sh run --kind build|check|test -- <command>` (PowerShell tool: `powershell -NoProfile -ExecutionPolicy Bypass -File .claude/gdt/gdt.ps1 run --kind ... -- <command>`)
+- When the whole commission is finished and verified, not merely at the end of a reply: `bash .claude/gdt/gdt.sh commission completed` (same `gdt.ps1` form in PowerShell).
+- Never claim a build, check or test result you didn't run. Don't edit `.claude/gdt/`.
+<!-- <<< FrogBox GDT -->
